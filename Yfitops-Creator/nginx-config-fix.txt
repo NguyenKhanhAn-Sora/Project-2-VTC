@@ -1,0 +1,8 @@
+# Sửa dòng CSP trong nginx config từ:
+add_header Content-Security-Policy "default-src 'self' http: https: data: blob: 'unsafe-inline' *.yfitops.online" always;
+
+# Thành:
+add_header Content-Security-Policy "default-src 'self' http: https: data: blob: 'unsafe-inline' *.yfitops.online *.paypal.com *.paypalobjects.com; script-src 'self' 'unsafe-inline' 'unsafe-eval' https: *.paypal.com *.paypalobjects.com; frame-src 'self' *.paypal.com *.paypalobjects.com; connect-src 'self' https: *.paypal.com *.paypalobjects.com; style-src 'self' 'unsafe-inline' *.paypal.com *.paypalobjects.com" always;
+
+# Hoặc nếu muốn đơn giản hơn, tạm thời disable CSP để test:
+# add_header Content-Security-Policy "default-src *; script-src * 'unsafe-inline' 'unsafe-eval'; style-src * 'unsafe-inline'; img-src * data: blob:; font-src *; connect-src *; frame-src *;" always;

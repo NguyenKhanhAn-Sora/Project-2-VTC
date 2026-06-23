@@ -1,0 +1,317 @@
+@import '../../styles/variables.scss';
+
+.container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 40px 20px;
+  color: $text-color;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.title {
+  font-size: 32px;
+  font-weight: 700;
+  margin-bottom: 10px;
+  color: $text-color;
+}
+
+.subtitle {
+  font-size: 16px;
+  color: $text-secondary;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+  color: $text-secondary;
+  
+  .spin {
+    font-size: 30px;
+    margin-bottom: 15px;
+    animation: spin 1s linear infinite;
+  }
+  
+  p {
+    font-size: 16px;
+  }
+}
+
+.applicationsList {
+  margin-bottom: 40px;
+}
+
+.applicationsTitle {
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 20px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.applicationCard {
+  background-color: rgba(255, 255, 255, 0.05);
+  border-radius: 8px;
+  padding: 20px;
+  margin-bottom: 15px;
+  transition: all 0.3s ease;
+  
+  &:hover {
+    background-color: rgba(255, 255, 255, 0.07);
+  }
+  
+  &.pending {
+    border-left: 4px solid $warning-color;
+  }
+  
+  &.approved {
+    border-left: 4px solid $success-color;
+  }
+  
+  &.rejected {
+    border-left: 4px solid $error-color;
+  }
+}
+
+.applicationHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.applicationStatus {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  
+  .spin {
+    color: $warning-color;
+    animation: spin 1.5s linear infinite;
+  }
+  
+  .approved {
+    color: $success-color;
+  }
+  
+  .rejected {
+    color: $error-color;
+  }
+}
+
+.applicationDate {
+  font-size: 14px;
+  color: $text-secondary;
+}
+
+.applicationBody {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.applicationDetail {
+  display: flex;
+  align-items: flex-start;
+  
+  .label {
+    width: 100px;
+    font-weight: 600;
+    color: $text-secondary;
+  }
+}
+
+.approvedMessage, .rejectionReason {
+  margin-top: 15px;
+  padding: 12px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.approvedMessage {
+  background-color: rgba(30, 215, 96, 0.1);
+  color: $success-color;
+}
+
+.rejectionReason {
+  background-color: rgba(255, 70, 70, 0.1);
+  color: $error-color;
+}
+
+.pendingNotice {
+  background-color: rgba(255, 255, 255, 0.05);
+  border-radius: 8px;
+  padding: 30px;
+  text-align: center;
+  margin-bottom: 30px;
+  
+  .spin {
+    font-size: 30px;
+    color: $warning-color;
+    margin-bottom: 15px;
+    animation: spin 1.5s linear infinite;
+  }
+  
+  h2 {
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 10px;
+  }
+  
+  p {
+    color: $text-secondary;
+    max-width: 500px;
+    margin: 0 auto;
+  }
+}
+
+.formContainer {
+  background-color: rgba(255, 255, 255, 0.05);
+  border-radius: 8px;
+  padding: 30px;
+}
+
+.errorAlert, .successAlert {
+  padding: 12px 16px;
+  border-radius: 6px;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.errorAlert {
+  background-color: rgba(255, 70, 70, 0.1);
+  color: $error-color;
+}
+
+.successAlert {
+  background-color: rgba(30, 215, 96, 0.1);
+  color: $success-color;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.formGroup {
+  label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+  }
+  
+  input[type="text"],
+  input[type="email"],
+  input[type="tel"],
+  input[type="url"],
+  textarea {
+    width: 100%;
+    padding: 12px;
+    background-color: $background-highlight;
+    border: 1px solid $border-color;
+    border-radius: 4px;
+    color: $text-color;
+    font-size: 14px;
+    
+    &:focus {
+      outline: none;
+      border-color: $primary-color;
+    }
+  }
+  
+  &.checkboxGroup {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    
+    input[type="checkbox"] {
+      margin-top: 3px;
+    }
+    
+    label {
+      margin-bottom: 0;
+      font-size: 14px;
+      
+      a {
+        color: $primary-color;
+        text-decoration: underline;
+      }
+    }
+  }
+}
+
+.fileUpload {
+  input[type="file"] {
+    width: 100%;
+    padding: 10px;
+    background-color: $background-highlight;
+    border: 1px solid $border-color;
+    border-radius: 4px;
+    color: $text-color;
+  }
+  
+  .fileInfo {
+    margin-top: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    color: $primary-color;
+  }
+}
+
+.submitButton {
+  background-color: $primary-color;
+  color: $text-dark;
+  border: none;
+  padding: 14px 20px;
+  border-radius: 30px;
+  font-weight: 700;
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 10px;
+  
+  &:hover:not(:disabled) {
+    background-color: lighten($primary-color, 5%);
+    transform: scale(1.02);
+  }
+  
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+  
+  .spin {
+    animation: spin 1s linear infinite;
+  }
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+} 

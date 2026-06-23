@@ -1,0 +1,265 @@
+// Payment Success Notification Styles
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(16px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10001;
+    animation: fadeIn 0.3s ease-out;
+}
+
+.notification {
+    background: linear-gradient(145deg, #0f0820 0%, #1a0b2e 25%, #16213e 75%, #0f3460 100%);
+    border-radius: 28px;
+    padding: 48px 40px;
+    text-align: center;
+    max-width: 480px;
+    width: 90%;
+    box-shadow: 0 32px 64px rgba(139, 69, 219, 0.4), 0 16px 32px rgba(139, 69, 219, 0.2), 0 8px 16px rgba(0, 0, 0, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(139, 69, 219, 0.3);
+    animation: slideUp 0.4s ease-out;
+    position: relative;
+
+    &::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: radial-gradient(circle at 30% 30%, rgba(139, 69, 219, 0.15) 0%, transparent 60%),
+            radial-gradient(circle at 70% 70%, rgba(185, 104, 219, 0.1) 0%, transparent 60%);
+        border-radius: 28px;
+        pointer-events: none;
+    }
+}
+
+.iconContainer {
+    margin-bottom: 24px;
+    display: flex;
+    justify-content: center;
+    position: relative;
+    z-index: 1;
+
+    svg {
+        filter: drop-shadow(0 8px 24px rgba(139, 69, 219, 0.5));
+        animation: checkPulse 0.6s ease-out;
+        width: 56px !important;
+        height: 56px !important;
+    }
+}
+
+.content {
+    margin-bottom: 32px;
+    position: relative;
+    z-index: 1;
+
+    h3 {
+        color: #ffffff;
+        font-size: 32px;
+        font-weight: 800;
+        margin: 0 0 16px 0;
+        background: linear-gradient(135deg, #8b45db 0%, #b968db 50%, #e0d4ff 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        text-shadow: 0 4px 20px rgba(139, 69, 219, 0.3);
+        letter-spacing: -0.5px;
+    }
+
+    p {
+        color: rgba(255, 255, 255, 0.9);
+        font-size: 16px;
+        font-weight: 500;
+        margin: 8px 0;
+        line-height: 1.6;
+
+        &:first-of-type {
+            font-size: 20px;
+            color: rgba(255, 255, 255, 0.95);
+            font-weight: 600;
+            background: linear-gradient(135deg, #c4b5fd, #ffffff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+    }
+}
+
+.countdownContainer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+    position: relative;
+    z-index: 1;
+}
+
+.countdownCircle {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #8b45db 0%, #b968db 50%, #c084fc 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 12px 32px rgba(139, 69, 219, 0.5), 0 6px 16px rgba(139, 69, 219, 0.3),
+        inset 0 2px 0 rgba(255, 255, 255, 0.3), inset 0 -2px 0 rgba(0, 0, 0, 0.2);
+    animation: countdownPulse 1s ease-in-out infinite;
+    position: relative;
+
+    &::before {
+        content: '';
+        position: absolute;
+        top: -4px;
+        left: -4px;
+        right: -4px;
+        bottom: -4px;
+        background: linear-gradient(135deg, #8b45db, #b968db);
+        border-radius: 50%;
+        opacity: 0.3;
+        animation: ripple 2s ease-out infinite;
+    }
+}
+
+.countdownNumber {
+    color: #ffffff;
+    font-size: 32px;
+    font-weight: 900;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+    position: relative;
+    z-index: 1;
+}
+
+.countdownText {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 15px;
+    font-weight: 600;
+    margin: 0;
+    text-align: center;
+    background: linear-gradient(135deg, #c4b5fd, rgba(255, 255, 255, 0.8));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+// Animations
+@keyframes fadeIn {
+    0% {
+        opacity: 0;
+    }
+    100% {
+        opacity: 1;
+    }
+}
+
+@keyframes slideUp {
+    0% {
+        opacity: 0;
+        transform: translateY(40px) scale(0.9);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes checkPulse {
+    0% {
+        transform: scale(0.8);
+        opacity: 0;
+    }
+    50% {
+        transform: scale(1.1);
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+@keyframes countdownPulse {
+    0%,
+    100% {
+        transform: scale(1);
+        box-shadow: 0 12px 32px rgba(139, 69, 219, 0.5), 0 6px 16px rgba(139, 69, 219, 0.3),
+            inset 0 2px 0 rgba(255, 255, 255, 0.3), inset 0 -2px 0 rgba(0, 0, 0, 0.2);
+    }
+    50% {
+        transform: scale(1.08);
+        box-shadow: 0 16px 40px rgba(139, 69, 219, 0.7), 0 8px 20px rgba(139, 69, 219, 0.4),
+            inset 0 2px 0 rgba(255, 255, 255, 0.4), inset 0 -2px 0 rgba(0, 0, 0, 0.3);
+    }
+}
+
+@keyframes ripple {
+    0% {
+        transform: scale(1);
+        opacity: 0.3;
+    }
+    100% {
+        transform: scale(1.4);
+        opacity: 0;
+    }
+}
+
+@keyframes checkPulse {
+    0% {
+        transform: scale(0.7) rotate(-10deg);
+        opacity: 0;
+    }
+    50% {
+        transform: scale(1.15) rotate(5deg);
+    }
+    100% {
+        transform: scale(1) rotate(0deg);
+        opacity: 1;
+    }
+}
+.notification {
+    padding: 36px 28px;
+    margin: 16px;
+}
+
+.content h3 {
+    font-size: 24px;
+}
+
+.content p {
+    font-size: 15px;
+
+    &:first-of-type {
+        font-size: 16px;
+    }
+}
+
+.countdownCircle {
+    width: 50px;
+    height: 50px;
+}
+
+.countdownNumber {
+    font-size: 24px;
+}
+
+@media (max-width: 480px) {
+    .notification {
+        padding: 32px 24px;
+    }
+
+    .content h3 {
+        font-size: 22px;
+    }
+
+    .iconContainer svg {
+        width: 40px;
+        height: 40px;
+    }
+}

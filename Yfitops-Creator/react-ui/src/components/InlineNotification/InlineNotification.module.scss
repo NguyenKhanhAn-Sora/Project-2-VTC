@@ -1,0 +1,136 @@
+.inline-notification {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 60px 20px;
+    text-align: center;
+    min-height: 300px;
+
+    &.notification--empty {
+        background: linear-gradient(135deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.02) 100%);
+        border-radius: 16px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        margin: 40px 20px;
+    }
+
+    &.notification--warning {
+        background: linear-gradient(135deg, rgba(255, 193, 7, 0.1) 0%, rgba(255, 193, 7, 0.05) 100%);
+        border-radius: 16px;
+        border: 1px solid rgba(255, 193, 7, 0.2);
+        margin: 40px 20px;
+    }
+
+    &.notification--info {
+        background: linear-gradient(135deg, rgba(13, 110, 253, 0.1) 0%, rgba(13, 110, 253, 0.05) 100%);
+        border-radius: 16px;
+        border: 1px solid rgba(13, 110, 253, 0.2);
+        margin: 40px 20px;
+    }
+}
+
+.notification-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+    max-width: 500px;
+}
+
+.notification-icon {
+    opacity: 0.6;
+
+    .notification--empty & {
+        color: #6c757d;
+    }
+
+    .notification--warning & {
+        color: #ffc107;
+    }
+
+    .notification--info & {
+        color: #0d6efd;
+    }
+}
+
+.notification-text {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.notification-title {
+    font-size: 24px;
+    font-weight: 600;
+    color: #ffffff;
+    margin: 0;
+
+    .notification--empty & {
+        color: #adb5bd;
+    }
+
+    .notification--warning & {
+        color: #ffc107;
+    }
+
+    .notification--info & {
+        color: #0d6efd;
+    }
+}
+
+.notification-message {
+    font-size: 16px;
+    line-height: 1.5;
+    color: #b3b3b3;
+    margin: 0;
+    font-weight: 400;
+
+    .notification--empty & {
+        color: #868e96;
+    }
+
+    .notification--warning & {
+        color: #fff8dc;
+    }
+
+    .notification--info & {
+        color: #cce7ff;
+    }
+}
+
+// Animation for smooth appearance
+.inline-notification {
+    animation: fadeInUp 0.6s ease-out;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+// Responsive design
+@media (max-width: 768px) {
+    .inline-notification {
+        padding: 40px 16px;
+        margin: 20px 16px;
+        min-height: 250px;
+    }
+
+    .notification-title {
+        font-size: 20px;
+    }
+
+    .notification-message {
+        font-size: 14px;
+    }
+
+    .notification-icon svg {
+        width: 40px;
+        height: 40px;
+    }
+}

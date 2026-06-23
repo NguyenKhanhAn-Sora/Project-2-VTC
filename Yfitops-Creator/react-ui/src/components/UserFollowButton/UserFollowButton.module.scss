@@ -1,0 +1,122 @@
+/* UserFollowButton.module.scss */
+
+.userFollowButton {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    border: 1px solid var(--border-subdued);
+    border-radius: 50px;
+    font-weight: 500;
+    font-family: inherit;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    background: transparent;
+    color: var(--text-base);
+
+    &:hover {
+        transform: scale(1.05);
+        border-color: var(--text-base);
+    }
+
+    &:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+        transform: none;
+    }
+
+    // Size variants
+    &.size-small {
+        padding: 0.4rem 0.8rem;
+        font-size: 0.8rem;
+
+        i {
+            font-size: 0.8rem;
+        }
+    }
+
+    &.size-medium {
+        padding: 0.6rem 1.2rem;
+        font-size: 0.9rem;
+
+        i {
+            font-size: 0.9rem;
+        }
+    }
+
+    &.size-large {
+        padding: 0.8rem 1.6rem;
+        font-size: 1rem;
+
+        i {
+            font-size: 1rem;
+        }
+    }
+
+    // State variants
+    &.notFollowing {
+        &:hover {
+            background: var(--text-base);
+            color: var(--background-base);
+        }
+    }
+
+    &.following {
+        background: var(--text-base);
+        color: var(--background-base);
+        border-color: var(--text-base);
+
+        &:hover {
+            background: var(--text-negative);
+            border-color: var(--text-negative);
+
+            span {
+                &::after {
+                    content: ' - Unfollow';
+                }
+            }
+        }
+    }
+
+    &.loading {
+        .spinner {
+            width: 1rem;
+            height: 1rem;
+            border: 2px solid transparent;
+            border-top: 2px solid currentColor;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+    }
+}
+
+@keyframes spin {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+/* Dark theme support */
+:global(.dark) {
+    .userFollowButton {
+        border-color: var(--border-subdued);
+        color: var(--text-base);
+
+        &.notFollowing:hover {
+            background: var(--text-base);
+            color: var(--background-base);
+        }
+
+        &.following {
+            background: var(--text-base);
+            color: var(--background-base);
+
+            &:hover {
+                background: var(--text-negative);
+                border-color: var(--text-negative);
+            }
+        }
+    }
+}

@@ -1,0 +1,556 @@
+// EditProfile Styles with Purple Theme
+.editProfileContainer {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #1a0b2e 0%, #16213e 50%, #0f3460 100%);
+    padding: 40px 20px;
+    font-family: var(--font-family-primary, 'Circular', 'Helvetica', 'Arial', sans-serif);
+    margin-top: 40px;
+}
+
+.editProfileHeader {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    max-width: 700px;
+    margin: 0 auto 40px;
+    padding: 0 20px;
+
+    .headerIcon {
+        width: 60px;
+        height: 60px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(135deg, #8b45ff 0%, #582fff 100%);
+        border-radius: 16px;
+        color: white;
+        box-shadow: 0 8px 25px rgba(139, 69, 255, 0.3);
+
+        svg {
+            width: 28px;
+            height: 28px;
+        }
+    }
+
+    .headerContent {
+        flex: 1;
+
+        h1 {
+            color: white;
+            font-size: 2.8rem;
+            font-weight: 700;
+            margin: 0 0 8px 0;
+            background: linear-gradient(135deg, #8b45ff 0%, #582fff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        p {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 1.6rem;
+            margin: 0;
+            line-height: 1.5;
+        }
+    }
+}
+
+.editProfileContent {
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+.profileForm {
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(139, 69, 255, 0.2);
+    border-radius: 20px;
+    padding: 40px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+.inputGroup {
+    margin-bottom: 30px;
+
+    label {
+        display: block;
+        color: white;
+        font-size: 1.6rem;
+        font-weight: 600;
+        margin-bottom: 12px;
+    }
+
+    input[type='email'],
+    input[type='password'] {
+        width: 100%;
+        padding: 16px 20px;
+        background: rgba(255, 255, 255, 0.1);
+        border: 2px solid rgba(139, 69, 255, 0.3);
+        border-radius: 12px;
+        color: white;
+        font-size: 1.6rem;
+        transition: all 0.3s ease;
+        outline: none;
+
+        &::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        &:focus {
+            border-color: #8b45ff;
+            box-shadow: 0 0 0 3px rgba(139, 69, 255, 0.2);
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        &.error {
+            border-color: #ff4757;
+            box-shadow: 0 0 0 3px rgba(255, 71, 87, 0.2);
+        }
+
+        &.disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            background: rgba(255, 255, 255, 0.05);
+        }
+    }
+}
+
+.errorText {
+    color: #ff4757;
+    font-size: 1.4rem;
+    margin-top: 8px;
+    display: block;
+}
+
+.helpText {
+    color: rgba(139, 69, 255, 0.8);
+    font-size: 1.3rem;
+    margin-top: 6px;
+    display: block;
+}
+
+// Radio Group Styles
+.radioGroup {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.radioLabel {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    color: white;
+    font-size: 1.5rem;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    padding: 12px 0;
+
+    &:hover {
+        color: #8b45ff;
+    }
+
+    input[type='radio'] {
+        display: none;
+    }
+}
+
+.radioButton {
+    width: 20px;
+    height: 20px;
+    border: 2px solid rgba(139, 69, 255, 0.5);
+    border-radius: 50%;
+    position: relative;
+    transition: all 0.3s ease;
+    margin-right: 5px;
+
+    &::after {
+        content: '';
+        width: 10px;
+        height: 10px;
+        background: #8b45ff;
+        border-radius: 50%;
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%) scale(0);
+        transition: transform 0.3s ease;
+    }
+
+    input[type='radio']:checked + & {
+        border-color: #8b45ff;
+
+        &::after {
+            transform: translate(-50%, -50%) scale(1);
+        }
+    }
+}
+
+// Date Inputs
+.dateInputs {
+    display: grid;
+    grid-template-columns: 1fr 2fr 1fr;
+    gap: 12px;
+}
+
+.dateInput {
+    width: 100%;
+    padding: 16px 20px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 2px solid rgba(139, 69, 255, 0.3) !important;
+    border-radius: 12px !important;
+    color: white;
+    font-size: 1.6rem;
+    transition: all 0.3s ease;
+    outline: none;
+    text-align: center;
+
+    &::placeholder {
+        color: rgba(255, 255, 255, 0.5);
+        text-align: center;
+    }
+
+    &:focus {
+        border-color: #8b45ff !important;
+        box-shadow: 0 0 0 3px rgba(139, 69, 255, 0.2);
+        background: rgba(255, 255, 255, 0.15);
+    } // Remove spinner arrows for number inputs
+    &[type='number']::-webkit-outer-spin-button,
+    &[type='number']::-webkit-inner-spin-button {
+        -webkit-appearance: none;
+        appearance: none;
+        margin: 0;
+    }
+
+    &[type='number'] {
+        -moz-appearance: textfield;
+        appearance: textfield;
+    }
+}
+
+.dateSelect {
+    width: 100%;
+    padding: 16px 20px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 2px solid rgba(139, 69, 255, 0.3);
+    border-radius: 12px;
+    color: white;
+    font-size: 1.6rem;
+    transition: all 0.3s ease;
+    outline: none;
+    cursor: pointer;
+
+    &:focus {
+        border-color: #8b45ff;
+        box-shadow: 0 0 0 3px rgba(139, 69, 255, 0.2);
+        background: rgba(255, 255, 255, 0.15);
+    }
+
+    option {
+        background: #1a0b2e;
+        color: white;
+        padding: 8px;
+    }
+}
+
+.submitError {
+    background: rgba(255, 71, 87, 0.1);
+    border: 1px solid rgba(255, 71, 87, 0.3);
+    border-radius: 12px;
+    padding: 16px;
+    color: #ff4757;
+    font-size: 1.5rem;
+    text-align: center;
+    margin-bottom: 24px;
+}
+
+.formActions {
+    display: flex;
+    gap: 16px;
+    justify-content: flex-end;
+    margin-top: 40px;
+}
+
+.discardButton {
+    padding: 14px 28px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    border-radius: 12px;
+    color: white;
+    font-size: 1.6rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+
+    &:hover:not(:disabled) {
+        background: rgba(255, 255, 255, 0.15);
+        border-color: rgba(255, 255, 255, 0.3);
+        transform: translateY(-2px);
+    }
+
+    &:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+        transform: none;
+    }
+}
+
+.saveButton {
+    padding: 14px 28px !important;
+    background: linear-gradient(135deg, #8b45ff 0%, #582fff 100%);
+    border: none;
+    border-radius: 12px;
+    color: white;
+    font-size: 1.6rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 4px 15px rgba(139, 69, 255, 0.3);
+    transition: all 0.3s ease;
+
+    &:hover:not(:disabled) {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 25px rgba(139, 69, 255, 0.4);
+    }
+
+    &:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+        transform: none;
+        box-shadow: 0 4px 15px rgba(139, 69, 255, 0.2);
+    }
+}
+
+.loadingSpinner {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    svg {
+        animation: spin 1s linear infinite;
+    }
+}
+
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+// Success Notification Styles
+.notification {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 90%;
+    max-width: 450px;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(25px);
+    padding: 30px 35px;
+    border-radius: 20px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+    z-index: 9999;
+    text-align: center;
+    animation: slideInScale 0.5s ease-out;
+    border: 2px solid rgba(139, 69, 255, 0.6);
+}
+
+.notificationIcon {
+    width: 70px;
+    height: 70px;
+    margin: 0 auto 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #8b45ff 0%, #582fff 100%);
+    color: white;
+    box-shadow: 0 10px 30px rgba(139, 69, 255, 0.4);
+
+    svg {
+        width: 36px;
+        height: 36px;
+    }
+}
+
+.notificationTitle {
+    color: white;
+    font-size: 2.2rem;
+    font-weight: 700;
+    margin: 0 0 12px;
+    background: linear-gradient(135deg, #8b45ff 0%, #582fff 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.notificationMessage {
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+    line-height: 1.5;
+}
+
+.notificationProgress {
+    width: 100%;
+    height: 4px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 2px;
+    overflow: hidden;
+    margin-top: 20px;
+}
+
+.notificationProgressBar {
+    height: 100%;
+    background: linear-gradient(135deg, #8b45ff 0%, #582fff 100%);
+    border-radius: 2px;
+    animation: progressBar 3s linear;
+    box-shadow: 0 0 10px rgba(139, 69, 255, 0.5);
+}
+
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.6);
+    z-index: 9998;
+    animation: fadeIn 0.3s ease-out;
+    backdrop-filter: blur(3px);
+}
+
+@keyframes slideInScale {
+    0% {
+        opacity: 0;
+        transform: translate(-50%, -60%) scale(0.8);
+    }
+    100% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes progressBar {
+    from {
+        width: 100%;
+    }
+    to {
+        width: 0%;
+    }
+}
+
+// Responsive Design
+@media (max-width: 768px) {
+    .editProfileContainer {
+        padding: 20px 16px;
+    }
+
+    .editProfileHeader {
+        flex-direction: column;
+        text-align: center;
+        gap: 16px;
+        margin-bottom: 30px;
+
+        .headerContent h1 {
+            font-size: 2.4rem;
+        }
+
+        .headerContent p {
+            font-size: 1.5rem;
+        }
+    }
+
+    .profileForm {
+        padding: 30px 20px;
+    }
+
+    .radioGroup {
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    .dateInputs {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .formActions {
+        flex-direction: column-reverse;
+
+        .discardButton,
+        .saveButton {
+            width: 100%;
+            justify-content: center;
+        }
+    }
+}
+
+@media (max-width: 480px) {
+    .editProfileHeader .headerContent h1 {
+        font-size: 2.2rem;
+    }
+
+    .editProfileHeader .headerContent p {
+        font-size: 1.4rem;
+    }
+
+    .profileForm {
+        padding: 24px 16px;
+    }
+    .inputGroup input[type='email'],
+    .inputGroup input[type='password'],
+    .dateSelect,
+    .dateInput {
+        padding: 14px 16px;
+        font-size: 1.5rem;
+    }
+
+    .radioLabel {
+        font-size: 1.4rem;
+    }
+
+    // Notification responsive
+    .notification {
+        width: 95%;
+        padding: 25px 20px;
+
+        .notificationIcon {
+            width: 60px;
+            height: 60px;
+            margin-bottom: 16px;
+
+            svg {
+                width: 30px;
+                height: 30px;
+            }
+        }
+
+        .notificationTitle {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .notificationMessage {
+            font-size: 1.4rem;
+            margin-bottom: 16px;
+        }
+    }
+}

@@ -1,0 +1,155 @@
+.pull-to-refresh-container {
+    height: 100%;
+    width: 100%;
+    overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+    position: relative;
+}
+
+.pull-indicator {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(135deg, rgba(139, 69, 255, 0.1) 0%, rgba(88, 47, 255, 0.05) 100%);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(139, 69, 255, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+    transform: translateY(-100%);
+    transition: all 0.3s ease;
+
+    &.ready {
+        background: linear-gradient(135deg, rgba(139, 69, 255, 0.2) 0%, rgba(88, 47, 255, 0.1) 100%);
+        border-bottom-color: rgba(139, 69, 255, 0.4);
+    }
+
+    &.refreshing {
+        transform: translateY(0);
+        background: linear-gradient(135deg, rgba(139, 69, 255, 0.15) 0%, rgba(88, 47, 255, 0.08) 100%);
+    }
+}
+
+.indicator-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+    text-align: center;
+}
+
+.pull-icon,
+.release-icon {
+    width: 24px;
+    height: 24px;
+    margin-bottom: 8px;
+    color: var(--purple-primary);
+    transition: all 0.3s ease;
+
+    svg {
+        width: 100%;
+        height: 100%;
+        filter: drop-shadow(0 2px 4px rgba(139, 69, 255, 0.3));
+    }
+}
+
+.loading-spinner {
+    width: 24px;
+    height: 24px;
+    margin-bottom: 8px;
+    color: var(--purple-primary);
+}
+
+.spinner {
+    width: 100%;
+    height: 100%;
+    animation: spin 1s linear infinite;
+
+    circle {
+        animation: dash 1.5s ease-in-out infinite;
+    }
+}
+
+@keyframes spin {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes dash {
+    0% {
+        stroke-dasharray: 1, 200;
+        stroke-dashoffset: 0;
+    }
+    50% {
+        stroke-dasharray: 89, 200;
+        stroke-dashoffset: -35px;
+    }
+    100% {
+        stroke-dasharray: 89, 200;
+        stroke-dashoffset: -124px;
+    }
+}
+
+.indicator-text {
+    font-size: 12px;
+    font-weight: 500;
+    color: #b3b3b3;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+    transition: color 0.3s ease;
+}
+
+.pull-indicator.ready .indicator-text {
+    color: var(--purple-primary);
+    font-weight: 600;
+}
+
+.pull-indicator.refreshing .indicator-text {
+    color: #ffffff;
+}
+
+.content {
+    position: relative;
+    z-index: 1;
+    background: var(--background-base);
+    min-height: 100%;
+}
+
+// Enhanced for touch devices
+@media (max-width: 768px) {
+    .pull-to-refresh-container {
+        // Better scroll momentum on iOS
+        -webkit-overflow-scrolling: touch;
+
+        // Prevent bounce effect on iOS except when pulling to refresh
+        overscroll-behavior-y: contain;
+    }
+
+    .pull-indicator {
+        // Larger touch-friendly indicator
+        min-height: 60px;
+    }
+
+    .indicator-content {
+        padding: 12px;
+    }
+
+    .pull-icon,
+    .release-icon,
+    .loading-spinner {
+        width: 28px;
+        height: 28px;
+        margin-bottom: 10px;
+    }
+
+    .indicator-text {
+        font-size: 14px;
+    }
+}

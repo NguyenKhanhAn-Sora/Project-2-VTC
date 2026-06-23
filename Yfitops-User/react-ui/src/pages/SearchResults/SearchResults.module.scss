@@ -1,0 +1,2919 @@
+// Enhanced Professional Search Results Page - No Transparency Design
+// Primary Purple Theme with Solid Colors
+
+// Variables - Enhanced Purple Palette
+$primary-purple: #8b45ff;
+$secondary-purple: #6441a5;
+$dark-purple: #2d1b69;
+$ultra-dark-purple: #1a0f3a;
+$light-purple: #b8a9d9;
+$accent-purple: #a555ff;
+$bright-purple: #c77dff;
+$deep-purple: #4f2f85;
+
+// Solid Background Colors (No Transparency)
+$background-primary: #0a0a0a;
+$background-secondary: #1a0f3a;
+$background-tertiary: #2d1b69;
+$background-quaternary: #3d2577;
+$background-card: #1e1e2e;
+$background-elevated: #252541;
+
+// Text Colors
+$text-primary: #ffffff;
+$text-secondary: #e0ccff;
+$text-muted: #b8a9d9;
+$text-accent: #c77dff;
+
+// Border and Shadow Colors (Solid)
+$border-primary: #8b45ff;
+$border-secondary: #6441a5;
+$border-muted: #4f2f85;
+$shadow-primary: #8b45ff;
+$shadow-secondary: #6441a5;
+
+// Enhanced Mixins
+@mixin premium-transition($property: all, $duration: 0.4s, $easing: cubic-bezier(0.175, 0.885, 0.32, 1.275)) {
+    transition: $property $duration $easing;
+}
+
+@mixin solid-card-effect {
+    background: linear-gradient(145deg, $background-card 0%, $background-elevated 100%);
+    border: 2px solid $border-muted;
+    box-shadow: 0 10px 30px rgba(139, 69, 255, 0.2), 0 5px 15px rgba(100, 65, 165, 0.1),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+@mixin gradient-text($from: $bright-purple, $to: $text-primary) {
+    background: linear-gradient(135deg, $from 0%, $to 100%);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+@mixin premium-hover-effect {
+    &:hover {
+        transform: translateY(-8px) scale(1.02);
+        box-shadow: 0 20px 50px rgba(139, 69, 255, 0.3), 0 10px 25px rgba(100, 65, 165, 0.2),
+            inset 0 2px 0 rgba(255, 255, 255, 0.15);
+        border-color: $border-primary;
+    }
+}
+
+@mixin glow-effect($color: $primary-purple, $intensity: 0.6) {
+    box-shadow: 0 0 20px rgba(139, 69, 255, $intensity), 0 0 40px rgba(139, 69, 255, $intensity * 0.7),
+        0 0 60px rgba(139, 69, 255, $intensity * 0.4);
+}
+
+// Enhanced Animations
+@keyframes fadeInUp {
+    0% {
+        opacity: 0;
+        transform: translateY(40px) scale(0.95);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes slideInLeft {
+    0% {
+        opacity: 0;
+        transform: translateX(-50px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes pulse {
+    0%,
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+    50% {
+        transform: scale(1.05);
+        opacity: 0.8;
+    }
+}
+
+@keyframes spin {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes shimmer {
+    0% {
+        background-position: -200px 0;
+    }
+    100% {
+        background-position: calc(200px + 100%) 0;
+    }
+}
+
+@keyframes glow-pulse {
+    0%,
+    100% {
+        box-shadow: 0 0 20px rgba(139, 69, 255, 0.4);
+    }
+    50% {
+        box-shadow: 0 0 40px rgba(139, 69, 255, 0.8);
+    }
+}
+
+@keyframes floating {
+    0%,
+    100% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+// Main Container - Complete Redesign
+.search-results {
+    min-height: 100vh;
+    background: linear-gradient(
+        135deg,
+        $background-primary 0%,
+        $background-secondary 25%,
+        $background-tertiary 75%,
+        $background-quaternary 100%
+    );
+    color: $text-primary;
+    padding: 3rem 2rem;
+    font-family: 'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+    position: relative;
+    overflow-x: hidden;
+
+    // Enhanced Background Pattern
+    &::before {
+        content: '';
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: radial-gradient(circle at 20% 30%, $primary-purple 0%, transparent 40%),
+            radial-gradient(circle at 80% 70%, $secondary-purple 0%, transparent 40%),
+            radial-gradient(circle at 50% 50%, $dark-purple 0%, transparent 60%);
+        opacity: 0.1;
+        pointer-events: none;
+        z-index: -2;
+    }
+
+    // Animated Background Particles
+    &::after {
+        content: '';
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-image: radial-gradient(2px 2px at 20px 30px, rgba(139, 69, 255, 0.3), transparent),
+            radial-gradient(2px 2px at 40px 70px, rgba(100, 65, 165, 0.3), transparent),
+            radial-gradient(1px 1px at 90px 40px, rgba(199, 125, 255, 0.3), transparent);
+        background-repeat: repeat;
+        background-size: 120px 120px;
+        animation: floating 6s ease-in-out infinite;
+        pointer-events: none;
+        z-index: -1;
+        opacity: 0.4;
+    }
+}
+
+// Enhanced Search Header
+.search-header {
+    text-align: center;
+    margin-bottom: 4rem;
+    animation: fadeInUp 1s ease-out;
+    margin-top: 80px;
+    position: relative;
+
+    h1 {
+        font-size: 4rem;
+        font-weight: 800;
+        margin-bottom: 1.5rem;
+        @include gradient-text($bright-purple, $text-primary);
+        text-shadow: 0 0 30px rgba(139, 69, 255, 0.5);
+        letter-spacing: -0.02em;
+        line-height: 1.1;
+        position: relative;
+
+        &::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, $primary-purple, $secondary-purple, $primary-purple);
+            border-radius: 2px;
+            animation: glow-pulse 2s ease-in-out infinite;
+        }
+
+        @media (max-width: 768px) {
+            font-size: 2.8rem;
+            margin-bottom: 1rem;
+        }
+    }
+}
+
+.result-count {
+    font-size: 1.8rem;
+    color: $text-secondary;
+    font-weight: 600;
+    margin-top: 20px;
+    @include gradient-text($light-purple, $text-muted);
+}
+
+// Professional Search Tabs
+.search-tabs {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 4rem;
+    overflow-x: auto;
+    padding: 1rem 0 2rem 0;
+    animation: slideInLeft 1s ease-out 0.3s both;
+    flex-wrap: wrap;
+    justify-content: center;
+    position: relative;
+
+    // Enhanced scrollbar
+    &::-webkit-scrollbar {
+        height: 6px;
+    }
+
+    &::-webkit-scrollbar-track {
+        background: $background-tertiary;
+        border-radius: 3px;
+    }
+
+    &::-webkit-scrollbar-thumb {
+        background: linear-gradient(90deg, $primary-purple, $secondary-purple);
+        border-radius: 3px;
+    }
+
+    &::-webkit-scrollbar-thumb:hover {
+        background: linear-gradient(90deg, $accent-purple, $bright-purple);
+    }
+}
+
+.tab {
+    padding: 1.2rem 2.5rem;
+    background: linear-gradient(135deg, $background-card 0%, $background-elevated 100%);
+    border: 2px solid $border-muted;
+    border-radius: 30px;
+    color: $text-secondary;
+    font-size: 1.4rem;
+    font-weight: 700;
+    cursor: pointer;
+    @include premium-transition;
+    white-space: nowrap;
+    min-width: fit-content;
+    position: relative;
+    overflow: hidden;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    @include solid-card-effect;
+
+    // Hover effect overlay
+    &::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(139, 69, 255, 0.1), transparent);
+        transition: left 0.6s ease;
+    }
+
+    &:hover {
+        border-color: $border-primary;
+        color: $text-primary;
+        transform: translateY(-4px);
+        @include glow-effect($primary-purple, 0.4);
+
+        &::before {
+            left: 100%;
+        }
+    }
+
+    &.active {
+        background: linear-gradient(135deg, $primary-purple 0%, $secondary-purple 100%);
+        color: $text-primary;
+        border-color: $border-primary;
+        @include glow-effect($primary-purple, 0.8);
+        transform: translateY(-6px);
+
+        &::after {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, $primary-purple, $secondary-purple, $primary-purple);
+            border-radius: 32px;
+            z-index: -1;
+            animation: glow-pulse 2s ease-in-out infinite;
+        }
+    }
+}
+
+// Enhanced Search Content
+.search-content {
+    animation: fadeInUp 1s ease-out 0.6s both;
+    position: relative;
+}
+
+// Section styling for "All" tab
+.section {
+    margin-bottom: 48px;
+
+    .section-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+        padding: 0 8px;
+
+        h2 {
+            font-size: 24px;
+            font-weight: 700;
+            color: $text-primary;
+            @include gradient-text($bright-purple, $text-primary);
+            margin: 0;
+        }
+
+        .show-all-link {
+            font-size: 18px;
+            font-weight: 700;
+            color: $text-primary;
+            @include gradient-text($bright-purple, $text-primary);
+            margin: 0;
+
+            &:hover {
+                text-decoration: underline;
+            }
+        }
+    }
+}
+
+// Professional Sections
+.section {
+    margin-bottom: 5rem;
+    position: relative;
+
+    .section-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 2.5rem;
+        padding: 2rem 0rem;
+
+        h2 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            @include gradient-text($bright-purple, $text-primary);
+            letter-spacing: -0.01em;
+            text-transform: uppercase;
+            text-shadow: 0 0 20px rgba(139, 69, 255, 0.3);
+        }
+    }
+}
+
+.show-all-link {
+    color: $text-secondary;
+    font-size: 1.4rem;
+    font-weight: 700;
+    text-decoration: none;
+    @include premium-transition;
+    padding: 0.8rem 1.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border-radius: 25px;
+    &:hover {
+        color: $text-primary;
+        border-color: $border-primary;
+        background: linear-gradient(135deg, $primary-purple 0%, $secondary-purple 100%);
+        transform: translateY(-2px);
+        @include glow-effect($primary-purple, 0.4);
+    }
+}
+
+// Enhanced Results Layout
+.results-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(25rem, 1fr));
+    gap: 2.5rem;
+    padding: 1rem;
+
+    @media (max-width: 768px) {
+        grid-template-columns: repeat(auto-fill, minmax(28rem, 1fr));
+        gap: 2rem;
+    }
+}
+
+.results-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    padding: 1rem;
+}
+
+// Premium Result Items
+.result-item {
+    @include solid-card-effect;
+    border-radius: 20px;
+    padding: 1.5rem;
+    @include premium-transition;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, $background-card 0%, $background-elevated 100%);
+    @include premium-hover-effect;
+
+    // Enhanced shimmer effect
+    &::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+        @include premium-transition(left, 0.8s);
+    }
+
+    &:hover::before {
+        left: 100%;
+    }
+
+    // Track and podcast items (Enhanced List Layout)
+    &.track-item,
+    &.podcast-item {
+        display: flex;
+        align-items: center;
+        gap: 2rem;
+        padding: 1.5rem 2rem;
+        background: linear-gradient(135deg, $background-secondary 0%, $background-tertiary 100%);
+
+        .item-image {
+            width: 90px;
+            height: 90px;
+            border-radius: 15px;
+            overflow: hidden;
+            position: relative;
+            flex-shrink: 0;
+            border: 3px solid $border-muted;
+            @include premium-transition;
+
+            img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                @include premium-transition;
+            }
+
+            .play-button {
+                position: absolute;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%) scale(0);
+                width: 4rem;
+                height: 4rem;
+                background: linear-gradient(135deg, $primary-purple 0%, $secondary-purple 100%);
+                border-radius: 50%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                color: white;
+                @include premium-transition;
+                border: 2px solid rgba(255, 255, 255, 0.3);
+                @include glow-effect($primary-purple, 0.6);
+
+                svg {
+                    width: 2rem;
+                    height: 2rem;
+                    margin-left: 3px;
+                }
+            }
+
+            .overlay-play-button {
+                position: absolute;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                opacity: 0;
+                visibility: hidden;
+                @include premium-transition;
+                z-index: 2;
+                background: linear-gradient(135deg, $primary-purple 0%, $secondary-purple 100%) !important;
+                border: 2px solid rgba(255, 255, 255, 0.3) !important;
+                @include glow-effect($primary-purple, 0.8);
+
+                svg {
+                    fill: #ffffff !important;
+                }
+
+                &:hover {
+                    transform: translate(-50%, -50%) scale(1.15);
+                    @include glow-effect($primary-purple, 1);
+                }
+            }
+        }
+
+        &:hover {
+            .item-image {
+                border-color: $border-primary;
+                transform: scale(1.05);
+            }
+
+            .play-button {
+                transform: translate(-50%, -50%) scale(1);
+            }
+
+            .overlay-play-button {
+                opacity: 1;
+                visibility: visible;
+            }
+        }
+
+        .item-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .item-duration {
+            color: $text-secondary;
+            font-size: 1.4rem;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            font-weight: 700;
+            padding: 0.8rem 1.5rem;
+            background: linear-gradient(135deg, $background-card 0%, $background-elevated 100%);
+            border-radius: 12px;
+            border: 1px solid $border-muted;
+        }
+    }
+
+    // Grid items (artist, album, playlist, etc.)
+    &.artist-item,
+    &.album-item,
+    &.playlist-artist-item,
+    &.public-playlist-item,
+    &.profile-item,
+    &.creator-item {
+        text-align: center;
+        background: linear-gradient(145deg, $background-secondary 0%, $background-tertiary 100%);
+
+        .item-image {
+            width: 100%;
+            aspect-ratio: 1;
+            border-radius: 18px;
+            overflow: hidden;
+            margin-bottom: 2rem;
+            position: relative;
+            border: 3px solid $border-muted;
+            @include premium-transition;
+
+            img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                @include premium-transition;
+            }
+
+            .play-button {
+                position: absolute;
+                bottom: 15px;
+                right: 15px;
+                width: 6rem;
+                height: 6rem;
+                background: linear-gradient(135deg, $primary-purple 0%, $secondary-purple 100%);
+                border-radius: 50%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                color: white;
+                opacity: 0;
+                transform: translateY(15px) scale(0.8);
+                @include premium-transition;
+                border: 3px solid rgba(255, 255, 255, 0.3);
+                @include glow-effect($primary-purple, 0.8);
+
+                svg {
+                    width: 2.5rem;
+                    height: 2.5rem;
+                    margin-left: 3px;
+                }
+
+                &:hover {
+                    transform: translateY(0) scale(1.1);
+                    @include glow-effect($primary-purple, 1.2);
+                }
+            }
+        }
+
+        &:hover {
+            .item-image {
+                border-color: $border-primary;
+                transform: scale(1.02);
+
+                .play-button {
+                    opacity: 1;
+                    transform: translateY(0) scale(1);
+                }
+
+                img {
+                    transform: scale(1.05);
+                }
+            }
+        }
+
+        // Enhanced circular images for artists and profiles
+        &.artist-item,
+        &.profile-item,
+        &.creator-item {
+            .item-image,
+            .artist-image,
+            .profile-image,
+            .creator-image {
+                border-radius: 50%;
+                border: 4px solid $border-secondary;
+                width: 70%;
+                margin: 0 auto;
+
+                &:hover {
+                    border-color: $border-primary;
+                    @include glow-effect($primary-purple, 0.8);
+                }
+            }
+        }
+    }
+}
+
+// Enhanced Item Info
+.item-info {
+    .item-title {
+        font-size: 1.8rem;
+        font-weight: 800;
+        color: $text-primary;
+        margin-bottom: 0.8rem;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        letter-spacing: -0.01em;
+        margin-top: 15px;
+        text-shadow: 0 0 15px rgba(139, 69, 255, 0.3);
+        @include premium-transition;
+    }
+    .item-subtitle {
+        font-size: 1.4rem;
+        color: $text-secondary;
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .item-creator {
+        font-size: 1.3rem;
+        color: $text-muted;
+        font-weight: 500;
+        margin-top: 0.2rem;
+        margin-bottom: 0.5rem;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        opacity: 0.9;
+    }
+
+    .item-description {
+        font-size: 1.2rem;
+        color: $text-muted;
+        line-height: 1.5;
+        font-weight: 500;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        line-clamp: 2;
+        -webkit-box-orient: vertical;
+        max-height: 3.6rem;
+    }
+}
+
+// Enhanced Item Stats
+.item-stats {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    margin-top: 1rem;
+    padding: 1rem 1.5rem;
+    background: linear-gradient(135deg, $background-card 0%, $background-elevated 100%);
+    border-radius: 12px;
+    border: 1px solid $border-muted;
+
+    .stat {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-size: 1.2rem;
+        color: $text-muted;
+        font-weight: 600;
+
+        svg {
+            width: 1.6rem;
+            height: 1.6rem;
+            fill: $primary-purple;
+        }
+    }
+
+    .play-count,
+    .follow-count,
+    .listen-count,
+    .save-count,
+    .category {
+        background: linear-gradient(135deg, $background-secondary 0%, $background-tertiary 100%);
+        padding: 0.4rem 1rem;
+        border-radius: 12px;
+        font-weight: 700;
+        font-size: 1.1rem;
+        color: $accent-purple;
+        border: 1px solid $border-muted;
+    }
+}
+
+// Enhanced Explicit Badge
+.explicit-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    background: rgba(139, 69, 255, 0.9);
+    color: white;
+    font-size: 10px;
+    font-weight: 700;
+    border-radius: 3px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    border: 1px solid rgba(139, 69, 255, 0.5);
+    flex-shrink: 0;
+    transition: all 0.25s ease;
+    padding: 0 5px;
+    margin-right: 5px;
+
+    &:hover {
+        background: rgba(139, 69, 255, 1);
+        border-color: rgba(139, 69, 255, 0.8);
+        transform: scale(1.05);
+    }
+}
+
+// Loading States
+.loading {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 4rem;
+    flex-direction: column;
+    gap: 2rem;
+    margin-top: 40px;
+
+    .spinner {
+        width: 5rem;
+        height: 5rem;
+        border: 4px solid $border-muted;
+        border-top: 4px solid $primary-purple;
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+        @include glow-effect($primary-purple, 0.6);
+    }
+
+    p {
+        color: $text-secondary;
+        font-size: 1.4rem;
+        font-weight: 600;
+        @include gradient-text($light-purple, $text-muted);
+    }
+}
+
+// Error States
+.error {
+    text-align: center;
+    padding: 4rem;
+    color: $text-secondary;
+    background: linear-gradient(135deg, $background-card 0%, $background-elevated 100%);
+    border-radius: 20px;
+    border: 2px solid $border-muted;
+    margin: 2rem 0;
+    @include solid-card-effect;
+
+    h3 {
+        font-size: 2.4rem;
+        margin-bottom: 1.5rem;
+        color: #ff6b6b;
+        font-weight: 800;
+        @include gradient-text(#ff6b6b, #ee5a24);
+    }
+
+    p {
+        font-size: 1.4rem;
+        margin-bottom: 2rem;
+        line-height: 1.6;
+    }
+
+    button {
+        background: linear-gradient(135deg, $primary-purple 0%, $secondary-purple 100%);
+        color: white;
+        border: none;
+        padding: 1rem 2.5rem;
+        border-radius: 25px;
+        font-size: 1.2rem;
+        font-weight: 700;
+        cursor: pointer;
+        @include premium-transition;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+
+        &:hover {
+            transform: translateY(-2px);
+            @include glow-effect($primary-purple, 0.8);
+        }
+    }
+}
+
+// Empty States
+.empty,
+.no-results {
+    text-align: center;
+    padding: 6rem 2rem;
+    color: $text-muted;
+
+    .no-results-icon {
+        color: $primary-purple;
+        margin-bottom: 2rem;
+        opacity: 0.7;
+
+        svg {
+            width: 8rem;
+            height: 8rem;
+        }
+    }
+
+    h3 {
+        font-size: 2.8rem;
+        margin-bottom: 1.5rem;
+        font-weight: 800;
+        @include gradient-text($text-secondary, $text-muted);
+    }
+
+    p {
+        font-size: 1.6rem;
+        max-width: 50rem;
+        margin: 0 auto;
+        line-height: 1.6;
+        font-weight: 500;
+    }
+}
+
+// All results layout
+.all-results {
+    .section {
+        &:nth-child(odd) {
+            animation: slideInLeft 0.6s ease-out;
+        }
+
+        &:nth-child(even) {
+            animation: fadeInUp 0.6s ease-out;
+        }
+    }
+}
+
+// Responsive Design
+@media (max-width: 1200px) {
+    .results-grid {
+        grid-template-columns: repeat(auto-fill, minmax(28rem, 1fr));
+        gap: 2rem;
+    }
+
+    .tab {
+        padding: 1rem 2rem;
+        font-size: 1.2rem;
+    }
+
+    .podcasts-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 16px;
+    }
+}
+
+@media (max-width: 768px) {
+    .search-results {
+        padding: 2rem 1rem;
+    }
+
+    .search-header h1 {
+        font-size: 2.4rem;
+    }
+
+    .search-tabs {
+        gap: 0.8rem;
+        justify-content: flex-start;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+    }
+
+    .tab {
+        padding: 1rem 1.8rem;
+        font-size: 1.2rem;
+        min-width: max-content;
+    }
+
+    .results-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+
+    .result-item {
+        &.track-item,
+        &.podcast-item {
+            gap: 1.5rem;
+            padding: 1.2rem 1.5rem;
+
+            .item-image {
+                width: 70px;
+                height: 70px;
+            }
+        }
+    }
+
+    .section .section-header {
+        flex-direction: column;
+        gap: 1.5rem;
+        text-align: center;
+        padding: 1.5rem;
+
+        h2 {
+            font-size: 2.2rem;
+        }
+    }
+
+    .podcasts-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .podcast-item {
+        .podcast-item-content-wrapper {
+            min-height: 240px;
+            padding: 20px;
+        }
+
+        .podcast-item-content-main {
+            .podcast-image {
+                max-height: 300px;
+            }
+        }
+
+        .podcast-item-title span {
+            font-size: 2.4rem;
+        }
+    }
+}
+
+@media (max-width: 480px) {
+    .search-header h1 {
+        font-size: 2rem;
+    }
+
+    .tab {
+        padding: 0.8rem 1.4rem;
+        font-size: 1.1rem;
+    }
+
+    .section .section-header h2 {
+        font-size: 1.8rem;
+    }
+
+    .result-item {
+        &.track-item,
+        &.podcast-item {
+            .item-image {
+                width: 60px;
+                height: 60px;
+            }
+
+            .item-info .item-title {
+                font-size: 1.4rem;
+            }
+        }
+    }
+
+    .profile-image {
+        width: 120px;
+        height: 120px;
+
+        .user-initial {
+            font-size: 24px; // Smaller font size for mobile
+        }
+    }
+
+    .podcast-item {
+        .podcast-item-content-wrapper {
+            min-height: 220px;
+            padding: 16px;
+        }
+
+        .podcast-item-content-main {
+            margin: 16px 0;
+
+            .podcast-image {
+                max-height: 250px;
+            }
+        }
+
+        .podcast-item-title span {
+            font-size: 2rem;
+        }
+
+        .podcast-item-artist span {
+            font-size: 1.2rem;
+        }
+
+        .podcast-item-footer-text > span span {
+            font-size: 1.2rem;
+        }
+    }
+}
+
+// CSS Variables for consistency with PodcastPage
+:root {
+    --font-family-primary: 'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+    --text-white: #ffffff;
+}
+
+// Track Items Layout (similar to Home page)
+.tracks-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.track-item {
+    display: grid;
+    grid-template-columns: 48px 1fr auto auto auto;
+    gap: 16px;
+    align-items: center;
+    padding: 8px 16px;
+    border-radius: 8px;
+    background: linear-gradient(145deg, $background-card 0%, $background-elevated 100%);
+    border: 1px solid $border-muted;
+    @include premium-transition();
+    position: relative;
+    min-height: 64px;
+
+    &:hover {
+        background: linear-gradient(145deg, $background-elevated 0%, $background-quaternary 100%);
+        border-color: $border-secondary;
+        transform: translateY(-2px);
+        box-shadow: 0 8px 25px rgba(139, 69, 255, 0.2);
+    }
+
+    &.has-context-menu {
+        background: linear-gradient(145deg, $background-quaternary 0%, $background-elevated 100%);
+        border-color: $border-primary;
+    }
+
+    &.playing {
+        border-color: $primary-purple;
+        background: linear-gradient(145deg, $primary-purple 0%, $secondary-purple 100%);
+        box-shadow: 0 0 20px rgba(139, 69, 255, 0.4);
+    }
+}
+
+.track-index {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    width: 48px;
+    height: 48px;
+
+    .track-number {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: $text-muted;
+        font-size: 14px;
+        font-weight: 500;
+        opacity: 1;
+        transition: opacity 0.2s;
+
+        svg {
+            opacity: 0.6;
+        }
+    }
+
+    &:hover .track-number {
+        opacity: 0;
+    }
+}
+
+.track-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+    flex: 1;
+
+    .track-image {
+        width: 48px;
+        height: 48px;
+        border-radius: 6px;
+        overflow: hidden;
+        flex-shrink: 0;
+
+        img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+    }
+
+    .track-details {
+        min-width: 0;
+        flex: 1;
+
+        .track-title {
+            .track-title-link {
+                color: $text-primary;
+                text-decoration: none;
+                font-size: 16px;
+                font-weight: 500;
+                line-height: 1.4;
+                display: block;
+                @include premium-transition();
+
+                &:hover {
+                    color: $bright-purple;
+                    text-decoration: underline;
+                }
+            }
+        }
+
+        .track-artist {
+            margin-top: 4px;
+            font-size: 16px;
+            color: $text-muted;
+
+            .track-artist-link {
+                color: $text-muted;
+                text-decoration: none;
+                @include premium-transition();
+
+                &:hover {
+                    color: $text-primary;
+                    text-decoration: underline;
+                }
+            }
+        }
+    }
+}
+
+.track-stats {
+    font-size: 14px;
+    color: $text-muted;
+    text-align: right;
+    min-width: 80px;
+
+    .play-count {
+        display: block;
+    }
+}
+
+.track-duration {
+    font-size: 14px;
+    color: $text-muted;
+    font-weight: 500;
+    text-align: right;
+    min-width: 60px;
+}
+
+.track-actions {
+    opacity: 0;
+    @include premium-transition();
+
+    .context-menu-button {
+        background: none;
+        border: none;
+        color: $text-muted;
+        cursor: pointer;
+        padding: 8px;
+        border-radius: 50%;
+        @include premium-transition();
+
+        &:hover {
+            background: $background-quaternary;
+            color: $text-primary;
+        }
+
+        svg {
+            width: 16px;
+            height: 16px;
+        }
+    }
+}
+
+.track-item:hover .track-actions {
+    opacity: 1;
+}
+
+// Playing animation for tracks
+.playing-animation {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 2px;
+    height: 16px;
+    width: 16px;
+
+    .bar {
+        width: 3px;
+        height: 100%;
+        background: $primary-purple;
+        border-radius: 1px;
+        animation: playing 1s infinite ease-in-out;
+
+        &:nth-child(1) {
+            animation-delay: 0s;
+        }
+
+        &:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        &:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+    }
+}
+
+@keyframes playing {
+    0%,
+    40%,
+    100% {
+        transform: scaleY(0.4);
+        opacity: 0.6;
+    }
+    20% {
+        transform: scaleY(1);
+        opacity: 1;
+    }
+}
+
+// Grid layouts for cards
+.artists-grid,
+.albums-grid,
+.playlists-grid,
+.playlist-artists-grid,
+.creators-grid,
+.profiles-grid,
+.tracks-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 20px;
+}
+
+// Artist Items
+.artist-item {
+    @include solid-card-effect;
+    @include premium-hover-effect;
+    padding: 20px;
+    border-radius: 12px;
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    height: 300px;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+
+    .artist-image {
+        width: 140px;
+        height: 140px;
+        border-radius: 50%;
+        overflow: hidden;
+        margin-bottom: 16px;
+        flex-shrink: 0;
+
+        img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            @include premium-transition();
+        }
+    }
+    .artist-info {
+        flex: 1;
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+
+        .artist-title {
+            color: $text-primary;
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            @include gradient-text();
+
+            // Text overflow handling
+            display: -webkit-box;
+            -webkit-box-orient: vertical;
+            -webkit-line-clamp: 2; // Limit to 2 lines
+            line-clamp: 2;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            line-height: 1.3;
+            min-height: calc(1.3em * 2); // Ensure consistent height for 2 lines
+            max-height: calc(1.3em * 2); // Prevent expansion beyond 2 lines
+        }
+
+        .artist-subtitle {
+            color: $text-muted;
+            font-size: 14px;
+            margin-bottom: 8px;
+
+            // Single line with ellipsis
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .artist-stats {
+            margin-top: auto; // Push to bottom
+
+            .follow-count {
+                color: $text-muted;
+                font-size: 13px;
+
+                // Single line with ellipsis
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
+        }
+    }
+
+    &:hover {
+        .artist-image img {
+            transform: scale(1.05);
+        }
+    }
+}
+
+// Album Items
+.album-item {
+    @include solid-card-effect;
+    @include premium-hover-effect;
+    padding: 20px;
+    border-radius: 12px;
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+
+    .album-image {
+        width: 100%;
+        aspect-ratio: 1;
+        border-radius: 8px;
+        overflow: hidden;
+        margin-bottom: 16px;
+        position: relative;
+
+        img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            @include premium-transition();
+        }
+
+        .play-button {
+            position: absolute;
+            bottom: 8px;
+            right: 8px;
+            opacity: 0;
+            transform: translateY(8px);
+            @include premium-transition;
+        }
+    }
+    .album-info {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+
+        .album-title {
+            color: $text-primary;
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            line-height: 1.3;
+            @include gradient-text();
+
+            // Text overflow handling
+            display: -webkit-box;
+            -webkit-box-orient: vertical;
+            -webkit-line-clamp: 2; // Limit to 2 lines
+            line-clamp: 2;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            min-height: calc(1.3em * 2); // Ensure consistent height for 2 lines
+            max-height: calc(1.3em * 2); // Prevent expansion beyond 2 lines
+        }
+
+        .album-subtitle {
+            color: $text-muted;
+            font-size: 14px;
+            margin-bottom: 8px;
+            line-height: 1.3;
+
+            // Text overflow handling for subtitle
+            display: -webkit-box;
+            -webkit-box-orient: vertical;
+            -webkit-line-clamp: 1; // Limit to 1 line
+            line-clamp: 1;
+            overflow: hidden;
+            text-overflow: ellipsis;
+
+            .album-artist-link {
+                color: $text-muted;
+                text-decoration: none;
+                @include premium-transition();
+
+                &:hover {
+                    color: $text-primary;
+                    text-decoration: underline;
+                }
+            }
+        }
+
+        .album-stats {
+            margin-top: auto; // Push to bottom
+
+            .listen-count {
+                color: $text-muted;
+                font-size: 13px;
+
+                // Single line with ellipsis
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
+        }
+    }
+
+    &:hover {
+        .album-image {
+            img {
+                transform: scale(1.05);
+            }
+
+            .play-button {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    }
+}
+
+// Playlist Items (similar to albums but optimized)
+.public-playlist-item,
+.playlist-artist-item {
+    @include solid-card-effect;
+    @include premium-hover-effect;
+    padding: 16px;
+    border-radius: 12px;
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+    transition: all 0.3s ease;
+
+    &.has-context-menu {
+        border-color: $border-primary;
+        @include glow-effect($primary-purple, 0.4);
+    }
+
+    .playlist-image {
+        width: 100%;
+        aspect-ratio: 1; // Perfect square
+        border-radius: 8px;
+        overflow: hidden;
+        margin-bottom: 12px;
+        position: relative;
+        flex-shrink: 0; // Prevent image from shrinking
+
+        img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; // Maintain aspect ratio, crop if needed
+            object-position: center; // Center the image
+            @include premium-transition();
+        }
+
+        .play-button {
+            position: absolute;
+            bottom: 8px;
+            right: 8px;
+            opacity: 0;
+            transform: translateY(8px);
+            @include premium-transition;
+        }
+    }
+
+    .playlist-info {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        min-height: 0; // Allow flexbox to shrink
+        overflow: hidden; // Prevent content overflow
+
+        .playlist-title {
+            color: $text-primary;
+            font-size: 15px;
+            font-weight: 600;
+            margin-bottom: 6px;
+            line-height: 1.2;
+            @include gradient-text();
+
+            // Text overflow handling - limit to 2 lines
+            display: -webkit-box;
+            -webkit-box-orient: vertical;
+            -webkit-line-clamp: 2;
+            line-clamp: 2;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            height: calc(1.2em * 2); // Fixed height for exactly 2 lines
+        }
+
+        .playlist-type {
+            color: $text-muted;
+            font-size: 13px;
+            line-height: 1.2;
+
+            // Single line with ellipsis
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .playlist-creator {
+            color: $text-muted;
+            font-size: 12px;
+            margin-bottom: 6px;
+            line-height: 1.2;
+            flex-shrink: 0;
+            min-height: 40px;
+
+            // Fixed height container to prevent layout shift
+            display: -webkit-box;
+            -webkit-box-orient: vertical;
+            -webkit-line-clamp: 2;
+            line-clamp: 2;
+            overflow: hidden;
+            text-overflow: ellipsis;
+
+            .playlist-creator-link {
+                color: $text-muted;
+                text-decoration: none;
+                @include premium-transition();
+
+                &:hover {
+                    color: $text-primary;
+                    text-decoration: underline;
+                }
+            }
+        }
+
+        // Combined bottom row with type and stats
+        .playlist-bottom-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 5px; // Push to bottom
+            flex-shrink: 0;
+            gap: 8px;
+
+            .playlist-type {
+                color: $text-muted;
+                font-size: 12px;
+                line-height: 1.2;
+                flex: 1;
+
+                // Single line with ellipsis
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
+
+            .playlist-stats {
+                flex-shrink: 0;
+
+                .save-count {
+                    color: $text-muted;
+                    font-size: 12px;
+                    font-weight: 500;
+
+                    // Single line with ellipsis
+                    white-space: nowrap;
+                    overflow: hidden;
+                    text-overflow: ellipsis;
+                }
+            }
+        }
+
+        // Keep these for backward compatibility if they exist separately
+        .playlist-type {
+            color: $text-muted;
+            font-size: 12px;
+            line-height: 1.2;
+
+            // Single line with ellipsis
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .playlist-stats {
+            margin-top: auto; // Push to bottom
+            flex-shrink: 0;
+
+            .save-count {
+                color: $text-muted;
+                font-size: 12px;
+                font-weight: 500;
+
+                // Single line with ellipsis
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
+        }
+    }
+
+    &:hover {
+        .playlist-image {
+            img {
+                transform: scale(1.05);
+            }
+
+            .play-button {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    }
+}
+
+// Podcast Items (list layout)
+.podcasts-list {
+    @extend .tracks-list;
+}
+
+.podcast-item {
+    @extend .track-item;
+
+    .podcast-index {
+        @extend .track-index;
+
+        .podcast-number {
+            @extend .track-number;
+        }
+    }
+
+    .podcast-info {
+        @extend .track-info;
+
+        .podcast-image {
+            @extend .track-image;
+        }
+
+        .podcast-details {
+            @extend .track-details;
+
+            .podcast-title {
+                @extend .track-title;
+
+                .podcast-title-link {
+                    @extend .track-title-link;
+                }
+            }
+
+            .podcast-publisher {
+                @extend .track-artist;
+
+                .podcast-publisher-link {
+                    @extend .track-artist-link;
+                }
+            }
+
+            .podcast-description {
+                margin-top: 4px;
+                font-size: 13px;
+                color: $text-muted;
+                opacity: 0.8;
+                line-height: 1.3;
+            }
+        }
+    }
+
+    .podcast-stats {
+        @extend .track-stats;
+    }
+
+    .podcast-duration {
+        @extend .track-duration;
+
+        .explicit-badge {
+            margin-left: 8px;
+            background: $accent-purple;
+            color: $text-primary;
+            font-size: 10px;
+            font-weight: 600;
+            padding: 2px 6px;
+            border-radius: 3px;
+        }
+    }
+}
+
+// Creator and Profile Items (grid layout)
+.creator-item,
+.profile-item {
+    @include solid-card-effect;
+    @include premium-hover-effect;
+    padding: 20px;
+    border-radius: 12px;
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    height: 300px; // Fixed height to ensure all items are the same height
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+
+    .creator-image,
+    .profile-image {
+        width: 140px;
+        height: 140px;
+        border-radius: 50%;
+        overflow: hidden;
+        margin-bottom: 16px;
+        flex-shrink: 0;
+
+        img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            @include premium-transition();
+        }
+    }
+
+    .creator-info,
+    .profile-info {
+        flex: 1;
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+
+        .creator-title,
+        .profile-title {
+            color: $text-primary;
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            @include gradient-text();
+
+            // Text overflow handling
+            display: -webkit-box;
+            -webkit-box-orient: vertical;
+            -webkit-line-clamp: 2; // Limit to 2 lines
+            line-clamp: 2;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            line-height: 1.3;
+            min-height: calc(1.3em * 2); // Ensure consistent height for 2 lines
+            max-height: calc(1.3em * 2); // Prevent expansion beyond 2 lines
+        }
+
+        .creator-subtitle,
+        .profile-subtitle {
+            color: $text-muted;
+            font-size: 14px;
+            margin-bottom: 8px;
+
+            // Single line with ellipsis
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .creator-stats,
+        .profile-stats {
+            margin-top: auto; // Push to bottom
+
+            .category,
+            .follow-count {
+                color: $text-muted;
+                font-size: 13px;
+
+                // Single line with ellipsis
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
+        }
+    }
+
+    &:hover {
+        .creator-image img,
+        .profile-image img {
+            transform: scale(1.05);
+        }
+    }
+}
+
+// Responsive adjustments
+@media (max-width: 1200px) {
+    .artists-grid,
+    .albums-grid,
+    .playlists-grid,
+    .playlist-artists-grid,
+    .creators-grid,
+    .profiles-grid {
+        grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+        gap: 16px;
+    }
+
+    .podcasts-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 16px;
+    }
+}
+
+@media (max-width: 768px) {
+    .track-item {
+        grid-template-columns: 40px 1fr auto;
+        gap: 12px;
+        padding: 8px 12px;
+
+        .track-stats,
+        .track-actions {
+            display: none;
+        }
+
+        .track-info {
+            .track-image {
+                width: 40px;
+                height: 40px;
+            }
+        }
+    }
+
+    .artists-grid,
+    .albums-grid,
+    .playlists-grid,
+    .playlist-artists-grid,
+    .creators-grid,
+    .profiles-grid {
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+        gap: 12px;
+    }
+    .artist-item,
+    .album-item,
+    .public-playlist-item,
+    .playlist-artist-item,
+    .creator-item,
+    .profile-item {
+        height: 240px; // Fixed height for mobile too
+        padding: 16px;
+        .artist-image,
+        .album-image,
+        .playlist-image,
+        .creator-image,
+        .profile-image {
+            width: 120px;
+            height: 120px;
+
+            .user-initial {
+                font-size: 24px; // Smaller font size for mobile
+            }
+        }
+
+        // Adjust text sizing for smaller cards on mobile
+        .artist-info,
+        .album-info,
+        .playlist-info,
+        .creator-info,
+        .profile-info {
+            .artist-title,
+            .album-title,
+            .playlist-title,
+            .creator-title,
+            .profile-title {
+                font-size: 16px;
+                min-height: calc(1.3em * 2); // Maintain 2-line height
+                max-height: calc(1.3em * 2);
+            }
+
+            .artist-subtitle,
+            .album-subtitle,
+            .playlist-subtitle,
+            .creator-subtitle,
+            .profile-subtitle {
+                font-size: 13px;
+            }
+
+            .artist-stats,
+            .album-stats,
+            .playlist-stats,
+            .creator-stats,
+            .profile-stats {
+                font-size: 12px;
+            }
+        }
+    }
+
+    .podcasts-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .podcast-item {
+        .podcast-item-content-wrapper {
+            min-height: 240px;
+            padding: 20px;
+        }
+
+        .podcast-item-content-main {
+            .podcast-image {
+                max-height: 300px;
+            }
+        }
+
+        .podcast-item-title span {
+            font-size: 2.4rem;
+        }
+    }
+}
+
+@media (max-width: 480px) {
+    .search-header h1 {
+        font-size: 2rem;
+    }
+
+    .tab {
+        padding: 0.8rem 1.4rem;
+        font-size: 1.1rem;
+    }
+
+    .section .section-header h2 {
+        font-size: 1.8rem;
+    }
+
+    .result-item {
+        &.track-item,
+        &.podcast-item {
+            .item-image {
+                width: 60px;
+                height: 60px;
+            }
+
+            .item-info .item-title {
+                font-size: 1.4rem;
+            }
+        }
+    }
+
+    .profile-image {
+        width: 120px;
+        height: 120px;
+
+        .user-initial {
+            font-size: 24px; // Smaller font size for mobile
+        }
+    }
+
+    .podcast-item {
+        .podcast-item-content-wrapper {
+            min-height: 220px;
+            padding: 16px;
+        }
+
+        .podcast-item-content-main {
+            margin: 16px 0;
+
+            .podcast-image {
+                max-height: 250px;
+            }
+        }
+
+        .podcast-item-title span {
+            font-size: 2rem;
+        }
+
+        .podcast-item-artist span {
+            font-size: 1.2rem;
+        }
+
+        .podcast-item-footer-text > span span {
+            font-size: 1.2rem;
+        }
+    }
+}
+
+// Track Card Items (Grid Layout for "Top Songs" in All tab)
+.track-card {
+    @include solid-card-effect;
+    @include premium-hover-effect;
+    padding: 20px;
+    border-radius: 12px;
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    cursor: pointer;
+
+    &.has-context-menu {
+        background: linear-gradient(145deg, $background-quaternary 0%, $background-elevated 100%);
+        border-color: $border-primary;
+        box-shadow: 0 0 20px rgba(139, 69, 255, 0.4);
+    }
+
+    .track-card-image {
+        width: 100%;
+        border-radius: 8px;
+        overflow: hidden;
+        margin-bottom: 16px;
+        position: relative;
+        flex-shrink: 0;
+        aspect-ratio: 1/1;
+
+        img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            @include premium-transition();
+        }
+
+        .play-button {
+            position: absolute;
+            bottom: 8px;
+            right: 8px;
+            opacity: 0;
+            transform: translateY(10px);
+            @include premium-transition;
+        }
+    }
+
+    &:hover .track-card-image .play-button {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    .track-card-info {
+        flex: 1;
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        .track-card-title {
+            color: $text-primary;
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            line-height: 1.3;
+            min-height: 42px;
+
+            // Text overflow handling
+            display: -webkit-box;
+            -webkit-box-orient: vertical;
+            -webkit-line-clamp: 2;
+            line-clamp: 2;
+            overflow: hidden;
+            text-overflow: ellipsis;
+
+            .track-title-link {
+                color: inherit;
+                text-decoration: none;
+                @include premium-transition();
+
+                &:hover {
+                    @include gradient-text();
+                }
+            }
+        }
+        .track-card-artist {
+            color: $text-muted;
+            font-size: 16px;
+            font-weight: 400;
+            margin-bottom: 12px;
+            line-height: 1.4;
+
+            // Text overflow handling
+            display: -webkit-box;
+            -webkit-box-orient: vertical;
+            -webkit-line-clamp: 2;
+            line-clamp: 2;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            a,
+            .track-artist-link {
+                color: inherit;
+                text-decoration: none;
+                @include premium-transition();
+
+                &:hover {
+                    color: $text-accent;
+                    text-decoration: underline;
+                }
+            }
+
+            .track-artist {
+                color: inherit;
+            }
+        }
+
+        .track-card-stats {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            color: $text-muted;
+            font-size: 13px;
+            font-weight: 400;
+            margin-top: auto;
+
+            .play-count {
+                color: $text-accent;
+                font-weight: 500;
+            }
+
+            .track-duration {
+                color: $text-muted;
+            }
+        }
+    }
+}
+
+// User initial avatar styles
+.user-initial {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 40px;
+    font-weight: 700;
+    color: white;
+    text-transform: uppercase;
+    font-family: 'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    position: relative;
+
+    &::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        border-radius: 50%;
+        background: linear-gradient(135deg, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0.05) 100%);
+        pointer-events: none;
+    }
+}
+
+// Podcast Grid Layout (consistent with podcast page)
+.podcasts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.podcasts-grid-container {
+    width: 100%;
+
+    .loading-more {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 40px 20px;
+        color: $text-muted;
+
+        .spinner {
+            width: 32px;
+            height: 32px;
+            border: 3px solid rgba(139, 69, 255, 0.3);
+            border-top: 3px solid $primary-purple;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-bottom: 16px;
+        }
+
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        p {
+            font-size: 14px;
+            margin: 0;
+        }
+    }
+
+    .no-more-results {
+        text-align: center;
+        padding: 40px 20px;
+        color: $text-muted;
+
+        p {
+            font-size: 14px;
+            margin: 0;
+        }
+    }
+}
+
+// Podcast Item Styles - 100% identical to PodcastPage
+.podcast-item {
+    background: rgba(139, 69, 255, 0.08);
+    border-radius: 12px;
+    transition: all 0.3s ease;
+    border: 1px solid rgba(139, 69, 255, 0.2);
+
+    &:hover {
+        background: rgba(139, 69, 255, 0.15);
+        border-color: rgba(139, 69, 255, 0.4);
+        transform: translateY(-2px);
+        box-shadow: 0 8px 25px rgba(139, 69, 255, 0.3);
+    }
+}
+
+.podcast-item-wrapper {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+    -webkit-box-align: center;
+}
+
+.podcast-item-container {
+    padding: 12px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+}
+
+.podcast-item-header {
+    -webkit-box-orient: horizontal;
+    height: 20px;
+    width: 100%;
+}
+
+.podcast-item-content {
+    position: relative;
+    width: 100%;
+    cursor: pointer;
+    border-radius: 8px;
+    overflow: hidden;
+    background: linear-gradient(135deg, rgba(139, 69, 255, 0.1) 0%, rgba(88, 47, 255, 0.15) 100%);
+    transition: all 0.3s ease;
+
+    &:hover {
+        border-color: rgba(139, 69, 255, 0.5);
+        box-shadow: 0 8px 30px rgba(139, 69, 255, 0.3);
+        transform: translateY(-3px);
+    }
+}
+
+.podcast-item-backdrop {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(
+        180deg,
+        rgba(139, 69, 255, 0.1) 0%,
+        rgba(88, 47, 255, 0.2) 50%,
+        rgba(26, 11, 46, 0.8) 100%
+    );
+    z-index: 1;
+}
+
+.podcast-item-content-wrapper {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    aspect-ratio: 0.769;
+    justify-content: space-between;
+    border-radius: 8px;
+    overflow: hidden;
+    padding: 25px;
+    position: relative;
+    z-index: 2;
+}
+
+.podcast-item-content-header {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.podcast-item-title {
+    width: 100%;
+}
+
+.podcast-item-title span {
+    font-weight: 700;
+    font-family: var(--font-family-primary);
+    font-size: 2.8rem;
+    color: var(--text-white);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    -webkit-box-orient: vertical;
+    white-space: unset;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+
+// Podcast title link styling
+.podcast-title-link {
+    text-decoration: none;
+    color: inherit;
+    transition: all 0.2s ease;
+
+    &:hover {
+        text-decoration: underline;
+        color: var(--text-white);
+        text-underline-offset: 4px;
+        text-decoration-thickness: 2px;
+    }
+
+    span {
+        transition: color 0.2s ease;
+    }
+}
+
+.podcast-item-artist {
+    display: flex;
+    gap: 4px;
+    align-items: center;
+}
+
+.podcast-item-artist span {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 1.4rem;
+    font-family: var(--font-family-primary);
+}
+
+.podcast-item-artist span.podcast-artist-name {
+    color: var(--text-white);
+    font-weight: 600;
+}
+
+// Podcast artist link styling
+.podcast-artist-link {
+    text-decoration: none;
+    color: inherit;
+    transition: all 0.2s ease;
+
+    &:hover {
+        span.podcast-artist-name {
+            text-decoration: underline;
+            text-underline-offset: 2px;
+            text-decoration-thickness: 1px;
+        }
+    }
+
+    span {
+        transition: all 0.2s ease;
+    }
+}
+
+.podcast-item-content-main {
+    flex: 1 auto;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    z-index: 3;
+    margin: 24px 0px;
+    -webkit-box-flex: 1;
+    text-decoration: none;
+    -webkit-box-pack: center;
+    -webkit-box-align: center;
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+}
+
+.podcast-image {
+    border-radius: 6px;
+    overflow: hidden;
+    position: relative;
+    height: 95%;
+    max-height: 400px;
+    aspect-ratio: 1/1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1;
+    box-shadow: 0 8px 24px rgba(139, 69, 255, 0.4), 0 4px 12px rgba(0, 0, 0, 0.3);
+    transition: all 0.3s ease;
+    border: 2px solid rgba(139, 69, 255, 0.3);
+
+    &:hover {
+        transform: scale(1.02);
+        box-shadow: 0 12px 35px rgba(139, 69, 255, 0.6), 0 6px 18px rgba(0, 0, 0, 0.4);
+        border-color: rgba(139, 69, 255, 0.6);
+    }
+}
+
+.podcast-image-wrapper {
+    width: 100%;
+    padding-bottom: 100%;
+    position: relative;
+}
+
+.podcast-image img {
+    height: 100%;
+    width: 100%;
+    position: absolute;
+    display: block;
+    left: 0;
+    top: 0;
+    object-fit: cover;
+    object-position: center center;
+    overflow-clip-margin: content-box;
+    overflow: clip;
+    filter: drop-shadow(0 0 15px rgba(139, 69, 255, 0.4)) drop-shadow(0 0 8px rgba(255, 255, 255, 0.1));
+}
+
+.podcast-item-content-footer {
+    -webkit-box-orient: vertical;
+    height: 80px;
+    will-change: height;
+    transition: height 0.4s ease;
+    position: relative;
+    z-index: 2;
+    display: flex;
+    max-width: 100%;
+    width: 100%;
+    flex-direction: column;
+    justify-content: space-between;
+    flex-shrink: 0;
+    overflow: hidden;
+}
+
+.podcast-item-footer-text {
+    overflow: hidden;
+    margin-bottom: 8px;
+    flex-shrink: 0;
+    height: 80px;
+    position: relative;
+}
+
+.podcast-item-footer-text > span {
+    display: -webkit-box;
+    line-height: 1.6;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    -webkit-box-orient: vertical;
+    color: var(--text-white);
+}
+
+.podcast-item-footer-text > span span {
+    font-size: 1.4rem;
+    color: rgba(255, 255, 255, 0.8);
+    font-family: var(--font-family-primary);
+    display: inline;
+}
+
+.podcast-item-footer-text > span span.date-add,
+.podcast-item-footer-text > span span.duration {
+    display: inline-flex;
+    gap: 4px;
+    color: var(--text-white) !important;
+    margin-right: 4px;
+    width: fit-content;
+    font-weight: 600;
+}
+
+.podcast-item-footer-text > span span.date-add::after,
+.podcast-item-footer-text > span span.duration::after {
+    display: block;
+    content: '•';
+    font-family: var(--font-family-primary);
+    color: var(--text-white);
+    font-size: 1.4rem;
+}
+
+.podcast-item .desc {
+    text-overflow: ellipsis;
+    overflow: hidden;
+    position: relative;
+}
+
+.podcast-item-footer-control {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 15px;
+    height: 48px;
+    padding: 0 20px;
+    margin-bottom: 10px;
+    opacity: 0;
+    transition: all 0.4s ease;
+    visibility: hidden;
+    background: linear-gradient(90deg, transparent 0%, rgba(139, 69, 255, 0.1) 100%);
+    border-radius: 8px;
+}
+
+.podcast-item-footer-control button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    padding: unset;
+    border: 1px solid rgba(139, 69, 255, 0.3);
+    border-radius: 50%;
+    background: rgba(139, 69, 255, 0.1);
+    backdrop-filter: blur(10px);
+
+    &:hover {
+        transform: scale(1.1);
+        border-color: rgba(139, 69, 255, 0.6);
+        background: rgba(139, 69, 255, 0.2);
+        box-shadow: 0 4px 15px rgba(139, 69, 255, 0.4);
+    }
+}
+
+.podcast-item-footer-control button:hover {
+    transform: scale(1.1);
+}
+
+.podcast-item-footer-control button span {
+    width: 100%;
+    height: 100%;
+    align-items: center;
+    justify-content: center;
+    display: flex;
+}
+
+.podcast-item-footer-control button.btn-more-option {
+    width: 32px;
+    height: 32px;
+}
+
+.podcast-item-footer-control button.btn-play-music {
+    width: 40px;
+    height: 40px;
+    background: linear-gradient(135deg, #8b45ff 0%, #582fff 100%);
+    padding: 12px;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+
+    &:hover {
+        background: linear-gradient(135deg, #9d5aff 0%, #6b3fff 100%);
+        border-color: rgba(255, 255, 255, 0.4);
+        box-shadow: 0 6px 20px rgba(139, 69, 255, 0.6);
+    }
+}
+
+.podcast-item-footer-control button span svg {
+    width: 100%;
+    fill: rgba(255, 255, 255, 0.9);
+    transition: fill 0.3s ease;
+}
+
+.podcast-item-footer-control button.btn-play-music svg {
+    fill: #fff;
+}
+
+.podcast-item-footer-control button:hover span svg {
+    fill: #fff;
+}
+
+.podcast-item-content-wrapper:hover .podcast-item-content-footer {
+    height: calc(80px + 60px);
+}
+
+.podcast-item-content-wrapper:hover .podcast-item-footer-control {
+    opacity: 1;
+    visibility: visible;
+}
+
+.podcast-item-footer-control .btn-play-music.playing {
+    background: linear-gradient(135deg, #ff6b35 0%, #f7931e 100%);
+    border-color: rgba(255, 255, 255, 0.5);
+    box-shadow: 0 6px 20px rgba(255, 107, 53, 0.5);
+}
+
+.podcast-item-footer-control .btn-play-music .btn-will-play {
+    display: flex;
+}
+
+.podcast-item-footer-control .btn-play-music .btn-will-pause {
+    display: none;
+}
+
+.podcast-item-footer-control .btn-play-music.playing .btn-will-play {
+    display: none;
+}
+
+.podcast-item-footer-control .btn-play-music.playing .btn-will-pause {
+    display: flex;
+}
+
+/* ============ Favorite Button Animations - identical to PodcastPage ============ */
+
+/* Base favorite button styles */
+.podcast-item-footer-control button.btn-add-music-playlist {
+    width: 32px;
+    height: 32px;
+    position: relative;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+    &.favorited span svg {
+        fill: #a073ff;
+        stroke: none;
+        animation: heartBeatEnhanced 0.8s ease-out;
+    }
+
+    &:not(.favorited) span svg {
+        fill: none;
+        stroke: rgba(255, 255, 255, 0.7);
+        stroke-width: 1.5;
+        transition: all 0.3s ease;
+    }
+
+    &:hover:not(.favorited) span svg {
+        stroke: #fff;
+        transform: scale(1.15);
+        filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.4));
+    }
+
+    &.loading {
+        opacity: 0.7;
+        cursor: not-allowed;
+
+        span svg {
+            animation: heartPulseLoading 1.2s ease-in-out infinite;
+        }
+    }
+
+    /* Animation states */
+    &.adding span svg {
+        animation: heartAddEnhanced 1s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    }
+
+    &.removing span svg {
+        animation: heartRemoveEnhanced 0.7s ease-out;
+    }
+
+    &.success span svg {
+        animation: heartSuccessPulse 0.6s ease-out;
+    }
+
+    &.error span svg {
+        animation: heartErrorShake 0.5s ease-out;
+        stroke: #ff6b6b;
+        fill: #ff6b6b;
+    }
+}
+
+/* Enhanced heart beat animation */
+@keyframes heartBeatEnhanced {
+    0% {
+        transform: scale(1);
+        filter: drop-shadow(0 0 0px rgba(160, 115, 255, 0));
+    }
+    15% {
+        transform: scale(1.4);
+        filter: drop-shadow(0 0 12px rgba(160, 115, 255, 0.7));
+    }
+    30% {
+        transform: scale(1.1);
+        filter: drop-shadow(0 0 8px rgba(160, 115, 255, 0.5));
+    }
+    45% {
+        transform: scale(1.35);
+        filter: drop-shadow(0 0 15px rgba(160, 115, 255, 0.8));
+    }
+    60% {
+        transform: scale(1.05);
+        filter: drop-shadow(0 0 6px rgba(160, 115, 255, 0.4));
+    }
+    75% {
+        transform: scale(1.2);
+        filter: drop-shadow(0 0 10px rgba(160, 115, 255, 0.6));
+    }
+    100% {
+        transform: scale(1);
+        filter: drop-shadow(0 0 4px rgba(160, 115, 255, 0.3));
+    }
+}
+
+/* Heart add animation */
+@keyframes heartAddEnhanced {
+    0% {
+        transform: scale(1);
+        fill: none;
+        stroke: rgba(255, 255, 255, 0.7);
+    }
+    25% {
+        transform: scale(1.3);
+        fill: rgba(160, 115, 255, 0.3);
+        stroke: rgba(160, 115, 255, 0.8);
+    }
+    50% {
+        transform: scale(0.9);
+        fill: rgba(160, 115, 255, 0.7);
+        stroke: none;
+    }
+    75% {
+        transform: scale(1.2);
+        fill: #a073ff;
+        filter: drop-shadow(0 0 12px rgba(160, 115, 255, 0.8));
+    }
+    100% {
+        transform: scale(1);
+        fill: #a073ff;
+        stroke: none;
+        filter: drop-shadow(0 0 4px rgba(160, 115, 255, 0.4));
+    }
+}
+
+/* Heart remove animation */
+@keyframes heartRemoveEnhanced {
+    0% {
+        transform: scale(1);
+        fill: #a073ff;
+        filter: drop-shadow(0 0 4px rgba(160, 115, 255, 0.4));
+    }
+    25% {
+        transform: scale(1.2);
+        fill: rgba(160, 115, 255, 0.8);
+        filter: drop-shadow(0 0 8px rgba(160, 115, 255, 0.6));
+    }
+    50% {
+        transform: scale(0.8);
+        fill: rgba(160, 115, 255, 0.4);
+        stroke: rgba(255, 255, 255, 0.5);
+    }
+    75% {
+        transform: scale(1.1);
+        fill: none;
+        stroke: rgba(255, 255, 255, 0.7);
+        stroke-width: 1.5;
+    }
+    100% {
+        transform: scale(1);
+        fill: none;
+        stroke: rgba(255, 255, 255, 0.7);
+        stroke-width: 1.5;
+        filter: none;
+    }
+}
+
+/* Loading pulse animation */
+@keyframes heartPulseLoading {
+    0%,
+    100% {
+        transform: scale(1);
+        opacity: 0.7;
+    }
+    50% {
+        transform: scale(1.1);
+        opacity: 1;
+    }
+}
+
+/* Success pulse animation */
+@keyframes heartSuccessPulse {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.3);
+        filter: drop-shadow(0 0 15px rgba(160, 115, 255, 1));
+    }
+    100% {
+        transform: scale(1);
+        filter: drop-shadow(0 0 4px rgba(160, 115, 255, 0.4));
+    }
+}
+
+/* Error shake animation */
+@keyframes heartErrorShake {
+    0%,
+    100% {
+        transform: translateX(0);
+    }
+    25% {
+        transform: translateX(-3px);
+    }
+    75% {
+        transform: translateX(3px);
+    }
+}
+
+/* Hover effects for better UX */
+.podcast-item-footer-control button.btn-add-music-playlist:hover:not(.loading) {
+    transform: scale(1.05);
+}
+
+.podcast-item-footer-control button.btn-add-music-playlist.favorited:hover {
+    filter: brightness(1.1);
+}
+
+.podcast-item-footer-control button.btn-add-music-playlist:hover span svg {
+    fill: var(--text-white);
+}
+
+// Simple Play Button Styles (matching track-card style)
+.album-item .album-image .play-button,
+.playlist-artist-item .playlist-image .play-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    cursor: pointer;
+    position: absolute;
+    bottom: 8px;
+    right: 8px;
+    opacity: 0;
+    transform: translateY(8px);
+    transition: all 0.2s ease;
+    background-color: var(--spotify-primary-color);
+    box-shadow: 0 8px 8px rgba(0, 0, 0, 0.3);
+
+    svg {
+        width: 24px;
+        height: 24px;
+        fill: #000;
+        margin-left: 2px; // Optical alignment for play icon
+    }
+
+    &:hover {
+        transform: translateY(-2px) scale(1.05);
+        background-color: var(--color-spotify-primary);
+    }
+}
+
+// Show play button on hover (matching track-card behavior)
+.album-item:hover .album-image .play-button,
+.playlist-artist-item:hover .playlist-image .play-button {
+    opacity: 1;
+    transform: translateY(0);
+}

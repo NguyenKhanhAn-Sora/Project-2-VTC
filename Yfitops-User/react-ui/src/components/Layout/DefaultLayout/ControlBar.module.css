@@ -1,0 +1,111 @@
+.control-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  background-color: #181818;
+  border-top: 1px solid #282828;
+  z-index: 100;
+  padding: 16px;
+  height: 90px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: transform 0.3s ease;
+}
+.control-bar:empty {
+  transform: translateY(100%);
+}
+
+.player-placeholder {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  opacity: 0.5;
+}
+
+.track-info-placeholder {
+  display: flex;
+  align-items: center;
+  width: 30%;
+}
+
+.album-art-placeholder {
+  width: 56px;
+  height: 56px;
+  background-color: #333;
+  border-radius: 4px;
+  margin-right: 16px;
+}
+
+.track-details-placeholder {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.track-title-placeholder {
+  font-size: 14px;
+  font-weight: 500;
+  color: #fff;
+  margin-bottom: 4px;
+}
+
+.artist-placeholder {
+  font-size: 12px;
+  color: #a7a7a7;
+}
+
+.controls-placeholder {
+  width: 40%;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+}
+
+.playback-speed-button {
+  background: none;
+  border: 1px solid #535353;
+  color: #b3b3b3;
+  padding: 6px 10px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 12px;
+  margin-left: 16px;
+  position: relative;
+}
+.playback-speed-button:hover {
+  border-color: #fff;
+  color: #fff;
+}
+
+.playback-speed-dropdown {
+  position: absolute;
+  bottom: calc(100% + 5px);
+  right: 0;
+  background-color: #282828;
+  border-radius: 4px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+  z-index: 110;
+  width: 100px;
+}
+.playback-speed-dropdown ul {
+  list-style: none;
+  margin: 0;
+  padding: 4px 0;
+}
+.playback-speed-dropdown li {
+  padding: 8px 12px;
+  color: #b3b3b3;
+  cursor: pointer;
+  font-size: 13px;
+}
+.playback-speed-dropdown li:hover {
+  background-color: #3e3e3e;
+  color: #fff;
+}/*# sourceMappingURL=ControlBar.module.css.map */

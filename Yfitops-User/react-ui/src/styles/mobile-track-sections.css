@@ -1,0 +1,108 @@
+/* Mobile Track Section Utilities */
+/* This file ensures all track sections show 2 items visible (like Music page) on mobile */
+
+@media (max-width: 768px) {
+    /* Target all track item containers across different components */
+    .track-item,
+    .section-item-list--item,
+    .home-section-item .section-item-list > *,
+    .music-page--root .section-container .section-item-list > *,
+    .scrollable-list > * {
+        flex: 0 0 calc(50% - 8px) !important; /* Show 2 items in viewport */
+        max-width: calc(50% - 8px) !important;
+        margin: 4px !important;
+        min-width: calc(50% - 8px) !important; /* Prevent shrinking */
+    }
+
+    /* Ensure proper horizontal scrolling for all section lists */
+    .section-item-list,
+    .scrollable-list,
+    .home-section-item .section-item-list {
+        overflow-x: auto !important;
+        scroll-behavior: smooth !important;
+        -webkit-overflow-scrolling: touch !important;
+        flex-wrap: nowrap !important;
+
+        /* Hide scrollbars but keep functionality */
+        scrollbar-width: none !important;
+        -ms-overflow-style: none !important;
+
+        &::-webkit-scrollbar {
+            display: none !important;
+        }
+    }
+
+    /* For grid-based layouts - force horizontal scroll instead */
+    .track-grid,
+    .tracks-grid,
+    .section-grid,
+    .music-grid {
+        display: flex !important; /* Convert grid to flex for horizontal scroll */
+        overflow-x: auto !important;
+        gap: 8px !important;
+
+        > * {
+            flex: 0 0 calc(50% - 4px) !important;
+            max-width: calc(50% - 4px) !important;
+        }
+    }
+
+    /* Adjust section containers for mobile */
+    .home-section-wrapper,
+    .sections-container {
+        padding: 16px 12px !important;
+    }
+
+    /* Adjust text sizes for mobile */
+    .section-item-title,
+    .section-title {
+        font-size: 1.8rem !important;
+    }
+
+    .item-wrapper-name,
+    .item-wrapper-artist {
+        font-size: 1.2rem !important;
+        line-height: 1.3 !important;
+    }
+
+    /* Hide scroll buttons on very small screens */
+    @media (max-width: 480px) {
+        .scroll-button {
+            display: none !important;
+        }
+
+        .gradient-overlay-left,
+        .gradient-overlay-right {
+            display: none !important;
+        }
+    }
+}
+
+/* Ensure track items maintain aspect ratio */
+.track-item .item-wrapper-image,
+.section-item-list--item .item-wrapper-image {
+    aspect-ratio: 1 / 1;
+    width: 100%;
+}
+
+/* Additional mobile optimizations */
+@media (max-width: 768px) {
+    /* Better touch targets */
+    .track-item,
+    .section-item-list--item {
+        min-height: 44px;
+        cursor: pointer;
+        -webkit-tap-highlight-color: rgba(139, 69, 255, 0.2);
+    }
+
+    /* Improve readability */
+    .item-wrapper-info {
+        padding: 8px 4px;
+    }
+
+    /* Better spacing for mobile */
+    .home-section-item,
+    .section-container {
+        margin-bottom: 24px;
+    }
+}

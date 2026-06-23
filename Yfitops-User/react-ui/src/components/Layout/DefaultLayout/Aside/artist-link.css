@@ -1,0 +1,11 @@
+.artist-link {
+    text-decoration: none;
+    transition: all 0.2s ease;
+    display: inline-block;
+}
+
+.artist-link:hover .music-artist {
+    color: #8b45ff;
+    text-shadow: 0 2px 10px rgba(139, 69, 255, 0.6);
+    text-decoration: underline;
+}

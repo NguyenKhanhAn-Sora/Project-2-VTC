@@ -1,0 +1,105 @@
+.page-wrapper {
+    height: 100%;
+    width: 100%;
+    overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+}
+
+.page-content {
+    min-height: 100%;
+    background: var(--background-base);
+    position: relative;
+
+    &.with-padding {
+        padding: 16px;
+    }
+}
+
+// Mobile-specific optimizations
+@media (max-width: 768px) {
+    .page-content {
+        // Better text rendering on mobile
+        text-rendering: optimizeLegibility;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+
+        // Prevent text size adjustment on mobile
+        -webkit-text-size-adjust: 100%;
+        -ms-text-size-adjust: 100%;
+
+        // Better tap highlighting
+        -webkit-tap-highlight-color: rgba(139, 69, 255, 0.2);
+
+        &.with-padding {
+            padding: 12px;
+        }
+    }
+
+    // Touch-friendly spacing
+    * {
+        // Ensure all interactive elements have enough space
+        &:focus {
+            outline: 2px solid var(--purple-primary);
+            outline-offset: 2px;
+        }
+    }
+
+    // Better button and link spacing
+    button,
+    a {
+        margin: 2px;
+        padding: 8px 12px;
+        min-height: 44px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+}
+
+// Safe area support
+@supports (padding: max(0px)) {
+    .page-content.with-padding {
+        padding-left: max(16px, env(safe-area-inset-left));
+        padding-right: max(16px, env(safe-area-inset-right));
+
+        @media (max-width: 768px) {
+            padding-left: max(12px, env(safe-area-inset-left));
+            padding-right: max(12px, env(safe-area-inset-right));
+        }
+    }
+}
+
+// Dark mode enhancements for mobile
+@media (prefers-color-scheme: dark) {
+    .page-content {
+        // Better contrast for mobile reading
+        color: #ffffff;
+
+        // Softer text for reduced eye strain
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6 {
+            color: #f5f5f5;
+        }
+
+        p,
+        span,
+        div {
+            color: #e0e0e0;
+        }
+    }
+}
+
+// Reduce motion for accessibility
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}

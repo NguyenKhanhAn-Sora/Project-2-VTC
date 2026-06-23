@@ -1,0 +1,431 @@
+.control-bar {
+  width: 100%;
+  height: 80px;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  background-color: var(--background-base);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  padding: 8px;
+}
+
+.control-bar-wrapper {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.music-info-wrapper--cbar {
+  width: 30%;
+  min-width: 180px;
+  display: flex;
+  gap: 15px;
+  align-items: center;
+}
+
+.music-image-cbar {
+  width: 56px;
+  height: 56px;
+  overflow: hidden;
+  border-radius: 5px;
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+.music-image-cbar img {
+  width: 100%;
+  -o-object-fit: contain;
+     object-fit: contain;
+}
+
+.music-info-cbar {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 80px;
+  max-width: calc(100% - 80px);
+  width: 100%;
+  overflow: hidden;
+  align-items: flex-start;
+}
+
+.music-info-cbar .music-name-cbar {
+  font-size: 1.4rem;
+  color: var(--text-white);
+  font-weight: 400;
+  font-family: var(--font-family-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  width: 100%;
+  max-width: 100%;
+  display: block;
+}
+
+.music-artist-cbar {
+  font-size: 1.2rem;
+  color: var(--text-subdued);
+  font-family: var(--font-family-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  width: 100%;
+  max-width: 100%;
+  display: block;
+}
+
+.music-info-wrapper--cbar button {
+  width: 32px;
+  height: 32px;
+  padding: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.music-info-wrapper--cbar button span {
+  width: 100%;
+  height: 100%;
+}
+
+.music-info-wrapper--cbar button span svg {
+  width: 100%;
+  fill: var(--text-subdued);
+  transition: all 0.3s;
+}
+
+.music-info-wrapper--cbar button:hover svg {
+  fill: var(--text-white);
+}
+
+.control-wrapper--cbar {
+  width: 40%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+}
+
+.control-cbar {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  justify-content: center;
+}
+
+.control-cbar .control-cbar-leftside,
+.control-cbar-rightside {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  flex: 1;
+}
+
+.control-cbar-rightside {
+  justify-content: flex-start;
+}
+
+.control-cbar .control-cbar-leftside button,
+.control-cbar-rightside button:not(.btn-playback-rate) {
+  width: 32px;
+  height: 32px;
+  padding: 8px;
+}
+
+.control-cbar .control-cbar-leftside button span,
+.control-cbar-rightside button span {
+  width: 100%;
+  height: 100%;
+}
+
+.control-cbar .control-cbar-leftside button span svg,
+.control-cbar-rightside button span svg {
+  width: 100%;
+  fill: var(--text-subdued);
+  transition: all 0.3s;
+}
+
+.control-cbar .control-cbar-leftside button:hover svg,
+.control-cbar-rightside button:hover svg {
+  fill: var(--text-white);
+}
+
+.control-cbar-center {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.control-cbar-center button {
+  width: 100%;
+  height: 100%;
+  background-color: var(--text-white);
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.control-cbar-center button .btn-will-play {
+  display: flex;
+}
+
+.control-cbar-center button .btn-will-pause {
+  display: none;
+}
+
+.control-cbar-center button.playing .btn-will-play {
+  display: none;
+}
+
+.control-cbar-center button.playing .btn-will-pause {
+  display: flex;
+}
+
+.control-cbar-center button span {
+  width: -moz-fit-content;
+  width: fit-content;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.control-cbar-center button span svg {
+  fill: #000;
+  width: 16px;
+  height: 16px;
+}
+
+.music-duration-wrapper-cbar {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.music-duration-wrapper-cbar > span {
+  color: var(--text-subdued);
+  font-size: 1.2rem;
+  font-family: var(--font-family-primary);
+}
+
+.process-bar-wrapper {
+  width: 100%;
+  position: relative;
+  height: 4px;
+  border-radius: 999px;
+  overflow: hidden;
+  background-color: var(--background-process-color);
+}
+
+.process-bar {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  width: 50%;
+  background-color: #fff;
+  border-radius: 999px;
+}
+
+.action--cbar {
+  width: 30%;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.action--cbar button {
+  width: 32px;
+  height: 32px;
+  padding: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s;
+  position: relative;
+}
+
+.action--cbar button:nth-child(2),
+.action--cbar button:last-child {
+  padding: unset;
+}
+
+.action--cbar button span {
+  width: 16px;
+  height: 16px;
+}
+
+.action--cbar button span svg {
+  fill: var(--text-subdued);
+  width: 100%;
+  transition: all 0.3s;
+}
+
+.action--cbar button:hover {
+  transform: scale(1.1);
+}
+
+.action--cbar button:hover svg {
+  fill: var(--text-white);
+}
+
+.volumn-wrapper {
+  display: flex;
+  align-items: center;
+  justify-self: center;
+  flex: 0 0 125px;
+  margin-right: 8px;
+}
+
+.volumn-wrapper input {
+  /* -webkit-appearance: none;  */
+  width: 100%;
+  height: 4px;
+  background-color: var(--background-process-color);
+  border-radius: 5px;
+  outline: none;
+  cursor: pointer;
+}
+
+.volumn-wrapper input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #fff;
+  cursor: pointer;
+}
+
+.volumn-wrapper button .volumn-icon {
+  display: flex;
+}
+
+.volumn-wrapper button .mute-icon {
+  display: none;
+}
+
+.volumn-wrapper button.btn-volumn-mute .volumn-icon {
+  display: none;
+}
+
+.volumn-wrapper button.btn-volumn-mute .mute-icon {
+  display: flex;
+}
+
+.action--cbar button.active svg {
+  fill: var(--spotify-button-color);
+}
+
+.action--cbar button.active:hover svg {
+  fill: var(--spotify-button-color);
+}
+
+.action--cbar > button::after {
+  position: absolute;
+  top: 100%;
+  display: none;
+  content: "";
+  width: 4px;
+  height: 4px;
+  background-color: var(--spotify-button-color);
+  border-radius: 999px;
+}
+
+.action--cbar > button.active::after {
+  display: block;
+}
+
+/* Playback Rate Button Styles */
+.playback-rate-container {
+  position: relative;
+  margin-right: 10px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+}
+
+.btn-playback-rate {
+  background-color: rgba(255, 255, 255, 0.1);
+  border: 1px solid #535353;
+  color: #fff;
+  padding: 4px 8px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 12px;
+  height: 28px;
+  min-width: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.btn-playback-rate:hover {
+  background-color: rgba(255, 255, 255, 0.2);
+  border-color: #fff;
+  transform: scale(1.05);
+}
+
+.btn-playback-rate span {
+  font-family: var(--font-family-primary);
+  font-weight: 500;
+  color: #fff;
+}
+
+.playback-rate-dropdown {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  right: 0;
+  background-color: #282828;
+  border-radius: 4px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+  z-index: 1100;
+  width: 80px;
+  display: none;
+  overflow: hidden;
+}
+
+.playback-rate-dropdown.show {
+  display: block;
+}
+
+.playback-rate-options {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.playback-rate-option {
+  background: none;
+  border: none;
+  width: 100%;
+  padding: 8px 12px;
+  color: #b3b3b3;
+  cursor: pointer;
+  font-size: 13px;
+  text-align: center;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.playback-rate-option:hover {
+  background-color: #3e3e3e;
+  color: #fff;
+}
+
+.playback-rate-option.active {
+  color: var(--spotify-button-color);
+  font-weight: 500;
+  background-color: #333;
+}/*# sourceMappingURL=ControlBar.module.css.map */

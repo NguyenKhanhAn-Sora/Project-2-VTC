@@ -1,0 +1,47 @@
+/* Global styles for CreatePlaylistButton when used in context menu */
+.context-menu-create {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 10001; /* Higher than context menu */
+    pointer-events: none; /* Allow clicks to pass through the container */
+
+    /* Hide the regular button since we only want the modal */
+    .create-playlist-btn {
+        display: none !important;
+    }
+
+    /* The modal should be visible immediately and interactive */
+    .modal-overlay {
+        background-color: rgba(0, 0, 0, 0.7) !important;
+        z-index: 10001 !important;
+        pointer-events: auto !important; /* Modal overlay should catch clicks */
+        position: fixed !important;
+        top: 0 !important;
+        left: 0 !important;
+        right: 0 !important;
+        bottom: 0 !important;
+        width: 100vw !important;
+        height: 100vh !important;
+    }
+
+    /* Ensure modal content is interactive */
+    .modal-content {
+        pointer-events: auto !important;
+        z-index: 10002 !important;
+        position: relative !important;
+    }
+
+    /* Ensure all interactive elements work */
+    .modal-content input,
+    .modal-content textarea,
+    .modal-content button,
+    .modal-content form,
+    .modal-content .file-input,
+    .modal-content .toggle-switch,
+    .modal-content .toggle-input {
+        pointer-events: auto !important;
+    }
+}

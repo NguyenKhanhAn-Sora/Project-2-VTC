@@ -1,0 +1,2208 @@
+@import '../../assets/fonts/stylesheet.css';
+
+.artistProfileWrapper {
+  all: initial; /* Reset tất cả thuộc tính có thể thừa hưởng */
+  display: block;
+  width: 100%;
+  font-family: 'Spotify Mix', 'Poppins', sans-serif;
+  padding-top: 0px; /* Đảm bảo không bị header navigation đè lên */
+  
+  .artistProfile {
+    width: 100%;
+    color: #fff;
+    background-color: #121212;
+    min-height: calc(100vh - 60px);
+
+    // Banner với improved styling
+    .banner {
+      position: relative;
+      height:500px;
+      background-color: #1a1a1a;
+      background-size: cover;
+      background-position: center center;
+      background-repeat: no-repeat;
+      display: flex;
+      align-items: flex-end;
+      padding: 24px 32px;
+      overflow: hidden;
+      
+      /* Improved image rendering */
+      image-rendering: auto;
+      -webkit-image-rendering: auto;
+      
+      /* Simple gradient overlay */
+      &::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: linear-gradient(
+          to bottom, 
+          rgba(0, 0, 0, 0.2) 0%, 
+          rgba(0, 0, 0, 0.4) 30%,
+          rgba(0, 0, 0, 0.6) 70%,
+          rgba(0, 0, 0, 0.85) 100%
+        );
+        z-index: 1;
+      }
+      
+      .editButton {
+        position: absolute;
+        top: 16px;
+        right: 16px;
+        background: rgba(139, 92, 246, 0.9);
+        border: 1px solid rgba(139, 92, 246, 0.5);
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        z-index: 10;
+        transition: all 0.3s ease;
+        backdrop-filter: blur(15px);
+        color: #FFFFFF;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        
+        &:hover {
+          background: rgba(139, 92, 246, 1);
+          transform: scale(1.1);
+          box-shadow: 0 4px 20px rgba(139, 92, 246, 0.5);
+        }
+      }
+      
+      .artistInfo {
+        position: relative;
+        z-index: 2;
+        max-width: 100%;
+        
+        .badge {
+          font-size: 12px;
+          letter-spacing: 1px;
+          margin-bottom: 8px;
+          color: #fff;
+          font-family: 'Spotify Mix', sans-serif;
+          text-transform: uppercase;
+          opacity: 0.9;
+        }
+        
+        .artistName {
+          font-size: clamp(28px, 4vw, 46px);
+          font-weight: 700;
+          margin: 0 0 8px;
+          display: flex;
+          align-items: center;
+          font-family: 'Spotify Mix', sans-serif;
+          text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.8);
+          line-height: 1.2;
+          word-break: break-word;
+          color: #fff;
+          
+          .verifiedBadge {
+            margin-left: 8px;
+            display: inline-flex;
+            flex-shrink: 0;
+          }
+        }
+        
+        .monthlyListeners {
+          font-size: 14px;
+          color: rgba(255, 255, 255, 0.8);
+          display: flex;
+          align-items: center;
+          font-family: 'Spotify Mix', sans-serif;
+          text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.8);
+          
+          span {
+            margin-left: 4px;
+            color: #fff;
+            font-weight: 600;
+          }
+        }
+        
+        .artistBio {
+          margin-top: 16px;
+          max-width: 600px;
+          
+          p {
+            font-size: 15px;
+            line-height: 1.6;
+            color: rgba(255, 255, 255, 0.9);
+            font-family: 'Spotify Mix', sans-serif;
+            text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.8);
+            margin: 0;
+            background: rgba(0, 0, 0, 0.3);
+            padding: 12px 16px;
+            border-radius: 8px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+          }
+        }
+      }
+      
+      /* Responsive adjustments */
+      @media (max-width: 768px) {
+        height: 280px;
+        padding: 16px;
+        
+        .editButton {
+          width: 36px;
+          height: 36px;
+          top: 12px;
+          right: 12px;
+        }
+        
+        .artistInfo {
+          .artistName {
+            font-size: clamp(24px, 6vw, 36px);
+          }
+          
+          .monthlyListeners {
+            font-size: 12px;
+          }
+        }
+      }
+      
+      @media (max-width: 480px) {
+        height: 240px;
+        padding: 12px;
+        
+        .artistInfo {
+          .artistName {
+            font-size: clamp(20px, 7vw, 28px);
+          }
+        }
+      }
+    }
+    
+    // Navigation Tabs
+    .tabsContainer {
+      display: flex;
+      background: linear-gradient(145deg, rgba(139, 92, 246, 0.1), rgba(99, 102, 241, 0.1));
+      border-bottom: 1px solid rgba(139, 92, 246, 0.3);
+      padding: 0 24px;
+      backdrop-filter: blur(20px);
+      
+      .tab {
+        background: none;
+        border: none;
+        color: rgba(255, 255, 255, 0.6);
+        padding: 16px 16px;
+        font-size: 14px;
+        letter-spacing: 1px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        font-family: 'Spotify Mix', sans-serif;
+        position: relative;
+        
+        &:hover {
+          color: #A78BFA;
+          transform: translateY(-1px);
+        }
+      }
+      
+      .activeTab {
+        color: #A78BFA;
+        position: relative;
+        
+        &::after {
+          content: '';
+          position: absolute;
+          bottom: 0;
+          left: 0;
+          width: 100%;
+          height: 3px;
+          background: linear-gradient(135deg, #8B5CF6, #6366F1);
+        }
+      }
+    }
+    
+    // Main Content
+    .content {
+      padding: 24px;
+      
+      .topSection {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 24px;
+        margin-bottom: 40px;
+        
+        // Artist Fundraising Pick (Track Release)
+        .artistFundraisingPick {
+          .sectionTitle {
+            font-size: 22px;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            font-family: 'Spotify Mix', sans-serif;
+            
+            .infoIcon {
+              margin-left: 8px;
+              display: inline-flex;
+              opacity: 0.7;
+              cursor: pointer;
+              
+              &:hover {
+                opacity: 1;
+              }
+            }
+          }
+          
+          .fundraisingCard {
+            display: flex;
+            align-items: center;
+            background: linear-gradient(145deg, rgba(139, 92, 246, 0.1), rgba(99, 102, 241, 0.1));
+            border: 1px solid rgba(139, 92, 246, 0.3);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(20px);
+            padding: 16px;
+            
+            &:hover {
+              transform: translateY(-2px);
+              box-shadow: 0 8px 25px rgba(139, 92, 246, 0.3);
+            }
+
+            .trackImageContainer {
+              position: relative;
+              width: 80px;
+              height: 80px;
+              margin-right: 16px;
+              flex-shrink: 0;
+              
+              .trackReleaseImage {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                object-position: center;
+                border-radius: 50%; // Circular image
+                border: 2px solid rgba(139, 92, 246, 0.4);
+                image-rendering: -webkit-optimize-contrast;
+                image-rendering: crisp-edges;
+                image-rendering: optimize-quality;
+                transition: all 0.5s ease;
+                animation: fadeInScale 0.5s ease;
+                
+                &:hover {
+                  border-color: #8B5CF6;
+                  transform: scale(1.05);
+                  box-shadow: 0 4px 20px rgba(139, 92, 246, 0.4);
+                }
+              }
+
+              .trackIndicators {
+                position: absolute;
+                bottom: -8px;
+                left: 50%;
+                transform: translateX(-50%);
+                display: flex;
+                gap: 4px;
+                
+                .indicator {
+                  width: 6px;
+                  height: 6px;
+                  border-radius: 50%;
+                  background: rgba(255, 255, 255, 0.3);
+                  transition: all 0.3s ease;
+                  
+                  &.active {
+                    background: #8B5CF6;
+                    transform: scale(1.2);
+                    box-shadow: 0 0 8px rgba(139, 92, 246, 0.6);
+                  }
+                }
+              }
+            }
+            
+            .placeholderImage {
+              width: 80px;
+              height: 80px;
+              background: linear-gradient(135deg, #333, #555);
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              flex-shrink: 0;
+              border-radius: 50%; // Circular placeholder
+              border: 2px solid rgba(139, 92, 246, 0.3);
+              margin-right: 16px;
+            }
+            
+            .fundraisingImage {
+              width: 80px;
+              height: 80px;
+              object-fit: cover;
+              object-position: center;
+              flex-shrink: 0;
+              border-radius: 50%; // Circular image
+              border: 2px solid rgba(139, 92, 246, 0.4);
+              image-rendering: -webkit-optimize-contrast;
+              image-rendering: crisp-edges;
+              image-rendering: optimize-quality;
+              transition: all 0.3s ease;
+              
+              &:hover {
+                border-color: #8B5CF6;
+                transform: scale(1.05);
+              }
+            }
+            
+            .fundraisingInfo {
+              flex: 1;
+              
+              .fundraisingTitle {
+                font-size: 16px;
+                margin: 0 0 4px 0;
+                font-family: 'Spotify Mix', sans-serif;
+                font-weight: 500;
+                color: #fff;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                animation: fadeInSlide 0.5s ease;
+              }
+
+              .trackArtistName {
+                font-size: 14px;
+                margin: 0 0 4px 0;
+                font-family: 'Spotify Mix', sans-serif;
+                color: rgba(255, 255, 255, 0.7);
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+              }
+
+              .trackCount {
+                font-size: 12px;
+                margin: 0;
+                font-family: 'Spotify Mix', sans-serif;
+                color: rgba(255, 255, 255, 0.5);
+                font-style: italic;
+              }
+            }
+          }
+        }
+        
+        // Latest Release
+        .latestRelease {
+          .sectionTitle {
+            font-size: 22px;
+            margin-bottom: 16px;
+            font-family: 'Spotify Mix', sans-serif;
+          }
+          
+          .releaseCard {
+            display: flex;
+            align-items: center;
+            background: linear-gradient(145deg, rgba(139, 92, 246, 0.1), rgba(99, 102, 241, 0.1));
+            border: 1px solid rgba(139, 92, 246, 0.3);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(20px);
+            padding: 16px;
+            
+            &:hover {
+              transform: translateY(-2px);
+              box-shadow: 0 8px 25px rgba(139, 92, 246, 0.3);
+            }
+            
+            .releaseImage {
+              width: 80px;
+              height: 80px;
+              object-fit: cover;
+              object-position: center;
+              flex-shrink: 0;
+              border-radius: 50%; // Circular image
+              border: 2px solid rgba(139, 92, 246, 0.4);
+              margin-right: 16px;
+              image-rendering: -webkit-optimize-contrast;
+              image-rendering: crisp-edges;
+              image-rendering: optimize-quality;
+              transition: all 0.3s ease;
+              
+              &:hover {
+                border-color: #8B5CF6;
+                transform: scale(1.05);
+                box-shadow: 0 4px 20px rgba(139, 92, 246, 0.4);
+              }
+            }
+            
+            .releaseInfo {
+              flex: 1;
+              
+              .releaseTitle {
+                font-size: 16px;
+                margin: 0 0 8px;
+                font-family: 'Spotify Mix', sans-serif;
+                font-weight: 500;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+              }
+              
+              .releaseDate {
+                font-size: 14px;
+                color: rgba(255, 255, 255, 0.6);
+                margin: 0;
+                font-family: 'Spotify Mix', sans-serif;
+              }
+            }
+          }
+        }
+        
+        // Artist Pick (Hot Album)
+        .artistPick {
+          .sectionTitle {
+            font-size: 22px;
+            margin-bottom: 16px;
+            font-family: 'Spotify Mix', sans-serif;
+          }
+          
+          .pickCard {
+            display: flex;
+            align-items: center;
+            background: linear-gradient(145deg, rgba(139, 92, 246, 0.1), rgba(99, 102, 241, 0.1));
+            border: 1px solid rgba(139, 92, 246, 0.3);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(20px);
+            padding: 16px;
+            
+            &:hover {
+              transform: translateY(-2px);
+              box-shadow: 0 8px 25px rgba(139, 92, 246, 0.3);
+            }
+            
+            .pickImage {
+              width: 80px;
+              height: 80px;
+              object-fit: cover;
+              object-position: center;
+              flex-shrink: 0;
+              border-radius: 50%; // Circular image
+              border: 2px solid rgba(139, 92, 246, 0.4);
+              margin-right: 16px;
+              image-rendering: -webkit-optimize-contrast;
+              image-rendering: crisp-edges;
+              image-rendering: optimize-quality;
+              transition: all 0.3s ease;
+              
+              &:hover {
+                border-color: #8B5CF6;
+                transform: scale(1.05);
+                box-shadow: 0 4px 20px rgba(139, 92, 246, 0.4);
+              }
+            }
+
+            .placeholderImage {
+              width: 80px;
+              height: 80px;
+              background: linear-gradient(135deg, #333, #555);
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              flex-shrink: 0;
+              border-radius: 50%; // Circular placeholder
+              border: 2px solid rgba(139, 92, 246, 0.3);
+              margin-right: 16px;
+            }
+            
+            .pickInfo {
+              flex: 1;
+              
+              .postedBy {
+                font-size: 12px;
+                color: rgba(255, 255, 255, 0.6);
+                margin-bottom: 4px;
+                font-family: 'Spotify Mix', sans-serif;
+              }
+              
+              .pickTitle {
+                font-size: 16px;
+                margin: 0 0 4px;
+                font-family: 'Spotify Mix', sans-serif;
+                font-weight: 500;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+              }
+              
+              .pickType {
+                font-size: 14px;
+                color: rgba(255, 255, 255, 0.6);
+                margin: 0 0 8px;
+                font-family: 'Spotify Mix', sans-serif;
+              }
+              
+              .pickExpires {
+                font-size: 12px;
+                color: rgba(255, 255, 255, 0.5);
+                font-family: 'Spotify Mix', sans-serif;
+                animation: pulse 2s infinite;
+              }
+            }
+          }
+        }
+      }
+      
+      // Popular Section (Top Tracks)
+      .popularSection {
+        margin-bottom: 40px;
+        
+        .sectionTitle {
+          font-size: 22px;
+          margin-bottom: 4px;
+          font-family: 'Spotify Mix', sans-serif;
+        }
+
+        .sectionSubtitle {
+          font-size: 14px;
+          color: rgba(255, 255, 255, 0.6);
+          margin-bottom: 24px;
+          font-family: 'Spotify Mix', sans-serif;
+        }
+        
+        .popularTracks {
+          .popularTrack {
+            display: grid;
+            grid-template-columns: 40px 50px 1fr 150px 60px 120px;
+            align-items: center;
+            padding: 8px 12px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            gap: 16px;
+            
+            &:hover {
+              background: linear-gradient(145deg, rgba(139, 92, 246, 0.1), rgba(99, 102, 241, 0.1));
+              
+              .trackImageContainer .playButton {
+                opacity: 1;
+                transform: scale(1);
+              }
+
+              .trackActions {
+                opacity: 1;
+              }
+            }
+            
+            .trackNumber {
+              text-align: center;
+              color: rgba(255, 255, 255, 0.6);
+              font-family: 'Spotify Mix', sans-serif;
+              font-size: 14px;
+            }
+            
+            .trackImageContainer {
+              position: relative;
+              width: 40px;
+              height: 40px;
+              
+              .trackImage {
+                width: 100%;
+                height: 100%;
+              object-fit: cover;
+                object-position: center;
+                border-radius: 4px;
+                image-rendering: -webkit-optimize-contrast;
+                image-rendering: crisp-edges;
+                image-rendering: optimize-quality;
+              }
+
+              .playButton {
+                position: absolute;
+                top: 50%;
+                left: 50%;
+                width: 24px;
+                height: 24px;
+                background: rgba(139, 92, 246, 0.9);
+                border-radius: 50%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                transform: translate(-50%, -50%) scale(0);
+                opacity: 0;
+                transition: all 0.3s ease;
+                cursor: pointer;
+                backdrop-filter: blur(10px);
+
+                &:hover {
+                  background: #8B5CF6;
+                  transform: translate(-50%, -50%) scale(1.1);
+                }
+
+                svg {
+                  margin-left: 1px; // Adjust for visual centering
+                }
+              }
+            }
+
+            .trackInfo {
+            .trackTitle {
+                font-family: 'Spotify Mix', sans-serif;
+                font-size: 16px;
+                margin-bottom: 2px;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+              }
+
+              .trackArtist {
+                font-family: 'Spotify Mix', sans-serif;
+                font-size: 14px;
+                color: rgba(255, 255, 255, 0.6);
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+              }
+            }
+
+            .trackAlbum {
+              font-family: 'Spotify Mix', sans-serif;
+              font-size: 14px;
+              color: rgba(255, 255, 255, 0.6);
+              white-space: nowrap;
+              overflow: hidden;
+              text-overflow: ellipsis;
+            }
+
+            .trackDuration {
+              font-family: 'Spotify Mix', sans-serif;
+              font-size: 14px;
+              color: rgba(255, 255, 255, 0.6);
+              text-align: center;
+            }
+            
+            .trackStreams {
+              display: flex;
+              align-items: center;
+              justify-content: space-between;
+
+              .streamCount {
+                font-family: 'Spotify Mix', sans-serif;
+              color: rgba(255, 255, 255, 0.6);
+                font-size: 14px;
+              }
+
+              .trackActions {
+                display: flex;
+                gap: 8px;
+                opacity: 0;
+                transition: opacity 0.3s ease;
+
+                .likeButton, .moreButton {
+                  background: none;
+                  border: none;
+                  cursor: pointer;
+                  padding: 4px;
+                  border-radius: 4px;
+                  transition: all 0.3s ease;
+
+                  &:hover {
+                    background: rgba(139, 92, 246, 0.2);
+                    transform: scale(1.1);
+                  }
+
+                  svg {
+                    transition: all 0.3s ease;
+                  }
+                }
+
+                .likeButton:hover svg {
+                  fill: #8B5CF6;
+                }
+              }
+            }
+          }
+        }
+        
+        .showMoreButton {
+          background: linear-gradient(145deg, rgba(139, 92, 246, 0.1), rgba(99, 102, 241, 0.1));
+          border: 1px solid rgba(139, 92, 246, 0.3);
+          color: #A78BFA;
+          font-size: 12px;
+          margin-top: 24px;
+          cursor: pointer;
+          padding: 12px 24px;
+          letter-spacing: 1px;
+          border-radius: 20px;
+          transition: all 0.3s ease;
+          font-family: 'Spotify Mix', sans-serif;
+          backdrop-filter: blur(20px);
+          
+          &:hover {
+            border-color: #8B5CF6;
+            color: #FFFFFF;
+            background: linear-gradient(145deg, rgba(139, 92, 246, 0.2), rgba(99, 102, 241, 0.2));
+            transform: scale(1.05);
+          }
+        }
+
+        .noContent {
+          text-align: center;
+          padding: 60px 20px;
+          color: rgba(255, 255, 255, 0.6);
+
+          h3 {
+            font-family: 'Spotify Mix', sans-serif;
+            font-size: 18px;
+            margin-bottom: 8px;
+            color: rgba(255, 255, 255, 0.8);
+          }
+
+          p {
+            font-family: 'Spotify Mix', sans-serif;
+            font-size: 14px;
+            margin-bottom: 24px;
+            line-height: 1.5;
+          }
+
+          .uploadTrackButton {
+            background: linear-gradient(135deg, #8B5CF6, #6366F1);
+            border: none;
+            color: #fff;
+            padding: 12px 24px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-family: 'Spotify Mix', sans-serif;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+
+            &:hover {
+              transform: scale(1.05);
+              box-shadow: 0 6px 20px rgba(139, 92, 246, 0.4);
+            }
+          }
+        }
+      }
+      
+      // Albums & EPs Section
+      .singlesSection {
+        margin-bottom: 40px;
+        
+        .sectionTitle {
+          font-size: 22px;
+          margin-bottom: 4px;
+          font-family: 'Spotify Mix', sans-serif;
+        }
+
+        .sectionSubtitle {
+          font-size: 14px;
+          color: rgba(255, 255, 255, 0.6);
+          margin-bottom: 24px;
+          font-family: 'Spotify Mix', sans-serif;
+        }
+        
+        .albumsGrid, .singlesGrid {
+          display: grid;
+          grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+          gap: 24px;
+          
+          .albumCard, .singleCard {
+            transition: all 0.3s ease;
+            cursor: pointer;
+            
+            &:hover {
+              transform: translateY(-8px);
+              
+              .albumPlayButton, .singlePlayButton {
+                opacity: 1;
+                transform: scale(1);
+              }
+            }
+            
+            .albumImageContainer, .singleImageContainer {
+              margin-bottom: 12px;
+              position: relative;
+              
+              .albumImage, .singleImage {
+                width: 100%;
+                aspect-ratio: 1;
+                object-fit: cover;
+                object-position: center;
+                border-radius: 50%; // Circular images for all albums and singles
+                border: 2px solid rgba(139, 92, 246, 0.3);
+                image-rendering: -webkit-optimize-contrast;
+                image-rendering: crisp-edges;
+                image-rendering: optimize-quality;
+                transition: all 0.3s ease;
+                
+                &:hover {
+                  box-shadow: 0 12px 35px rgba(139, 92, 246, 0.3);
+                  border-color: #8B5CF6;
+                  transform: scale(1.05);
+                }
+              }
+
+              .albumPlayButton, .singlePlayButton {
+                position: absolute;
+                bottom: 12px;
+                right: 12px;
+                width: 48px;
+                height: 48px;
+                background: rgba(139, 92, 246, 0.9);
+                border: none;
+                border-radius: 50%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                cursor: pointer;
+                opacity: 0;
+                transform: scale(0);
+                transition: all 0.3s ease;
+                backdrop-filter: blur(10px);
+                box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+
+                &:hover {
+                  background: #8B5CF6;
+                  transform: scale(1.1);
+                }
+
+                svg {
+                  margin-left: 2px; // Visual centering
+                }
+              }
+
+              .singlePlayButton {
+                width: 40px;
+                height: 40px;
+                bottom: 10px;
+                right: 10px;
+              }
+            }
+            
+            .albumTitle, .singleTitle {
+              font-size: 16px;
+              margin: 0 0 4px;
+              white-space: nowrap;
+              overflow: hidden;
+              text-overflow: ellipsis;
+              font-family: 'Spotify Mix', sans-serif;
+              font-weight: 500;
+            }
+            
+            .albumType, .singleYear {
+              font-size: 14px;
+              color: rgba(255, 255, 255, 0.6);
+              margin: 0;
+              font-family: 'Spotify Mix', sans-serif;
+            }
+          }
+        }
+
+        .noContent {
+          text-align: center;
+          padding: 60px 20px;
+          color: rgba(255, 255, 255, 0.6);
+
+          h3 {
+            font-family: 'Spotify Mix', sans-serif;
+            font-size: 18px;
+            margin-bottom: 8px;
+            color: rgba(255, 255, 255, 0.8);
+          }
+
+          p {
+            font-family: 'Spotify Mix', sans-serif;
+            font-size: 14px;
+            margin-bottom: 24px;
+            line-height: 1.5;
+          }
+
+          .uploadTrackButton {
+            background: linear-gradient(135deg, #8B5CF6, #6366F1);
+            border: none;
+            color: #fff;
+            padding: 12px 24px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-family: 'Spotify Mix', sans-serif;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+
+            &:hover {
+              transform: scale(1.05);
+              box-shadow: 0 6px 20px rgba(139, 92, 246, 0.4);
+            }
+          }
+        }
+      }
+    }
+    
+    // Image Editor Modal
+    .imageEditorModal {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: rgba(0, 0, 0, 0.8);
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      backdrop-filter: blur(10px);
+      
+      .modalContent {
+        background: linear-gradient(145deg, rgba(139, 92, 246, 0.1), rgba(99, 102, 241, 0.1));
+        border: 1px solid rgba(139, 92, 246, 0.3);
+        border-radius: 16px;
+        width: 80%;
+        max-width: 800px;
+        max-height: 90vh;
+        overflow-y: auto;
+        backdrop-filter: blur(20px);
+        
+        .modalHeader {
+          display: flex;
+          align-items: center;
+          padding: 20px 24px;
+          border-bottom: 1px solid rgba(139, 92, 246, 0.3);
+          
+          h2 {
+            flex: 1;
+            margin: 0;
+            font-family: 'Spotify Mix', sans-serif;
+            color: #FFFFFF;
+          }
+          
+          .closeButton, .saveButton {
+            background: none;
+            border: none;
+            padding: 8px 16px;
+            font-size: 14px;
+            cursor: pointer;
+            letter-spacing: 1px;
+            font-family: 'Spotify Mix', sans-serif;
+            transition: all 0.3s ease;
+          }
+          
+          .closeButton {
+            color: rgba(255, 255, 255, 0.6);
+            
+            &:hover {
+              color: #A78BFA;
+            }
+          }
+          
+          .saveButton {
+            background: linear-gradient(135deg, #8B5CF6, #6366F1);
+            color: #fff;
+            border-radius: 20px;
+            padding: 10px 24px;
+            
+            &:hover {
+              background: linear-gradient(135deg, #7C3AED, #5B21B6);
+              transform: scale(1.05);
+            }
+          }
+        }
+        
+        .imageEditor {
+          padding: 24px;
+          
+          h3 {
+            font-size: 18px;
+            margin: 0 0 16px;
+            font-family: 'Spotify Mix', sans-serif;
+            color: #FFFFFF;
+          }
+          
+          .headerImageEditor {
+            margin-bottom: 32px;
+            
+            .headerImagePreview {
+              width: 100%;
+              height: 200px;
+              background-color: #1a1a1a; /* Fallback background */
+              background-size: cover;
+              background-position: center center;
+              background-repeat: no-repeat;
+              background-attachment: local;
+              position: relative;
+              border-radius: 12px;
+              overflow: hidden;
+              display: flex;
+              flex-direction: column;
+              align-items: center;
+              justify-content: center;
+              border: 2px solid rgba(139, 92, 246, 0.3);
+              
+              /* Improved image rendering */
+              image-rendering: -webkit-optimize-contrast;
+              image-rendering: crisp-edges;
+              image-rendering: optimize-quality;
+              
+              /* Auto-resize functionality cho modal preview */
+              &.autoResize {
+                /* Wide images trong modal */
+                &[data-aspect="wide"] {
+                  background-size: 100% auto !important;
+                  background-position: center center !important;
+                  background-color: rgba(26, 26, 26, 0.9);
+                }
+                
+                /* Tall images trong modal */
+                &[data-aspect="tall"] {
+                  background-size: auto 100% !important;
+                  background-position: center center !important;
+                }
+                
+                /* Square/normal images trong modal */
+                &[data-aspect="square"], &[data-aspect="normal"] {
+                  background-size: cover !important;
+                  background-position: center center !important;
+                }
+                
+                /* Panorama images trong modal */
+                &[data-aspect="panorama"] {
+                  background-size: contain !important;
+                  background-position: center center !important;
+                  background-color: rgba(0, 0, 0, 0.8);
+                }
+                
+                /* Ultra wide images */
+                &[data-aspect="ultrawide"] {
+                  background-size: 100% auto !important;
+                  background-position: center center !important;
+                  
+                  /* Simulate object-fit: cover behavior */
+                  &::after {
+                    content: '';
+                    position: absolute;
+                    top: -5%;
+                    left: 0;
+                    right: 0;
+                    bottom: -5%;
+                    background-image: inherit;
+                    background-size: 100% auto;
+                    background-position: center center;
+                    background-repeat: no-repeat;
+                    z-index: 0;
+                  }
+                }
+              }
+              
+              /* Dynamic sizing với smooth transitions */
+              &[style*="background-image"] {
+                transition: all 0.3s ease;
+                
+                /* Container queries cho modal preview */
+                @container (min-width: 600px) {
+                  &.wideRatio {
+                    background-size: 100% auto;
+                    background-position: center center;
+                  }
+                }
+                
+                @container (max-width: 400px) {
+                  &.tallRatio {
+                    background-size: auto 100%;
+                    background-position: center top;
+                  }
+                }
+              }
+              
+              /* Improved gradient overlay cho preview */
+              &::before {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                background: linear-gradient(
+                  to bottom, 
+                  rgba(0, 0, 0, 0.2) 0%, 
+                  rgba(0, 0, 0, 0.4) 30%,
+                  rgba(0, 0, 0, 0.6) 70%,
+                  rgba(0, 0, 0, 0.8) 100%
+                );
+                z-index: 1;
+                transition: opacity 0.3s ease;
+              }
+              
+              /* Hover state cho preview */
+              &:hover {
+                border-color: rgba(139, 92, 246, 0.6);
+                transform: scale(1.02);
+                
+                &::before {
+                  opacity: 0.8;
+                }
+              }
+              
+              .updateImageButton, .removeImageButton {
+                position: relative;
+                z-index: 2;
+                background: linear-gradient(135deg, rgba(139, 92, 246, 0.9), rgba(99, 102, 241, 0.9));
+                border: 1px solid rgba(139, 92, 246, 0.6);
+                color: #fff;
+                padding: 12px 24px;
+                margin: 8px;
+                border-radius: 8px;
+                cursor: pointer;
+                font-family: 'Spotify Mix', sans-serif;
+                font-size: 14px;
+                font-weight: 500;
+                transition: all 0.3s ease;
+                backdrop-filter: blur(15px);
+                box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+                min-width: 120px;
+                
+                &:hover {
+                  background: linear-gradient(135deg, rgba(139, 92, 246, 1), rgba(99, 102, 241, 1));
+                  transform: scale(1.05) translateY(-2px);
+                  box-shadow: 0 6px 20px rgba(139, 92, 246, 0.5);
+                  border-color: rgba(139, 92, 246, 0.8);
+                }
+                
+                &:active {
+                  transform: scale(0.98) translateY(0px);
+                }
+              }
+              
+              /* When no image is present */
+              &.noImage {
+                background: linear-gradient(145deg, rgba(139, 92, 246, 0.1), rgba(99, 102, 241, 0.1));
+                border: 2px dashed rgba(139, 92, 246, 0.5);
+                
+                &::before {
+                  background: transparent;
+                }
+                
+                .updateImageButton {
+                  background: linear-gradient(135deg, rgba(139, 92, 246, 0.8), rgba(99, 102, 241, 0.8));
+                  
+                  &::before {
+                    content: '📁 ';
+                    margin-right: 8px;
+                  }
+                }
+              }
+              
+              /* Loading state với better animation */
+              &.loading {
+                &::after {
+                  content: '';
+                  position: absolute;
+                  top: 50%;
+                  left: 50%;
+                  width: 40px;
+                  height: 40px;
+                  margin: -20px 0 0 -20px;
+                  border: 3px solid rgba(139, 92, 246, 0.3);
+                  border-top-color: #8B5CF6;
+                  border-radius: 50%;
+                  animation: spin 1s linear infinite;
+                  z-index: 3;
+                }
+                
+                .updateImageButton, .removeImageButton {
+                  opacity: 0.5;
+                  pointer-events: none;
+                }
+              }
+              
+              /* Error state */
+              &.error {
+                border-color: rgba(239, 68, 68, 0.5);
+                background-color: rgba(239, 68, 68, 0.1);
+                
+                &::before {
+                  background: linear-gradient(
+                    to bottom, 
+                    rgba(239, 68, 68, 0.2) 0%, 
+                    rgba(239, 68, 68, 0.4) 100%
+                  );
+                }
+              }
+              
+              /* Success state */
+              &.success {
+                border-color: rgba(34, 197, 94, 0.5);
+                
+                &::after {
+                  content: '✓';
+                  position: absolute;
+                  top: 10px;
+                  right: 10px;
+                  width: 24px;
+                  height: 24px;
+                  background: rgba(34, 197, 94, 0.9);
+                  color: white;
+                  border-radius: 50%;
+                  display: flex;
+                  align-items: center;
+                  justify-content: center;
+                  font-size: 14px;
+                  font-weight: bold;
+                  z-index: 3;
+                  animation: fadeIn 0.3s ease;
+                }
+              }
+            }
+          }
+          
+          .avatarImageEditor {
+            margin-bottom: 32px;
+            
+            .avatarWrapper {
+              display: flex;
+              align-items: center;
+              gap: 20px;
+              
+              .avatarPreview {
+                width: 120px;
+                height: 120px;
+                border-radius: 50%;
+                object-fit: cover;
+                object-position: center;
+                border: 3px solid rgba(139, 92, 246, 0.5);
+                image-rendering: -webkit-optimize-contrast;
+                image-rendering: crisp-edges;
+                image-rendering: optimize-quality;
+                transition: all 0.3s ease;
+                
+                &:hover {
+                  border-color: #8B5CF6;
+                  box-shadow: 0 0 20px rgba(139, 92, 246, 0.6);
+                }
+              }
+              
+              .updateAvatarButton {
+                background: linear-gradient(135deg, rgba(139, 92, 246, 0.8), rgba(99, 102, 241, 0.8));
+                border: 1px solid rgba(139, 92, 246, 0.5);
+                color: #fff;
+                padding: 12px 24px;
+                border-radius: 8px;
+                cursor: pointer;
+                font-family: 'Spotify Mix', sans-serif;
+                transition: all 0.3s ease;
+                backdrop-filter: blur(10px);
+                
+                &:hover {
+                  background: linear-gradient(135deg, rgba(139, 92, 246, 1), rgba(99, 102, 241, 1));
+                  transform: scale(1.05);
+                  box-shadow: 0 4px 15px rgba(139, 92, 246, 0.4);
+                }
+              }
+            }
+          }
+          
+          // Bio Editor Section
+          .bioEditor {
+            margin-bottom: 32px;
+            
+            h3 {
+              font-size: 18px;
+              margin: 0 0 16px;
+              font-family: 'Spotify Mix', sans-serif;
+              color: #FFFFFF;
+            }
+            
+            .bioInputWrapper {
+              .bioTextarea {
+                width: 100%;
+                min-height: 120px;
+                padding: 16px;
+                background: rgba(139, 92, 246, 0.1);
+                border: 1px solid rgba(139, 92, 246, 0.3);
+                border-radius: 12px;
+                color: #FFFFFF;
+                font-family: 'Spotify Mix', sans-serif;
+                font-size: 14px;
+                line-height: 1.6;
+                resize: vertical;
+                transition: all 0.3s ease;
+                box-sizing: border-box;
+                
+                &:focus {
+                  outline: none;
+                  border-color: #8B5CF6;
+                  background: rgba(139, 92, 246, 0.15);
+                  box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.1);
+                }
+                
+                &::placeholder {
+                  color: rgba(255, 255, 255, 0.5);
+                }
+                
+                &:disabled {
+                  opacity: 0.6;
+                  cursor: not-allowed;
+                }
+              }
+              
+              .bioCharCount {
+                font-family: 'Spotify Mix', sans-serif;
+                font-size: 12px;
+                color: rgba(255, 255, 255, 0.6);
+                text-align: right;
+                margin: 8px 0 16px 0;
+                
+                &.over-limit {
+                  color: #ef4444;
+                }
+              }
+              
+              .saveBioButton {
+                background: linear-gradient(135deg, #1DB954, #1ed760);
+                border: none;
+                color: #fff;
+                padding: 12px 24px;
+                border-radius: 8px;
+                cursor: pointer;
+                font-family: 'Spotify Mix', sans-serif;
+                font-size: 14px;
+                font-weight: 600;
+                transition: all 0.3s ease;
+                width: 100%;
+                
+                &:hover:not(:disabled) {
+                  background: linear-gradient(135deg, #1ed760, #1DB954);
+                  transform: scale(1.02);
+                  box-shadow: 0 4px 15px rgba(29, 185, 84, 0.4);
+                }
+                
+                &:disabled {
+                  opacity: 0.6;
+                  cursor: not-allowed;
+                  transform: none;
+                }
+              }
+            }
+          }
+          
+          .imageRequirements {
+            background: linear-gradient(145deg, rgba(139, 92, 246, 0.05), rgba(99, 102, 241, 0.05));
+            border: 1px solid rgba(139, 92, 246, 0.2);
+            border-radius: 12px;
+            padding: 20px;
+            
+            h3 {
+              margin-bottom: 12px;
+              color: #A78BFA;
+            }
+            
+            ul {
+              padding-left: 24px;
+              margin-bottom: 16px;
+              
+              li {
+                margin-bottom: 8px;
+                color: rgba(255, 255, 255, 0.8);
+                font-family: 'Spotify Mix', sans-serif;
+                line-height: 1.4;
+              }
+            }
+            
+            .disclaimer {
+              font-size: 12px;
+              color: rgba(255, 255, 255, 0.6);
+              font-family: 'Spotify Mix', sans-serif;
+              font-style: italic;
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+.noContent {
+  color: #b3b3b3;
+  font-size: 14px;
+  margin: 20px 0;
+  text-align: center;
+}
+
+.loadingContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 500px;
+  color: white;
+}
+
+.loadingSpinner {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 3px solid rgba(255, 255, 255, 0.2);
+  border-top-color: #1DB954;
+  animation: spin 1s linear infinite;
+  margin-bottom: 20px;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.errorContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 500px;
+  color: white;
+  text-align: center;
+  padding: 0 20px;
+}
+
+.errorContainer h2 {
+  margin-bottom: 10px;
+}
+
+.errorContainer p {
+  margin-bottom: 20px;
+  color: #b3b3b3;
+}
+
+.retryButton {
+  background-color: #1DB954;
+  color: white;
+  border: none;
+  border-radius: 24px;
+  padding: 10px 24px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.3s;
+  
+  &:hover {
+    background-color: #1ed760;
+  }
+}
+
+.uploadError {
+  background: linear-gradient(145deg, rgba(232, 84, 84, 0.2), rgba(220, 38, 38, 0.1));
+  border: 1px solid rgba(232, 84, 84, 0.3);
+  color: #FCA5A5;
+  padding: 12px 16px;
+  border-radius: 8px;
+  margin-bottom: 16px;
+  font-size: 14px;
+  font-family: 'Spotify Mix', sans-serif;
+  backdrop-filter: blur(10px);
+}
+
+.uploadSuccess {
+  background: linear-gradient(145deg, rgba(29, 185, 84, 0.2), rgba(34, 197, 94, 0.1));
+  border: 1px solid rgba(29, 185, 84, 0.3);
+  color: #86EFAC;
+  padding: 12px 16px;
+  border-radius: 8px;
+  margin-bottom: 16px;
+  font-size: 14px;
+  font-family: 'Spotify Mix', sans-serif;
+  backdrop-filter: blur(10px);
+}
+
+.headerImageControls {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* Utility classes for image aspect ratio detection */
+.imageAspectRatioDetector {
+  /* For images wider than 2:1 ratio */
+  &.extraWide {
+    .banner {
+      background-size: 100% auto !important;
+      background-position: center center !important;
+      
+      @media (max-width: 768px) {
+        background-size: cover !important;
+        background-position: center center !important;
+      }
+    }
+    
+    .headerImagePreview {
+      background-size: 100% auto !important;
+      background-position: center center !important;
+    }
+  }
+  
+  /* For images taller than 1.5:1 ratio */
+  &.extraTall {
+    .banner {
+      background-size: cover !important;
+      background-position: center top !important;
+    }
+    
+    .headerImagePreview {
+      background-size: cover !important;
+      background-position: center top !important;
+    }
+  }
+  
+  /* For square or near-square images */
+  &.square {
+    .banner {
+      background-size: cover !important;
+      background-position: center center !important;
+    }
+    
+    .headerImagePreview {
+      background-size: cover !important;
+      background-position: center center !important;
+    }
+  }
+  
+  /* For portrait images */
+  &.portrait {
+    .banner {
+      background-size: auto 100% !important;
+      background-position: center center !important;
+      
+      @media (max-width: 768px) {
+        background-size: cover !important;
+      }
+    }
+    
+    .headerImagePreview {
+      background-size: auto 100% !important;
+      background-position: center center !important;
+    }
+  }
+}
+
+/* Enhanced responsive design */
+@media (max-width: 1200px) {
+  .artistProfile {
+    .banner {
+      height: 320px;
+      
+      .artistInfo {
+        .artistName {
+          font-size: clamp(24px, 5vw, 40px);
+        }
+      }
+    }
+  }
+}
+
+@media (max-width: 992px) {
+  .artistProfile {
+    .banner {
+      height: 300px;
+      padding: 20px;
+      
+      .artistInfo {
+        .artistName {
+          font-size: clamp(22px, 5.5vw, 36px);
+        }
+      }
+    }
+    
+    .content {
+      padding: 20px;
+      
+      .topSection {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+    }
+  }
+}
+
+@media (max-width: 576px) {
+  .artistProfile {
+    .banner {
+      height: 220px;
+      padding: 16px;
+      
+      /* Force cover for very small screens */
+      background-size: cover !important;
+      background-position: center center !important;
+      
+      .editButton {
+        width: 32px;
+        height: 32px;
+        top: 8px;
+        right: 8px;
+      }
+      
+      .artistInfo {
+        .badge {
+          font-size: 10px;
+        }
+        
+        .artistName {
+          font-size: clamp(18px, 8vw, 24px);
+          margin-bottom: 4px;
+        }
+        
+        .monthlyListeners {
+          font-size: 11px;
+        }
+      }
+    }
+  }
+}
+
+/* Print styles */
+@media print {
+  .artistProfile {
+    .banner {
+      height: 200px;
+      background-size: contain !important;
+      background-position: center center !important;
+      
+      .editButton {
+        display: none;
+      }
+      
+      &::before {
+        background: rgba(0, 0, 0, 0.3) !important;
+      }
+    }
+  }
+}
+
+/* Animation keyframes */
+@keyframes fadeIn {
+  0% { 
+    opacity: 0; 
+    transform: scale(0.8); 
+  }
+  100% { 
+    opacity: 1; 
+    transform: scale(1); 
+  }
+}
+
+@keyframes fadeInScale {
+  0% { 
+    opacity: 0; 
+    transform: scale(0.5); 
+  }
+  100% { 
+    opacity: 1; 
+    transform: scale(1); 
+  }
+}
+
+@keyframes fadeInSlide {
+  0% { 
+    opacity: 0; 
+    transform: translateX(-20px); 
+  }
+  100% { 
+    opacity: 1; 
+    transform: translateX(0); 
+  }
+}
+
+@keyframes pulse {
+  0%, 100% { 
+    opacity: 1; 
+    transform: scale(1);
+  }
+  50% { 
+    opacity: 0.7; 
+    transform: scale(1.02);
+  }
+}
+
+@keyframes slideInUp {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Utility classes for aspect ratio auto-detection */
+.aspectRatioHelper {
+  /* CSS-only aspect ratio detection */
+  &.detectWide {
+    /* Cho images có width > height * 2 */
+    @supports (aspect-ratio: 2/1) {
+      aspect-ratio: 2/1;
+      
+      .banner, .headerImagePreview {
+        background-size: 100% auto !important;
+        background-position: center center !important;
+      }
+    }
+  }
+  
+  &.detectTall {
+    /* Cho images có height > width * 1.5 */
+    @supports (aspect-ratio: 2/3) {
+      aspect-ratio: 2/3;
+      
+      .banner, .headerImagePreview {
+        background-size: auto 100% !important;
+        background-position: center center !important;
+      }
+    }
+  }
+  
+  &.detectSquare {
+    /* Cho images vuông hoặc gần vuông */
+    @supports (aspect-ratio: 1/1) {
+      aspect-ratio: 1/1;
+      
+      .banner, .headerImagePreview {
+        background-size: cover !important;
+        background-position: center center !important;
+      }
+    }
+  }
+}
+
+/* Smart image loading states */
+.imageLoadingStates {
+  .imageContainer {
+    position: relative;
+    overflow: hidden;
+    
+    /* Loading shimmer effect */
+    &.loading {
+      background: linear-gradient(
+        90deg,
+        rgba(139, 92, 246, 0.1) 0%,
+        rgba(139, 92, 246, 0.2) 50%,
+        rgba(139, 92, 246, 0.1) 100%
+      );
+      background-size: 200% 100%;
+      animation: shimmer 2s infinite;
+      
+      &::before {
+        content: 'Đang tải ảnh...';
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        color: rgba(255, 255, 255, 0.7);
+        font-family: 'Spotify Mix', sans-serif;
+        font-size: 14px;
+        z-index: 2;
+      }
+    }
+    
+    /* Success state */
+    &.loaded {
+      animation: slideInUp 0.5s ease;
+      
+      &::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(34, 197, 94, 0.1);
+        opacity: 0;
+        animation: fadeIn 0.3s ease;
+      }
+    }
+    
+    /* Error state */
+    &.error {
+      &::before {
+        content: '❌ Lỗi tải ảnh';
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        color: rgba(239, 68, 68, 0.8);
+        font-family: 'Spotify Mix', sans-serif;
+        font-size: 14px;
+        z-index: 2;
+        background: rgba(239, 68, 68, 0.1);
+        padding: 8px 16px;
+        border-radius: 6px;
+        border: 1px solid rgba(239, 68, 68, 0.3);
+      }
+    }
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+/* Enhanced responsive image handling */
+.responsiveImageContainer {
+  /* Auto-optimize cho different screen sizes */
+  @media (max-width: 1200px) {
+    .banner {
+      &[data-aspect="wide"] {
+        background-size: cover !important;
+        background-position: center 30% !important;
+      }
+    }
+  }
+  
+  @media (max-width: 768px) {
+    .banner, .headerImagePreview {
+      /* Mobile-first approach */
+      background-size: cover !important;
+      background-position: center center !important;
+      
+      &[data-aspect="panorama"] {
+        background-size: 100% auto !important;
+        background-position: center center !important;
+      }
+    }
+  }
+  
+  @media (max-width: 480px) {
+    .banner, .headerImagePreview {
+      /* Force optimal display trên very small screens */
+      background-size: cover !important;
+      background-position: center center !important;
+    }
+  }
+}
+
+/* Advanced image optimization */
+.imageOptimization {
+  /* Support cho modern image formats */
+  .modernImageSupport {
+    /* WebP support detection */
+    @supports (background-image: url('data:image/webp;base64,UklGRiIAAABXRUJQVlA4IBYAAAAwAQCdASoBAAEADsD+JaQAA3AAAAAA')) {
+      .banner, .headerImagePreview {
+        /* Optimize rendering cho WebP */
+        image-rendering: -webkit-optimize-contrast;
+        image-rendering: crisp-edges;
+      }
+    }
+    
+    /* Modern image format optimization */
+    @supports (image-rendering: crisp-edges) {
+      .banner, .headerImagePreview {
+        /* Optimize rendering cho modern formats */
+        image-rendering: optimizeQuality;
+        image-rendering: crisp-edges;
+      }
+    }
+  }
+  
+  /* Performance optimizations */
+  .performanceOptimized {
+    /* Lazy loading simulation */
+    .banner, .headerImagePreview {
+      /* GPU acceleration */
+      transform: translateZ(0);
+      will-change: background-image;
+      
+      /* Smooth transitions */
+      transition: background-image 0.3s ease,
+                  background-size 0.3s ease,
+                  background-position 0.3s ease;
+    }
+    
+    /* Intersection observer ready */
+    &.lazyLoad {
+      .banner, .headerImagePreview {
+        background-image: none;
+        background-color: rgba(139, 92, 246, 0.1);
+        
+        &.loaded {
+          background-image: var(--dynamic-bg-image);
+        }
+      }
+    }
+  }
+}
+
+/* Responsive styles for better mobile experience */
+@media (max-width: 768px) {
+  .artistProfile {
+    .popularSection {
+      .popularTracks {
+        .popularTrack {
+          // Simplified layout for mobile - stack vertically for track info
+          grid-template-columns: 40px 1fr 60px;
+          grid-template-areas: 
+            "number info duration"
+            "number album actions";
+          gap: 12px;
+          padding: 12px 8px;
+
+          .trackNumber {
+            grid-area: number;
+          }
+
+          .trackImageContainer {
+            display: none; // Hide image on mobile to save space
+          }
+
+          .trackInfo {
+            grid-area: info;
+            
+            .trackTitle {
+              font-size: 15px;
+              margin-bottom: 4px;
+            }
+
+            .trackArtist {
+              font-size: 13px;
+            }
+          }
+
+          .trackAlbum {
+            grid-area: album;
+            font-size: 12px;
+            padding-top: 2px;
+          }
+
+          .trackDuration {
+            grid-area: duration;
+            font-size: 13px;
+          }
+
+          .trackStreams {
+            grid-area: actions;
+            
+            .streamCount {
+              font-size: 12px;
+            }
+
+            .trackActions {
+              margin-left: auto;
+            }
+          }
+        }
+      }
+    }
+
+    .singlesSection {
+      .albumsGrid, .singlesGrid {
+        grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+        gap: 16px;
+        
+        .albumCard, .singleCard {
+          .albumTitle, .singleTitle {
+            font-size: 14px;
+          }
+
+          .albumType, .singleYear {
+            font-size: 12px;
+          }
+
+          .albumPlayButton, .singlePlayButton {
+            width: 36px;
+            height: 36px;
+            bottom: 8px;
+            right: 8px;
+
+            svg {
+              width: 16px;
+              height: 16px;
+            }
+          }
+
+          .singlePlayButton {
+            width: 32px;
+            height: 32px;
+          }
+        }
+      }
+    }
+  }
+}
+
+@media (max-width: 576px) {
+  .artistProfile {
+    .popularSection {
+      .sectionTitle {
+        font-size: 20px;
+      }
+
+      .sectionSubtitle {
+        font-size: 13px;
+        margin-bottom: 20px;
+      }
+
+      .popularTracks {
+        .popularTrack {
+          // Even more simplified for small phones
+          grid-template-columns: 30px 1fr;
+          grid-template-areas: 
+            "number info"
+            "number meta";
+          gap: 8px;
+          padding: 10px 6px;
+
+          .trackInfo {
+            .trackTitle {
+              font-size: 14px;
+            }
+
+            .trackArtist {
+              font-size: 12px;
+            }
+          }
+
+          .trackAlbum,
+          .trackDuration,
+          .trackStreams {
+            grid-area: meta;
+            display: flex;
+            gap: 8px;
+            font-size: 11px;
+            color: rgba(255, 255, 255, 0.5);
+            
+            .streamCount {
+              font-size: 11px;
+            }
+
+            .trackActions {
+              margin-left: auto;
+            }
+          }
+        }
+      }
+
+      .noContent {
+        padding: 40px 16px;
+
+        h3 {
+          font-size: 16px;
+        }
+
+        p {
+          font-size: 13px;
+        }
+
+        .uploadTrackButton {
+          padding: 10px 20px;
+          font-size: 13px;
+        }
+      }
+    }
+
+    .singlesSection {
+      .sectionTitle {
+        font-size: 20px;
+      }
+
+      .sectionSubtitle {
+        font-size: 13px;
+        margin-bottom: 20px;
+      }
+
+      .albumsGrid, .singlesGrid {
+        grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+        gap: 12px;
+      }
+
+      .noContent {
+        padding: 40px 16px;
+
+        h3 {
+          font-size: 16px;
+        }
+
+        p {
+          font-size: 13px;
+        }
+
+        .uploadTrackButton {
+          padding: 10px 20px;
+          font-size: 13px;
+        }
+      }
+    }
+  }
+}
+
+/* Tablet specific optimizations */
+@media (min-width: 577px) and (max-width: 1024px) {
+  .artistProfile {
+    .popularSection {
+      .popularTracks {
+        .popularTrack {
+          // Optimized for tablet - keep all columns but adjust sizes
+          grid-template-columns: 35px 45px 1fr 130px 55px 100px;
+          gap: 14px;
+
+          .trackInfo {
+            .trackTitle {
+              font-size: 15px;
+            }
+
+            .trackArtist {
+              font-size: 13px;
+            }
+          }
+
+          .trackAlbum {
+            font-size: 13px;
+          }
+
+          .trackDuration {
+            font-size: 13px;
+          }
+
+          .trackStreams {
+            .streamCount {
+              font-size: 13px;
+            }
+          }
+        }
+      }
+    }
+
+    .singlesSection {
+      .albumsGrid, .singlesGrid {
+        grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+        gap: 20px;
+      }
+    }
+  }
+}
+
+/* High DPI screens optimization */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+  .artistProfile {
+    .popularSection {
+      .popularTracks {
+        .popularTrack {
+          .trackImageContainer {
+            .trackImage {
+              image-rendering: -webkit-optimize-contrast;
+              image-rendering: crisp-edges;
+            }
+          }
+        }
+      }
+    }
+
+    .singlesSection {
+      .albumsGrid, .singlesGrid {
+        .albumCard, .singleCard {
+          .albumImageContainer, .singleImageContainer {
+            .albumImage, .singleImage {
+              image-rendering: -webkit-optimize-contrast;
+              image-rendering: crisp-edges;
+            }
+          }
+        }
+      }
+    }
+  }
+} 

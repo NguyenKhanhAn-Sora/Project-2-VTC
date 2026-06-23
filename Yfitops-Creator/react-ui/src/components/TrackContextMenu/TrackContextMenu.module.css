@@ -1,0 +1,296 @@
+.context-menu {
+    position: fixed;
+    min-width: 160px;
+    background-color: #2c2c2c;
+    border-radius: 4px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.1);
+    z-index: 9999;
+    padding: 4px 0;
+    color: white;
+    font-size: 14px;
+    max-width: 250px;
+    transform-origin: top left;
+    animation: contextFadeIn 0.15s ease-out forwards;
+    opacity: 0;
+    overflow: visible;
+    /* Ensure context menu is always above other elements */
+    isolation: isolate;
+}
+@keyframes contextFadeIn {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+.context-menu .menu-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+.context-menu .menu-item {
+    display: flex;
+    align-items: center;
+    padding: 10px 16px;
+    cursor: pointer;
+}
+.context-menu .menu-item:hover {
+    background-color: rgba(160, 115, 255, 0.2);
+}
+.context-menu .menu-icon {
+    display: flex;
+    align-items: center;
+    margin-right: 12px;
+    color: #a073ff;
+}
+.context-menu .menu-text {
+    flex: 1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.context-menu .menu-divider {
+    height: 1px;
+    background-color: rgba(255, 255, 255, 0.1);
+    margin: 4px 0;
+}
+.context-menu .favorited .menu-icon svg {
+    fill: #a073ff !important;
+}
+.context-menu .favorited .menu-text {
+    color: #a073ff;
+}
+.context-menu .menu-item[disabled] {
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+.context-menu .menu-item[disabled]:hover {
+    background-color: transparent;
+}
+.context-menu .playlist-item {
+    position: relative;
+    justify-content: space-between;
+}
+.context-menu .menu-arrow {
+    display: flex;
+    align-items: center;
+    margin-left: auto;
+    color: #a073ff;
+    opacity: 0.7;
+}
+.context-menu .playlist-submenu {
+    position: fixed;
+    min-width: 200px;
+    background-color: #2c2c2c;
+    border-radius: 4px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.1);
+    padding: 4px 0;
+    z-index: 10001;
+    /* Ensure submenu stays within viewport bounds */
+    max-height: 300px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    /* Improve stacking context */
+    isolation: isolate;
+    /* Smooth animation */
+    animation: submenuFadeIn 0.2s ease-out forwards;
+    opacity: 0;
+    transform: translateY(-10px);
+}
+
+/* Custom scrollbar for submenu */
+.context-menu .playlist-submenu::-webkit-scrollbar {
+    width: 6px;
+}
+
+.context-menu .playlist-submenu::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 3px;
+}
+
+.context-menu .playlist-submenu::-webkit-scrollbar-thumb {
+    background: rgba(160, 115, 255, 0.6);
+    border-radius: 3px;
+}
+
+.context-menu .playlist-submenu::-webkit-scrollbar-thumb:hover {
+    background: rgba(160, 115, 255, 0.8);
+}
+@keyframes submenuFadeIn {
+    from {
+        opacity: 0;
+        transform: translateX(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes submenuFadeInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+.context-menu .submenu-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+.context-menu .submenu-item {
+    display: flex;
+    align-items: center;
+    padding: 10px 16px;
+    cursor: pointer;
+}
+.context-menu .submenu-item:hover {
+    background-color: rgba(160, 115, 255, 0.2);
+}
+.context-menu .submenu-item.create-playlist {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    margin-bottom: 4px;
+}
+.context-menu .submenu-item.create-playlist .submenu-icon {
+    color: #a073ff;
+}
+.context-menu .submenu-item.loading,
+.context-menu .submenu-item.no-playlists {
+    opacity: 0.7;
+    cursor: default;
+}
+.context-menu .submenu-item.loading:hover,
+.context-menu .submenu-item.no-playlists:hover {
+    background-color: transparent;
+}
+.context-menu .submenu-item.adding {
+    opacity: 0.7;
+    cursor: default;
+}
+.context-menu .submenu-item.adding:hover {
+    background-color: rgba(160, 115, 255, 0.1);
+}
+.context-menu .submenu-item.already-added {
+    opacity: 0.6;
+    cursor: default;
+    color: #a073ff;
+}
+.context-menu .submenu-item.already-added:hover {
+    background-color: transparent;
+}
+.context-menu .submenu-item.already-added .submenu-icon {
+    color: #a073ff;
+}
+.context-menu .submenu-item.already-added .submenu-text {
+    color: #a073ff;
+}
+.context-menu .submenu-icon {
+    display: flex;
+    align-items: center;
+    margin-right: 12px;
+    color: #a073ff;
+}
+.context-menu .submenu-text {
+    flex: 1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.context-menu .loading-spinner {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.context-menu .loading-spinner svg {
+    animation: spin 1s linear infinite;
+}
+.context-menu .menu-item.loading {
+    opacity: 0.7;
+    cursor: default;
+    pointer-events: none;
+}
+.context-menu .menu-item.loading:hover {
+    background-color: transparent;
+}
+.context-menu .menu-item.loading .menu-text {
+    color: #a073ff;
+}
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+.context-menu .success-notification {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: linear-gradient(135deg, #a073ff 0%, #8b5cf6 100%);
+    color: white;
+    padding: 16px 20px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 200px;
+    box-shadow: 0 8px 32px rgba(160, 115, 255, 0.4), 0 0 0 1px rgba(255, 255, 255, 0.1);
+    animation: successFadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    z-index: 10002;
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+}
+@keyframes successFadeIn {
+    from {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.8) translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1) translateY(0);
+    }
+}
+.context-menu .success-notification .success-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+.context-menu .success-notification .success-icon svg {
+    fill: currentColor;
+    width: 14px;
+    height: 14px;
+}
+.context-menu .success-notification .success-text {
+    font-weight: 600;
+    font-size: 15px;
+    letter-spacing: 0.01em;
+}
+
+:global(.context-menu-create) {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 10001;
+}
+:global(.context-menu-create) button.create-playlist-btn {
+    display: none !important;
+}
+:global(.context-menu-create) .modal-overlay {
+    background-color: rgba(0, 0, 0, 0.7);
+} /*# sourceMappingURL=TrackContextMenu.module.css.map */

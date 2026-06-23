@@ -1,0 +1,180 @@
+.pagination-container {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 24px;
+  align-items: center;
+  
+  @media (min-width: 768px) {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+}
+
+.pagination-info {
+  color: #b3b3b3;
+  font-size: 14px;
+  font-weight: 400;
+  
+  @media (max-width: 767px) {
+    order: 2;
+  }
+}
+
+.pagination-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  
+  @media (max-width: 767px) {
+    order: 1;
+  }
+}
+
+.pagination-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 32px;
+  height: 32px;
+  padding: 0 8px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 6px;
+  background: transparent;
+  color: #b3b3b3;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  
+  &:hover:not(.disabled) {
+    background: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+    border-color: rgba(255, 255, 255, 0.2);
+  }
+  
+  &.disabled {
+    cursor: not-allowed;
+    opacity: 0.4;
+    
+    &:hover {
+      background: transparent;
+      color: #b3b3b3;
+      border-color: rgba(255, 255, 255, 0.1);
+    }
+  }
+  
+  svg {
+    flex-shrink: 0;
+  }
+}
+
+.page-btn {
+  &.active {
+    background: #1db954;
+    color: #ffffff;
+    border-color: #1db954;
+    
+    &:hover {
+      background: #1ed760;
+      border-color: #1ed760;
+    }
+  }
+}
+
+.prev-btn,
+.next-btn {
+  padding: 0;
+  width: 32px;
+  
+  svg {
+    transition: transform 0.2s ease;
+  }
+  
+  &:hover:not(.disabled) svg {
+    transform: scale(1.1);
+  }
+}
+
+.pagination-ellipsis {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 32px;
+  height: 32px;
+  color: #b3b3b3;
+  font-size: 14px;
+  font-weight: 500;
+  user-select: none;
+}
+
+// Responsive breakpoints
+@media (max-width: 480px) {
+  .pagination-container {
+    gap: 12px;
+  }
+  
+  .pagination-controls {
+    gap: 4px;
+  }
+  
+  .pagination-btn {
+    min-width: 28px;
+    height: 28px;
+    padding: 0 6px;
+    font-size: 13px;
+  }
+  
+  .pagination-ellipsis {
+    min-width: 28px;
+    height: 28px;
+    font-size: 13px;
+  }
+  
+  .prev-btn,
+  .next-btn {
+    width: 28px;
+    
+    svg {
+      width: 14px;
+      height: 14px;
+    }
+  }
+}
+
+// Dark theme specific styles
+.pagination-container {
+  --text-primary: #ffffff;
+  --text-secondary: #b3b3b3;
+  --border-color: rgba(255, 255, 255, 0.1);
+  --hover-bg: rgba(255, 255, 255, 0.1);
+  --active-bg: #1db954;
+  --active-hover-bg: #1ed760;
+}
+
+// Animation for page transitions
+.pagination-btn {
+  position: relative;
+  overflow: hidden;
+  
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 255, 255, 0.1),
+      transparent
+    );
+    transition: left 0.5s;
+  }
+  
+  &:hover::before {
+    left: 100%;
+  }
+} 

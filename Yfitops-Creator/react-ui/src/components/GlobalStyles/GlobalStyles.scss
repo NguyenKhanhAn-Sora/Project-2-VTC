@@ -1,0 +1,345 @@
+@import './reset.scss';
+@import '../../assets/fonts/stylesheet.css';
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    font-size: 62.5%;
+}
+
+body {
+    font-family: 'Spotify Mix', sans-serif;
+    font-size: 1.6rem;
+    text-rendering: optimizeSpeed;
+    line-height: 1.5;
+    overflow: hidden;
+}
+
+:root {
+    --font-family-primary: 'Spotify Mix', sans-serif;
+    --font-size-primary: 1.6rem;
+    --font-weight-primary: 600;
+    --border-button: #7c7c7c;
+    --background-base: #121212;
+    --border-button-rgb: 124, 124, 124;
+    --button-width: 325px;
+    --button-height: 50px;
+    --button-radius: 999px;
+    --font-family: 'Spotify Mix', sans-serif;
+    --font-size-text: 1.6rem;
+    --font-size-title: 3.2rem;
+    --link-hover: 30, 215, 96;
+    --text-subdued: #b3b3b3;
+    --text-white: #fff;
+    --color-spotify-primary: #8b5cf6;
+    --spotify-primary-color: #8b5cf6;
+    --spotify-primary-color-hover: #7c3aed;
+    --spotify-button-color: #7c3aed;
+    --error-color: #f3727f;
+    --error-color-deep: #ed2c3f;
+    --border-radius-primary: 6px;
+    --background-section: #1f1f1f;
+    --background-process-color: #4d4d4d;
+    --wrapper-hover-color: #3f3f3f;
+    --background-button-nav: #d9d9d9;
+    --main-view-grid-width: 100cqw;
+    --content-spacing: clamp(16px, 16px + (100cqw - 600px)/424 * 8, 24px);
+    --grid-template-columns-full: 16px minmax(120px, 6fr) minmax(120px, 4fr) minmax(120px, 3fr) minmax(120px, 2fr)
+        minmax(120px, 1fr);
+    --grid-template-columns-none-date-add: 16px minmax(120px, 6fr) minmax(120px, 4fr) minmax(120px, 3fr)
+        minmax(120px, 1fr);
+    --grid-template-columns-none-album: 16px minmax(120px, 4fr) minmax(120px, 2fr) minmax(120px, 1fr);
+    --grid-template-columns-just-title: 16px minmax(120px, 4fr) minmax(120px, 1fr);
+    --background-popover: #282828;
+    --background-popover-hover: rgba(255, 255, 255, 0.1);
+    --background-color-modal-content: #333;
+    --background-color-modal: rgba(0, 0, 0, 0.7);
+
+    /* Purple Theme Colors */
+    --purple-primary: #8b45ff;
+    --purple-secondary: #582fff;
+    --purple-tertiary: #7c3aed;
+    --purple-light: #a855f7;
+    --purple-dark: #6b21f8;
+    --purple-rgba-light: rgba(139, 69, 255, 0.1);
+    --purple-rgba-medium: rgba(139, 69, 255, 0.3);
+    --purple-rgba-strong: rgba(139, 69, 255, 0.6);
+    --purple-rgba-overlay: rgba(88, 47, 255, 0.15);
+
+    /* Purple Linear Gradients */
+    --gradient-purple-main: linear-gradient(135deg, #1a0b2e 0%, #16213e 50%, #0f3460 100%);
+    --gradient-purple-overlay: linear-gradient(180deg, rgba(139, 69, 255, 0.3) 0%, rgba(88, 47, 255, 0.1) 100%);
+    --gradient-purple-card: linear-gradient(135deg, rgba(139, 69, 255, 0.1) 0%, rgba(88, 47, 255, 0.05) 100%);
+    --gradient-purple-button: linear-gradient(135deg, #8b45ff 0%, #582fff 100%);
+    --gradient-purple-button-hover: linear-gradient(135deg, #a855f7 0%, #7c3aed 100%);
+    --gradient-purple-header: linear-gradient(180deg, rgba(139, 69, 255, 0.2) 0%, transparent 100%);
+    --gradient-purple-dark: linear-gradient(135deg, #1e1b4b 0%, #312e81 50%, #3730a3 100%);
+    --gradient-purple-light: linear-gradient(135deg, rgba(139, 69, 255, 0.15) 0%, rgba(168, 85, 247, 0.1) 100%);
+
+    /* Purple Shadow Effects */
+    --shadow-purple-glow: 0 0 20px rgba(139, 69, 255, 0.4);
+    --shadow-purple-medium: 0 4px 20px rgba(139, 69, 255, 0.3);
+    --shadow-purple-light: 0 2px 10px rgba(139, 69, 255, 0.2);
+    --shadow-purple-strong: 0 8px 32px rgba(139, 69, 255, 0.5);
+
+    /* Purple Border Colors */
+    --border-purple-light: rgba(139, 69, 255, 0.3);
+    --border-purple-medium: rgba(139, 69, 255, 0.5);
+    --border-purple-strong: #8b45ff;
+
+    /* Mobile Breakpoints */
+    --mobile-max: 768px;
+    --tablet-min: 769px;
+    --tablet-max: 1024px;
+    --desktop-min: 1025px;
+}
+
+button {
+    background-color: transparent;
+    border: none;
+    outline: none;
+    border-radius: 999px;
+    font-family: 'Spotify Mix';
+    font-size: 1.6rem;
+    cursor: pointer;
+}
+
+a {
+    text-decoration: none;
+    color: #fff;
+    font-family: 'Spotify Mix';
+    font-size: 1.6rem;
+}
+
+button a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+svg {
+    width: 100%;
+    height: 100%;
+}
+
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+img {
+    width: 100%;
+}
+
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.4);
+}
+
+.btn-hover-scale-1-0-5 {
+    transform: scale(1.05);
+}
+
+.btn-hover-scale-1-1:hover {
+    transform: scale(1.1);
+}
+
+.btn-hover-white-svg:hover svg {
+    fill: var(--text-white);
+}
+
+.transition-0-3 {
+    transition: all 0.3s;
+}
+
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 9999;
+    overflow: hidden;
+    box-shadow: 0 4px 4px rgba(0, 0, 0, 0.3);
+}
+
+.modal-wrapper {
+    background-color: var(--background-color-modal);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+}
+
+.modal-content {
+    border-radius: 8px;
+    // background-color: var(--background-color-modal-content);
+}
+
+.btn-play-music .btn-will-pause {
+    display: none;
+}
+
+.btn-play-music .btn-will-play {
+    display: flex;
+}
+
+.btn-play-music.playing .btn-will-play {
+    display: none;
+}
+
+.btn-play-music.playing .btn-will-pause {
+    display: flex;
+}
+
+.btn-added svg {
+    fill: var(--spotify-primary-color);
+}
+
+.text-overflow {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.text-overflow-1-lines {
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    line-clamp: 1;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.text-overflow-2-lines {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.text-overflow-3-lines {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+button.btn-add-music > span.btn-add {
+    display: flex;
+}
+
+button.btn-add-music > span.btn-added {
+    display: none;
+}
+
+.btn-add-music.added .btn-add {
+    display: none;
+}
+
+.btn-add-music.added .btn-added {
+    display: flex;
+}
+
+.btn-add-music,
+.btn-share-music,
+.btn-add-music:hover,
+.btn-share-music:hover,
+.btn-more-option:hover {
+    scale: 1.1;
+}
+
+.btn-add-music:hover svg,
+.btn-share-music:hover svg,
+.btn-more-option:hover svg {
+    fill: var(--text-white);
+}
+
+/* Mobile Responsive Utilities */
+.mobile-hidden {
+    @media (max-width: 768px) {
+        display: none !important;
+    }
+}
+
+.desktop-hidden {
+    @media (min-width: 769px) {
+        display: none !important;
+    }
+}
+
+.mobile-only {
+    display: none;
+    @media (max-width: 768px) {
+        display: block;
+    }
+}
+
+.desktop-only {
+    @media (max-width: 768px) {
+        display: none;
+    }
+}
+
+/* Touch-friendly button sizes for mobile */
+@media (max-width: 768px) {
+    // Increase spacing for better touch interaction
+    .btn-add-music,
+    .btn-share-music,
+    .btn-more-option {
+        padding: 8px;
+        margin: 4px;
+    }
+}
+
+/* Mobile text scaling */
+@media (max-width: 768px) {
+    html {
+        font-size: 60%; // Slightly smaller base font for mobile
+    }
+
+    body {
+        font-size: 1.4rem; // Adjust accordingly
+    }
+}
+
+/* Safe area support for mobile devices with notches */
+@supports (padding: max(0px)) {
+    .safe-area-top {
+        padding-top: max(12px, env(safe-area-inset-top));
+    }
+
+    .safe-area-bottom {
+        padding-bottom: max(12px, env(safe-area-inset-bottom));
+    }
+
+    .safe-area-left {
+        padding-left: max(12px, env(safe-area-inset-left));
+    }
+
+    .safe-area-right {
+        padding-right: max(12px, env(safe-area-inset-right));
+    }
+}

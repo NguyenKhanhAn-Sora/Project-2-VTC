@@ -1,0 +1,158 @@
+/* Podcast Context Menu Styles */
+
+.context-menu {
+    position: fixed;
+    z-index: 9999;
+    background: linear-gradient(135deg, rgba(16, 16, 16, 0.95), rgba(32, 32, 32, 0.95));
+    backdrop-filter: blur(20px);
+    border-radius: 8px;
+    border: 1px solid rgba(139, 69, 255, 0.3);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.6);
+    padding: 4px 0;
+    min-width: 220px;
+    animation: contextMenuFadeIn 0.15s ease-out;
+}
+
+@keyframes contextMenuFadeIn {
+    from {
+        opacity: 0;
+        transform: scale(0.95) translateY(-4px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+.menu-item {
+    display: flex;
+    align-items: center;
+    padding: 12px 16px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    position: relative;
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 0.9rem;
+    font-weight: 400;
+}
+
+.menu-item:hover {
+    background: linear-gradient(135deg, rgba(139, 69, 255, 0.2), rgba(88, 47, 255, 0.1));
+    color: var(--text-white);
+}
+
+.menu-item.disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.menu-item.disabled:hover {
+    background: none;
+}
+
+.menu-icon {
+    width: 20px;
+    height: 20px;
+    margin-right: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: rgba(139, 69, 255, 0.8);
+}
+
+.menu-icon svg {
+    width: 16px;
+    height: 16px;
+}
+
+.submenu-trigger {
+    position: relative;
+}
+
+.submenu-arrow {
+    margin-left: auto;
+    width: 16px;
+    height: 16px;
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.submenu-arrow svg {
+    width: 12px;
+    height: 12px;
+}
+
+.submenu {
+    position: absolute;
+    left: 100%;
+    top: 0;
+    background: linear-gradient(135deg, rgba(16, 16, 16, 0.95), rgba(32, 32, 32, 0.95));
+    backdrop-filter: blur(20px);
+    border-radius: 8px;
+    border: 1px solid rgba(139, 69, 255, 0.3);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.6);
+    padding: 4px 0;
+    min-width: 200px;
+    max-height: 300px;
+    overflow-y: auto;
+    animation: submenuSlideIn 0.15s ease-out;
+    z-index: 10000;
+}
+
+@keyframes submenuSlideIn {
+    from {
+        opacity: 0;
+        transform: translateX(-8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.submenu-item {
+    display: flex;
+    align-items: center;
+    padding: 10px 16px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 0.85rem;
+}
+
+.submenu-item:hover:not(.disabled) {
+    background: linear-gradient(135deg, rgba(139, 69, 255, 0.2), rgba(88, 47, 255, 0.1));
+    color: var(--text-white);
+}
+
+.playlist-thumb {
+    width: 32px;
+    height: 32px;
+    border-radius: 4px;
+    margin-right: 12px;
+    object-fit: cover;
+}
+
+.menu-divider {
+    height: 1px;
+    background: rgba(139, 69, 255, 0.2);
+    margin: 4px 16px;
+}
+
+/* Custom scrollbar for submenu */
+.submenu::-webkit-scrollbar {
+    width: 6px;
+}
+
+.submenu::-webkit-scrollbar-track {
+    background: rgba(139, 69, 255, 0.1);
+    border-radius: 3px;
+}
+
+.submenu::-webkit-scrollbar-thumb {
+    background: rgba(139, 69, 255, 0.4);
+    border-radius: 3px;
+}
+
+.submenu::-webkit-scrollbar-thumb:hover {
+    background: rgba(139, 69, 255, 0.6);
+}

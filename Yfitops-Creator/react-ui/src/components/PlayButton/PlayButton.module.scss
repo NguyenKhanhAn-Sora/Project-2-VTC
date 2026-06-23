@@ -1,0 +1,94 @@
+.play-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    cursor: pointer;
+    position: relative;
+    transition: all 0.2s ease;
+    background-color: transparent;
+
+    &.with-bg {
+        background-color: var(--spotify-primary-color);
+        box-shadow: 0 8px 8px rgba(0, 0, 0, 0.3);
+
+        &:hover {
+            transform: scale(1.05);
+            background-color: var(--color-spotify-primary);
+        }
+    }
+
+    &.small {
+        width: 24px;
+        height: 24px;
+
+        svg {
+            width: 14px;
+            height: 14px;
+        }
+    }
+
+    &.large {
+        width: 48px;
+        height: 48px;
+
+        svg {
+            width: 24px;
+            height: 24px;
+        }
+    }
+
+    span {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        height: 100%;
+        position: absolute;
+        top: 0;
+        left: 0;
+        transition: all 0.2s ease;
+    }
+
+    svg {
+        width: 16px;
+        height: 16px;
+        fill: #000;
+    }
+
+    .btn-will-play {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    .btn-will-pause {
+        opacity: 0;
+        visibility: hidden;
+    }
+
+    &.playing {
+        .btn-will-play {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .btn-will-pause {
+            opacity: 1;
+            visibility: visible;
+        }
+    }
+}
+
+@media (max-width: 768px) {
+    .play-button.large {
+        width: 30px;
+        height: 30px;
+
+        svg {
+            width: 15px;
+            height: 15px;
+        }
+    }
+}

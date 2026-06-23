@@ -1,0 +1,8 @@
+# Sửa dòng CSP trong nginx config của FRONTEND từ:
+add_header Content-Security-Policy "default-src 'self' blob: data:; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https: blob:; media-src 'self' blob: data: https:; connect-src 'self' https://api.yfitops.online; font-src 'self' https://fonts.gstatic.com data:;" always;
+
+# Thành:
+add_header Content-Security-Policy "default-src 'self' blob: data: *.paypal.com *.paypalobjects.com; script-src 'self' 'unsafe-inline' 'unsafe-eval' *.paypal.com *.paypalobjects.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com *.paypal.com *.paypalobjects.com; img-src 'self' data: https: blob: *.paypal.com *.paypalobjects.com; media-src 'self' blob: data: https:; connect-src 'self' https://api.yfitops.online *.paypal.com *.paypalobjects.com; font-src 'self' https://fonts.gstatic.com data: *.paypal.com *.paypalobjects.com; frame-src 'self' *.paypal.com *.paypalobjects.com; child-src 'self' *.paypal.com *.paypalobjects.com;" always;
+
+# Hoặc nếu muốn đơn giản tạm thời để test:
+# add_header Content-Security-Policy "default-src *; script-src * 'unsafe-inline' 'unsafe-eval'; style-src * 'unsafe-inline'; img-src * data: blob:; font-src *; connect-src *; frame-src *; child-src *;" always;

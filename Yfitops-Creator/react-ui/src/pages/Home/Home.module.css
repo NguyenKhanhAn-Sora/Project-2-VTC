@@ -1,0 +1,933 @@
+.home--root {
+    margin-top: 80px;
+}
+
+.home--root content .banner--main {
+    width: 100%;
+    margin-top: -10px;
+    position: relative;
+    overflow: hidden;
+}
+
+.home--root .banner--main .banner-wrapper-list {
+    width: 100%;
+    display: flex;
+    flex-wrap: nowrap;
+    flex-shrink: 1;
+    transition: all 1s;
+    aspect-ratio: 16/7;
+    max-height: 500px;
+}
+
+.home--root .banner-wrapper-list .banner-wrapper-item {
+    border-radius: 5px;
+    width: 100%;
+    height: 100%;
+    flex: 0 0 100%;
+}
+
+.home--root .card {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    position: relative;
+}
+
+.home--root .card .card-image {
+    width: 100%;
+    overflow: hidden;
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.home--root .card .card-image img {
+    width: 100%;
+    -o-object-fit: cover;
+    object-fit: cover;
+    height: 100%;
+}
+
+.home--root .banner-wrapper-item .card-desc {
+    display: flex;
+    width: 100%;
+    flex-direction: column;
+    gap: 15px;
+    position: absolute;
+    bottom: 15px;
+    right: 15px;
+}
+
+.home--root .card-desc .card-info {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    overflow: hidden;
+}
+
+.home--root .card-desc .card-info span {
+    width: -moz-fit-content;
+    width: fit-content;
+    display: block;
+    white-space: nowrap;
+    margin-left: auto;
+}
+
+.home--root .card-desc .card-info .card-info-name {
+    color: var(--text-white);
+    font-size: 3rem;
+    font-family: var(--font-family-primary);
+    font-weight: 600;
+}
+
+.home--root .card-desc .card-info .card-info-artist {
+    font-size: 2rem;
+    color: var(--text-white);
+    font-family: var(--font-family-primary);
+}
+
+.home--root .card-desc .card-control {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    align-items: center;
+    justify-content: flex-end;
+}
+
+.home--root button,
+.home--root .btn-play {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s;
+}
+
+.home--root .btn-play {
+    padding: 8px !important;
+    width: 42px;
+    height: 42px;
+}
+
+.home--root .btn-control-follow {
+    width: 50px;
+    height: 50px;
+}
+
+.home--root .btn-control-menu {
+    width: 42px;
+    height: 42px;
+}
+
+.home--root .card-control button:last-child,
+.home--root .btn-play {
+    background-color: var(--spotify-primary-color);
+}
+
+.home--root .card-control button span,
+.home--root .btn-play span {
+    width: 100%;
+    height: 100%;
+}
+
+.home--root .card-control button span img {
+    width: 100%;
+}
+
+.home--root .btn-control-menu svg {
+    fill: var(--text-white);
+    transition: all 0.3s;
+}
+
+.home--root .btn-control-play span svg,
+.home--root .btn-play span svg {
+    fill: #000;
+}
+
+.home--root .btn-control-follow span svg {
+    stroke: rgb(241, 158, 220);
+    stroke-width: 3px;
+}
+
+.home--root .btn-control-follow:hover svg path {
+    box-shadow: 0px 0px 3px #fff;
+}
+
+.home--root .banner-nav {
+    position: absolute;
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    width: -moz-fit-content;
+    width: fit-content;
+}
+
+.home--root .banner-nav .btn-banner-nav {
+    width: 20px;
+    height: 20px;
+    border-radius: 999px;
+    transition: all 0.3s;
+    overflow: hidden;
+    padding: 5px;
+}
+
+.home--root .banner-nav .btn-banner-nav span {
+    width: 100%;
+    height: 100%;
+    display: block;
+    background-color: var(--text-subdued);
+    border-radius: 999px;
+}
+
+.home--root .banner-nav .btn-banner-nav.active span {
+    background-color: var(--text-white);
+}
+
+.home--root .banner-nav .btn-banner-nav:hover span {
+    background-color: var(--text-white);
+}
+
+.home--root content .home-section-wrapper {
+    display: flex;
+    gap: 30px;
+    flex-direction: column;
+    margin-top: 40px;
+    padding: 0 30px;
+    margin-right: -10px;
+}
+
+.home--root .home-section-wrapper .home-section-item {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    overflow: hidden;
+}
+
+.home--root .home-section-item .section-item-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 10px;
+    height: 48px;
+}
+
+.home--root .section-item-header .section-item-title {
+    display: flex;
+    height: 100%;
+    width: auto;
+    align-items: flex-end;
+}
+
+.home--root .section-item-header .section-item-title span {
+    font-size: 2.4rem;
+    font-family: var(--font-family-primary);
+    color: var(--text-white);
+    font-weight: 600;
+}
+
+.home--root .section-item-header button {
+    padding: 5px;
+    display: flex;
+    align-items: flex-end;
+    height: 100%;
+    width: auto;
+}
+
+.home--root .section-item-header button:hover span {
+    text-decoration: underline;
+}
+
+.home--root .section-item-header button span {
+    font-size: 1.6rem;
+    color: var(--text-white);
+    font-family: var(--font-family-primary);
+    transition: all 0.3s;
+}
+
+.home--root .section-item-header button:hover span {
+    text-shadow: 2px 2px 20px var(--spotify-primary-color), -2px -2px 20px var(--spotify-primary-color);
+}
+
+.home--root .home-section-list-wrapper {
+    overflow: hidden;
+    position: relative;
+}
+
+.home--root .home-section-list-wrapper::before {
+    left: 0;
+    top: 0;
+    position: absolute;
+    width: 200px;
+    height: 100%;
+    content: '';
+    display: none;
+    background: linear-gradient(to right, rgba(31, 31, 31, 0.6), transparent);
+    pointer-events: none;
+}
+
+.home--root .home-section-list-wrapper::after {
+    right: 0;
+    top: 0;
+    position: absolute;
+    width: 200px;
+    height: 100%;
+    content: '';
+    display: none;
+    background: linear-gradient(to left, rgba(31, 31, 31, 0.6), transparent);
+    z-index: 2;
+    pointer-events: none;
+}
+
+.home--root .home-section-list-wrapper.active::before,
+.home--root .home-section-list-wrapper.active::after {
+    display: block;
+}
+
+.home--root .home-section-list-wrapper > button {
+    width: 32px;
+    height: 32px;
+    border-radius: 999px;
+    background-color: var(--background-section);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: absolute;
+    z-index: 3;
+    transition: all 0.2s;
+    visibility: hidden;
+    opacity: 0;
+}
+
+.home--root .home-section-list-wrapper.active:hover > button {
+    visibility: visible;
+    opacity: 1;
+}
+
+.home--root .home-section-list-wrapper > button:hover {
+    background-color: #2a2a2a;
+}
+
+.home--root .home-section-list-wrapper > button:hover svg {
+    fill: var(--text-white);
+}
+
+.home--root .home-section-list-wrapper > button:first-child {
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.home--root .home-section-list-wrapper > button:last-child {
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.home--root .home-section-list-wrapper > button span {
+    width: 16px;
+    height: 16px;
+}
+
+.home--root .home-section-list-wrapper > button span svg {
+    fill: var(--text-subdued);
+    width: 100%;
+    height: 100%;
+    transition: all 0.2s;
+}
+
+.home--root .home-section-item .section-item-list {
+    display: flex;
+    align-items: center;
+    position: relative;
+    /* transform: translateX(-200px); */
+    width: 100%;
+}
+
+.home--root .section-container .section-item-list--item {
+    flex: 0 0 20%;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    padding: 10px;
+    cursor: pointer;
+    border-radius: 5px;
+    position: relative;
+    transition: all 0.3s ease;
+}
+.home--root .section-container .section-item-list--item:hover {
+    background-color: rgba(150, 145, 255, 0.2);
+}
+.home--root .section-container .section-item-list--item:hover .item-wrapper-image {
+    transform: scale(0.95);
+}
+.home--root .section-container .section-item-list--item:hover .item-wrapper-image::after {
+    opacity: 0.7;
+}
+.home--root .section-container .section-item-list--item:hover :global(.play-button) {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(-50%) scale(1);
+    animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+.home--root .section-container .section-item-list--item:hover {
+    background-color: rgba(150, 145, 255, 0.2);
+}
+
+/* Removed duplicate hover styles as they're now handled by the nested SCSS above */
+:global(.play-button) {
+    position: absolute;
+    right: 10px;
+    top: 35%;
+    transform: translateY(-50%) scale(0.8);
+    visibility: hidden;
+    opacity: 0;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    z-index: 4;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+}
+:global(.play-button):hover {
+    transform: translateY(-50%) scale(1.1);
+    background-color: var(--spotify-primary-color) !important;
+}
+
+.home--root .section-item-list--item .item-wrapper-image {
+    width: 100%;
+    border-radius: 5px;
+    overflow: hidden;
+    aspect-ratio: 1/1;
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    position: relative;
+}
+.home--root .section-item-list--item .item-wrapper-image::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+.home--root .section-item-list--item .item-wrapper-image img {
+    width: 100%;
+    height: 100%;
+    -o-object-fit: cover;
+    object-fit: cover;
+    -o-object-position: center center;
+    object-position: center center;
+}
+
+.home--root .section-item-list--item .item-wrapper-info {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.home--root .item-wrapper-info .item-wrapper-name {
+    color: var(--text-white);
+    font-family: var(--font-family-primary);
+    font-size: 1.6rem;
+    cursor: pointer;
+}
+
+.home--root .item-wrapper-info .item-wrapper-name:hover,
+.home--root .item-wrapper-info .item-wrapper-artist:hover {
+    text-decoration: underline;
+}
+
+.home--root .item-wrapper-info .item-wrapper-artist {
+    color: var(--text-subdued);
+    font-family: var(--font-family-primary);
+    font-size: 1.4rem;
+    cursor: pointer;
+}
+
+.home--root .item-wrapper-name,
+.home--root .item-wrapper-artist {
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    line-clamp: 1;
+    -webkit-box-orient: vertical;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+
+.home--root .section-item-list--item .btn-play {
+    position: absolute;
+    z-index: 4;
+    right: 20px;
+    padding: 6px;
+    background-color: var(--spotify-primary-color);
+    box-shadow: 0 8px 8px rgba(0, 0, 0, 0.3);
+    width: 35px;
+    height: 35px;
+    top: 60%;
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.home--root .section-item-list--item .btn-play:hover {
+    background-color: var(--color-spotify-primary);
+}
+
+.home--root .section-item-list--item .btn-play svg {
+    fill: #000;
+}
+
+.home--root .podcast-section-wrapper {
+    margin-top: 32px;
+    width: 100%;
+    padding: 0 24px;
+}
+
+.home--root .podcast-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+}
+
+.home--root .podcast-item .podcast-item-wrapper {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+}
+.home--root .podcast-item .podcast-item-container {
+    padding: 12px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+}
+.home--root .podcast-item .podcast-item-content {
+    position: relative;
+    width: 100%;
+    cursor: pointer;
+    border-radius: 8px;
+    overflow: hidden;
+}
+.home--root .podcast-item .podcast-item-backdrop {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    -webkit-backdrop-filter: blur(30px) brightness(0.8);
+    backdrop-filter: blur(30px) brightness(0.8);
+    z-index: 1;
+}
+.home--root .podcast-item .podcast-item-backdrop::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: linear-gradient(rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.6));
+}
+.home--root .podcast-item .podcast-item-content-wrapper {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    aspect-ratio: 0.769;
+    justify-content: space-between;
+    border-radius: 8px;
+    overflow: hidden;
+    padding: 25px;
+    position: relative;
+    z-index: 2;
+}
+.home--root .podcast-item .podcast-item-content-header {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+.home--root .podcast-item .podcast-item-title {
+    overflow: hidden;
+    width: 100%;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    text-overflow: ellipsis;
+    white-space: unset;
+}
+.home--root .podcast-item .podcast-item-title span {
+    font-weight: 700;
+    font-family: var(--font-family-primary);
+    font-size: 2.8rem;
+    color: var(--text-white);
+}
+.home--root .podcast-item .podcast-item-artist {
+    display: flex;
+    gap: 4px;
+    align-items: center;
+}
+.home--root .podcast-item .podcast-item-artist span {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 1.4rem;
+    font-family: var(--font-family-primary);
+}
+.home--root .podcast-item .podcast-item-artist .podcast-artist-name {
+    color: var(--text-white);
+    font-weight: 600;
+}
+.home--root .podcast-item .podcast-item-content-main {
+    flex: 1 auto;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    z-index: 3;
+    margin: 24px 0px;
+}
+.home--root .podcast-item .podcast-image {
+    border-radius: 6px;
+    overflow: hidden;
+    position: relative;
+    height: 95%;
+    max-height: 400px;
+    aspect-ratio: 1/1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+    transition: transform 0.3s ease;
+}
+.home--root .podcast-item .podcast-image:hover {
+    transform: scale(1.02);
+}
+.home--root .podcast-item .podcast-image-wrapper {
+    width: 100%;
+    padding-bottom: 100%;
+    position: relative;
+}
+.home--root .podcast-item .podcast-image-wrapper img {
+    height: 100%;
+    width: 100%;
+    position: absolute;
+    display: block;
+    left: 0;
+    top: 0;
+    -o-object-fit: cover;
+    object-fit: cover;
+    -o-object-position: center center;
+    object-position: center center;
+    filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.15));
+}
+.home--root .podcast-item .podcast-item-content-footer {
+    height: 80px;
+    transition: height 0.4s ease;
+    position: relative;
+    z-index: 2;
+    display: flex;
+    max-width: 100%;
+    width: 100%;
+    flex-direction: column;
+    justify-content: space-between;
+    flex-shrink: 0;
+    overflow: hidden;
+}
+.home--root .podcast-item .podcast-item-footer-text {
+    overflow: hidden;
+    margin-bottom: 8px;
+    flex-shrink: 0;
+    height: 80px;
+    position: relative;
+}
+.home--root .podcast-item .podcast-item-footer-text > span {
+    display: -webkit-box;
+    line-height: 1.6;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    -webkit-box-orient: vertical;
+    color: var(--text-white);
+}
+.home--root .podcast-item .podcast-item-footer-text > span span {
+    font-size: 1.4rem;
+    color: rgba(255, 255, 255, 0.8);
+    font-family: var(--font-family-primary);
+    display: inline;
+}
+.home--root .podcast-item .podcast-item-footer-text > span .date-add,
+.home--root .podcast-item .podcast-item-footer-text > span .duration {
+    display: inline-flex;
+    gap: 4px;
+    color: var(--text-white) !important;
+    margin-right: 4px;
+    width: -moz-fit-content;
+    width: fit-content;
+    font-weight: 600;
+}
+.home--root .podcast-item .podcast-item-footer-control {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 15px;
+    height: 48px;
+    padding: 0 20px;
+    margin-bottom: 10px;
+    opacity: 0;
+    transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    visibility: hidden;
+}
+.home--root .podcast-item .podcast-item-footer-control button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s;
+    padding: unset;
+}
+.home--root .podcast-item .podcast-item-footer-control button:hover {
+    transform: scale(1.1);
+}
+.home--root .podcast-item .podcast-item-footer-control button.btn-add-music-playlist:hover span svg {
+    fill: var(--text-white);
+}
+.home--root .podcast-item .podcast-item-footer-control button span {
+    width: 100%;
+    height: 100%;
+    align-items: center;
+    justify-content: center;
+    display: flex;
+}
+.home--root .podcast-item .podcast-item-footer-control button span svg {
+    width: 100%;
+    fill: rgba(255, 255, 255, 0.8);
+}
+.home--root .podcast-item .podcast-item-footer-control .btn-more-option,
+.home--root .podcast-item .podcast-item-footer-control .btn-add-to-favorites {
+    width: 32px;
+    height: 32px;
+}
+
+/* Favorite button styles for podcast section */
+.home--root .podcast-item .podcast-item-footer-control .btn-add-to-favorites {
+    transition: all 0.3s ease;
+}
+
+.home--root .podcast-item .podcast-item-footer-control .btn-add-to-favorites:not(.favorited) svg {
+    stroke: rgba(255, 255, 255, 0.8);
+    stroke-width: 2;
+    fill: none;
+}
+
+.home--root .podcast-item .podcast-item-footer-control .btn-add-to-favorites:hover:not(.favorited) svg {
+    stroke: var(--text-white);
+    transform: scale(1.2);
+}
+
+.home--root .podcast-item .podcast-item-footer-control .btn-add-to-favorites.favorited svg {
+    fill: #a073ff;
+    stroke: none;
+    animation: heartBeat 0.6s ease-out;
+}
+
+.home--root .podcast-item .podcast-item-footer-control .btn-add-to-favorites.adding svg {
+    animation: heartAdd 1s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+.home--root .podcast-item .podcast-item-footer-control .btn-add-to-favorites.removing svg {
+    animation: heartRemove 0.7s ease-out;
+}
+
+.home--root .podcast-item .podcast-item-footer-control .btn-add-to-favorites.success svg {
+    animation: heartSuccess 0.6s ease-out;
+}
+
+.home--root .podcast-item .podcast-item-footer-control .btn-add-to-favorites.error svg {
+    animation: heartError 0.5s ease-out;
+}
+
+/* Heart animation keyframes */
+@keyframes heartBeat {
+    0% {
+        transform: scale(1);
+    }
+    15% {
+        transform: scale(1.3);
+    }
+    30% {
+        transform: scale(1.1);
+    }
+    45% {
+        transform: scale(1.25);
+    }
+    60% {
+        transform: scale(1.05);
+    }
+    75% {
+        transform: scale(1.15);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+@keyframes heartAdd {
+    0% {
+        transform: scale(1);
+        opacity: 1;
+    }
+    20% {
+        transform: scale(1.4);
+        opacity: 0.8;
+    }
+    50% {
+        transform: scale(0.9);
+        opacity: 0.9;
+    }
+    80% {
+        transform: scale(1.2);
+        opacity: 1;
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+@keyframes heartRemove {
+    0% {
+        transform: scale(1);
+        opacity: 1;
+    }
+    30% {
+        transform: scale(0.8);
+        opacity: 0.7;
+    }
+    60% {
+        transform: scale(1.1);
+        opacity: 0.5;
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+@keyframes heartSuccess {
+    0% {
+        transform: scale(1);
+        filter: brightness(1);
+    }
+    50% {
+        transform: scale(1.2);
+        filter: brightness(1.3);
+    }
+    100% {
+        transform: scale(1);
+        filter: brightness(1);
+    }
+}
+
+@keyframes heartError {
+    0%,
+    100% {
+        transform: translateX(0);
+    }
+    10%,
+    30%,
+    50%,
+    70%,
+    90% {
+        transform: translateX(-2px);
+    }
+    20%,
+    40%,
+    60%,
+    80% {
+        transform: translateX(2px);
+    }
+}
+.home--root .podcast-item .podcast-item-footer-control .btn-play-music {
+    width: 48px;
+    height: 48px;
+    background-color: var(--spotify-primary-color);
+    padding: 12px;
+}
+.home--root .podcast-item .podcast-item-footer-control .btn-play-music svg {
+    fill: #000;
+}
+.home--root .podcast-item .podcast-item-footer-control .btn-play-music.playing {
+    background-color: var(--spotify-primary-color);
+}
+.home--root .podcast-item .podcast-item-footer-control .btn-play-music .btn-will-play {
+    display: flex;
+}
+.home--root .podcast-item .podcast-item-footer-control .btn-play-music .btn-will-pause {
+    display: none;
+}
+.home--root .podcast-item .podcast-item-footer-control .btn-play-music.playing .btn-will-play {
+    display: none;
+}
+.home--root .podcast-item .podcast-item-footer-control .btn-play-music.playing .btn-will-pause {
+    display: flex;
+}
+.home--root .podcast-item .podcast-item-content-wrapper:hover .podcast-item-content-footer {
+    height: 140px;
+}
+.home--root .podcast-item .podcast-item-content-wrapper:hover .podcast-item-footer-control {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Force hover state when context menu is open */
+.home--root .podcast-item .podcast-item-content-wrapper.force-hover .podcast-item-content-footer {
+    height: 140px !important;
+}
+.home--root .podcast-item .podcast-item-content-wrapper.force-hover .podcast-item-footer-control {
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+/* State-based hover for better control when context menu is open */
+.home--root .podcast-item .podcast-item-content-wrapper.hover-active .podcast-item-content-footer {
+    height: 140px;
+}
+.home--root .podcast-item .podcast-item-content-wrapper.hover-active .podcast-item-footer-control {
+    opacity: 1;
+    visibility: visible;
+}
+
+@media (max-width: 1400px) and (min-width: 1024px) {
+    .home--root .section-item-list--item {
+        flex: 0 0 25% !important;
+    }
+}
+/* Play button animation keyframes */
+@keyframes popIn {
+    0% {
+        opacity: 0;
+        transform: translateY(-50%) scale(0.6);
+    }
+    70% {
+        opacity: 1;
+        transform: translateY(-50%) scale(1.05);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(-50%) scale(1);
+    }
+}
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+} /*# sourceMappingURL=Home.module.css.map */

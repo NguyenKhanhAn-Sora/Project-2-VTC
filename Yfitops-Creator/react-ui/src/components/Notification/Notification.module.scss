@@ -1,0 +1,100 @@
+.notification {
+    position: fixed;
+    top: 80px;
+    right: 20px;
+    z-index: 99999; // Increased z-index
+    max-width: 400px;
+    min-width: 300px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5); // Increased shadow
+    opacity: 1; // Start visible
+    transform: translateX(0); // Start in position
+    animation: slideIn 0.3s ease-out forwards;
+    pointer-events: auto;
+    backdrop-filter: blur(10px); // Add backdrop blur
+
+    &--info {
+        background: rgba(29, 185, 84, 0.95); // Increased opacity
+        color: white;
+        border-left: 4px solid #1db954;
+        border: 2px solid rgba(29, 185, 84, 0.3);
+    }
+
+    &--warning {
+        background: rgba(255, 149, 0, 0.95); // Increased opacity
+        color: white;
+        border-left: 4px solid #ff9500;
+        border: 2px solid rgba(255, 149, 0, 0.3);
+    }
+}
+
+.notification-content {
+    display: flex;
+    align-items: center;
+    padding: 12px 16px;
+    gap: 12px;
+}
+
+.notification-icon {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0.9;
+}
+
+.notification-message {
+    flex: 1;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.4;
+}
+
+.notification-close {
+    flex-shrink: 0;
+    background: none;
+    border: none;
+    color: currentColor;
+    cursor: pointer;
+    padding: 4px;
+    border-radius: 4px;
+    opacity: 0.7;
+    transition: opacity 0.2s ease;
+
+    &:hover {
+        opacity: 1;
+        background: rgba(255, 255, 255, 0.1);
+    }
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(100%);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes slideOut {
+    from {
+        opacity: 1;
+        transform: translateX(0);
+    }
+    to {
+        opacity: 0;
+        transform: translateX(100%);
+    }
+}
+
+// Responsive design
+@media (max-width: 768px) {
+    .notification {
+        right: 16px;
+        left: 16px;
+        max-width: none;
+        min-width: auto;
+    }
+}

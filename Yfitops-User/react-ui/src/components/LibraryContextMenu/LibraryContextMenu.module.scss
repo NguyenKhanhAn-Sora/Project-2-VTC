@@ -1,0 +1,167 @@
+.context-menu {
+    position: fixed;
+    z-index: 10000; // Higher z-index to ensure it's above all other elements
+    background-color: #2c2c2c;
+    border-radius: 4px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.1);
+    padding: 4px 0;
+    min-width: 210px;
+    max-width: 250px;
+    color: white;
+    font-size: 14px;
+    transform-origin: top left;
+    opacity: 0;
+    animation: contextMenuFadeIn 0.15s ease-out forwards;
+    pointer-events: auto; // Ensure menu is clickable when rendered via portal
+
+    // Ensure menu doesn't get clipped by parent containers
+    overflow: visible;
+
+    // Prevent text selection issues
+    user-select: none;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+
+    // Ensure proper stacking
+    isolation: isolate;
+}
+
+@keyframes contextMenuFadeIn {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.context-menu-content {
+    display: flex;
+    flex-direction: column;
+
+    // Ensure content is always accessible
+    position: relative;
+    z-index: 1;
+}
+
+.context-menu-item {
+    display: flex;
+    align-items: center;
+    padding: 10px 16px;
+    cursor: pointer;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 400;
+    transition: all 0.15s ease;
+    gap: 12px;
+    position: relative;
+
+    &:hover {
+        background-color: rgba(160, 115, 255, 0.2); // Light purple hover
+    }
+
+    &:active {
+        background-color: rgba(160, 115, 255, 0.3);
+        transform: scale(0.98);
+    }
+
+    &:first-child {
+        border-top-left-radius: 4px;
+        border-top-right-radius: 4px;
+    }
+
+    &:last-child {
+        border-bottom-left-radius: 4px;
+        border-bottom-right-radius: 4px;
+    }
+
+    // Prevent issues with event handling in portal
+    pointer-events: auto;
+
+    // Ensure proper text rendering
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+}
+
+.context-menu-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 16px;
+    height: 16px;
+    color: #a073ff; // Light purple
+    transition: all 0.15s ease;
+    flex-shrink: 0;
+
+    svg {
+        width: 16px;
+        height: 16px;
+    }
+}
+
+.context-menu-item span:last-child {
+    flex: 1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .context-menu {
+        min-width: 180px;
+        padding: 4px 0;
+    }
+
+    .context-menu-item {
+        padding: 10px 14px;
+        font-size: 13px;
+        gap: 10px;
+    }
+
+    .context-menu-icon {
+        width: 14px;
+        height: 14px;
+
+        svg {
+            width: 14px;
+            height: 14px;
+        }
+    }
+}
+
+/* Dark theme enhancements */
+@media (prefers-color-scheme: dark) {
+    .context-menu {
+        background-color: #2c2c2c;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.1);
+    }
+}
+
+/* Animation for removing state */
+.context-menu-item:has(span:contains('Removing')) {
+    opacity: 0.7;
+    cursor: default;
+    pointer-events: none;
+
+    &:hover {
+        background-color: transparent;
+    }
+
+    .context-menu-icon {
+        animation: spin 1s linear infinite;
+        color: #a073ff;
+    }
+}
+
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}

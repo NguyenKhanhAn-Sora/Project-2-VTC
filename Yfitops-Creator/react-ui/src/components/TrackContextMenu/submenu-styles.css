@@ -1,0 +1,149 @@
+/**
+ * Global styles for TrackContextMenu submenu
+ * These styles are applied to the portal element
+ */
+
+.global-playlist-submenu {
+    position: fixed;
+    min-width: 200px;
+    background-color: #2c2c2c;
+    border-radius: 4px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.1);
+    padding: 4px 0;
+    z-index: 10001; /* Ensure submenu stays within viewport bounds */
+    max-height: 280px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    /* Improve stacking context */
+    isolation: isolate;
+    /* Smooth animation */
+    animation: submenuFadeIn 0.2s ease-out forwards;
+    /* Add small margin to create overlap with parent menu */
+    margin-left: -1px;
+}
+
+/* When submenu is positioned to the left */
+.global-playlist-submenu.left-positioned {
+    margin-left: 1px;
+    margin-right: -1px;
+}
+
+.global-submenu-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.global-submenu-item {
+    display: flex;
+    align-items: center;
+    padding: 10px 16px;
+    cursor: pointer;
+}
+
+.global-submenu-item:hover {
+    background-color: rgba(160, 115, 255, 0.2);
+}
+
+.global-submenu-item.create-playlist {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    margin-bottom: 4px;
+}
+
+.global-submenu-item.loading,
+.global-submenu-item.no-playlists {
+    opacity: 0.7;
+    cursor: default;
+}
+
+.global-submenu-item.loading:hover,
+.global-submenu-item.no-playlists:hover {
+    background-color: transparent;
+}
+
+.global-submenu-item.adding {
+    opacity: 0.7;
+    cursor: default;
+}
+
+.global-submenu-item.adding:hover {
+    background-color: rgba(160, 115, 255, 0.1);
+}
+
+.global-submenu-item.already-added {
+    opacity: 0.6;
+    cursor: default;
+    color: #a073ff;
+}
+
+.global-submenu-item.already-added:hover {
+    background-color: transparent;
+}
+
+.global-submenu-item.already-added .global-submenu-icon,
+.global-submenu-item.already-added .global-submenu-text {
+    color: #a073ff;
+}
+
+.global-submenu-icon {
+    display: flex;
+    align-items: center;
+    margin-right: 12px;
+    color: #a073ff;
+}
+
+.global-submenu-text {
+    flex: 1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: white;
+}
+
+/* Custom scrollbar */
+.global-playlist-submenu::-webkit-scrollbar {
+    width: 6px;
+}
+
+.global-playlist-submenu::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 3px;
+}
+
+.global-playlist-submenu::-webkit-scrollbar-thumb {
+    background: rgba(160, 115, 255, 0.6);
+    border-radius: 3px;
+}
+
+.global-playlist-submenu::-webkit-scrollbar-thumb:hover {
+    background: rgba(160, 115, 255, 0.8);
+}
+
+/* Animations */
+@keyframes submenuFadeIn {
+    from {
+        opacity: 0;
+        transform: translateX(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Animation for left-positioned submenu */
+@keyframes submenuFadeInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Apply different animations based on position */
+.global-playlist-submenu.left-positioned {
+    animation: submenuFadeInLeft 0.2s ease-out forwards;
+}

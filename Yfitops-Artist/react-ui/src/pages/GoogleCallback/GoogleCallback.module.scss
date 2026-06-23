@@ -1,0 +1,111 @@
+.google-callback {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background-color: var(--background-base);
+  
+  .content {
+    background-color: rgba(0, 0, 0, 0.2);
+    padding: 40px;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 400px;
+    min-height: 200px;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    
+    .loading {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      
+      .spinner {
+        width: 50px;
+        height: 50px;
+        border: 4px solid rgba(255, 255, 255, 0.3);
+        border-radius: 50%;
+        border-top: 4px solid var(--color-spotify-primary);
+        animation: spin 1s linear infinite;
+        margin-bottom: 20px;
+      }
+      
+      @keyframes spin {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+      }
+      
+      p {
+        color: #fff;
+        font-size: 16px;
+      }
+    }
+    
+    .error {
+      text-align: center;
+      
+      p {
+        color: #ff4d4f;
+        font-size: 16px;
+        margin-bottom: 20px;
+      }
+      
+      button {
+        background-color: var(--color-spotify-primary);
+        color: black;
+        border: none;
+        padding: 12px 24px;
+        border-radius: 24px;
+        font-weight: 600;
+        font-size: 14px;
+        cursor: pointer;
+        transition: all 0.2s;
+        
+        &:hover {
+          transform: scale(1.05);
+          background-color: #1ed760;
+        }
+      }
+    }
+    
+    .success {
+      text-align: center;
+      
+      .check-icon {
+        width: 60px;
+        height: 60px;
+        background-color: var(--color-spotify-primary);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 20px;
+        color: black;
+        font-size: 32px;
+        font-weight: bold;
+        animation: scale-in 0.5s ease;
+      }
+      
+      @keyframes scale-in {
+        0% { transform: scale(0); }
+        70% { transform: scale(1.1); }
+        100% { transform: scale(1); }
+      }
+      
+      h2 {
+        color: #fff;
+        font-size: 22px;
+        margin-bottom: 10px;
+      }
+      
+      p {
+        color: #b3b3b3;
+        font-size: 16px;
+      }
+    }
+  }
+} 

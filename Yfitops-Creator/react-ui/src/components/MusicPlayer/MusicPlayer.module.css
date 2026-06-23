@@ -1,0 +1,429 @@
+/* filepath: e:\VTC\Project 2\Spotify-User\src\components\MusicPlayer\MusicPlayer.module.scss */
+.player-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  background-color: #181818;
+  border-radius: 8px;
+  padding: 16px;
+  color: white;
+  margin-bottom: 16px;
+}
+
+.track-info {
+  display: flex;
+  align-items: center;
+  margin-bottom: 16px;
+  width: 20%;
+  max-width: 20%;
+  min-width: 200px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.track-image {
+  width: 60px;
+  height: 60px;
+  border-radius: 4px;
+  margin-right: 12px;
+  -o-object-fit: cover;
+     object-fit: cover;
+}
+
+.track-details {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: calc(100% - 72px); /* 60px image + 12px margin */
+}
+
+.track-name {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  width: 100%;
+  -webkit-line-clamp: 1;
+  line-clamp: 1;
+  -webkit-box-orient: vertical;
+}
+
+.artist-name {
+  font-size: 14px;
+  color: #b3b3b3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  width: 100%;
+  -webkit-line-clamp: 1;
+  line-clamp: 1;
+  -webkit-box-orient: vertical;
+}
+
+.player-controls {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+  max-width: 900px;
+}
+
+.control-buttons {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 12px;
+  gap: 8px;
+}
+
+.control-button {
+  background: none;
+  border: none;
+  color: #b3b3b3;
+  cursor: pointer;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.2s, transform 0.1s;
+  border-radius: 50%;
+  padding: 4px;
+}
+.control-button:hover {
+  color: white;
+  background-color: rgba(255, 255, 255, 0.1);
+}
+.control-button:active {
+  transform: scale(0.9);
+  background-color: rgba(255, 255, 255, 0.2);
+}
+.control-button.active {
+  color: #1db954;
+}
+.control-button.active:hover {
+  color: #1ed760;
+  background-color: rgba(29, 185, 84, 0.1);
+}
+.control-button svg {
+  width: 24px;
+  height: 24px;
+}
+
+.play-button {
+  background-color: white;
+  border: none;
+  color: black;
+  cursor: pointer;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 16px;
+  transition: transform 0.2s, background-color 0.2s;
+}
+.play-button:hover {
+  transform: scale(1.05);
+  background-color: #f0f0f0;
+}
+.play-button:active {
+  transform: scale(0.95);
+  background-color: #e0e0e0;
+}
+.play-button svg {
+  width: 24px;
+  height: 24px;
+}
+
+.progress-container {
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.time {
+  font-size: 12px;
+  color: #b3b3b3;
+  width: 40px;
+  text-align: center;
+}
+
+.progress-bar {
+  flex-grow: 1;
+  height: 4px;
+  background-color: #535353;
+  border-radius: 2px;
+  margin: 0 8px;
+  cursor: pointer;
+  position: relative;
+}
+.progress-bar:hover .progress {
+  background-color: var(--spotify-primary-color);
+}
+
+.progress {
+  height: 100%;
+  background-color: #b3b3b3;
+  border-radius: 2px;
+  transition: width 0.1s linear;
+}
+
+.progress-handle {
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 12px;
+  height: 12px;
+  background-color: white;
+  border-radius: 50%;
+  opacity: 0;
+  transition: opacity 0.2s;
+  cursor: grab;
+}
+.progress-handle.dragging {
+  opacity: 1;
+  cursor: grabbing;
+  transform: translate(-50%, -50%) scale(1.2);
+}
+
+.progress-bar:hover .progress-handle {
+  opacity: 1;
+}
+
+.right-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}
+
+.aside-controls {
+  display: flex;
+  align-items: center;
+  width: -moz-fit-content;
+  width: fit-content;
+  gap: 5px;
+}
+
+.aside-controls button {
+  width: 30px;
+  height: 30px;
+  padding: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.aside-controls button span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+}
+
+.aside-controls button span svg {
+  width: 100%;
+  height: 100%;
+  fill: #b3b3b3;
+}
+
+.aside-controls button.active svg {
+  fill: var(--spotify-primary-color) !important;
+}
+
+/* Volume control */
+.volume-container {
+  display: flex;
+  align-items: center;
+  width: 140px;
+}
+
+.volume-icon {
+  width: 24px;
+  height: 24px;
+  color: #b3b3b3;
+  margin-right: 8px;
+  cursor: pointer;
+}
+.volume-icon:hover {
+  color: white;
+}
+
+.volume-slider {
+  flex-grow: 1;
+  height: 4px;
+  background-color: #535353;
+  border-radius: 2px;
+  cursor: pointer;
+  position: relative;
+}
+.volume-slider:hover .volume-progress {
+  background-color: var(--spotify-primary-color);
+}
+
+.volume-progress {
+  height: 100%;
+  background-color: #b3b3b3;
+  border-radius: 2px;
+  transition: width 0.1s linear;
+}
+
+.volume-handle {
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 12px;
+  height: 12px;
+  background-color: white;
+  border-radius: 50%;
+  opacity: 0;
+  transition: opacity 0.2s;
+  cursor: grab;
+}
+.volume-handle.dragging {
+  opacity: 1;
+  cursor: grabbing;
+  transform: translate(-50%, -50%) scale(1.2);
+}
+
+.volume-slider:hover .volume-handle {
+  opacity: 1;
+}
+
+/* Active state for buttons */
+.control-button.active {
+  color: var(--spotify-primary-color);
+}
+.control-button.active:hover {
+  color: #6159ff;
+}
+
+/* Tooltip for progress bar hover time */
+.hover-time {
+  position: absolute;
+  top: -25px;
+  transform: translateX(-50%);
+  background-color: #282828;
+  color: white;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  pointer-events: none;
+  z-index: 10;
+  white-space: nowrap;
+}
+.hover-time::after {
+  content: "";
+  position: absolute;
+  bottom: -4px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 4px solid transparent;
+  border-right: 4px solid transparent;
+  border-top: 4px solid #282828;
+}
+
+.hover-position {
+  position: absolute;
+  top: 0;
+  width: 2px;
+  height: 100%;
+  background-color: white;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+/* Playback Speed Button Styles */
+.playback-speed-button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: 1px solid #535353;
+  color: #b3b3b3;
+  padding: 2px 8px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 12px;
+  margin-left: 10px;
+  height: 28px;
+  min-width: 40px;
+  transition: all 0.3s ease;
+}
+.playback-speed-button:hover {
+  border-color: #fff;
+  color: #fff;
+  transform: scale(1.05);
+}
+.playback-speed-button span {
+  font-weight: 500;
+}
+
+.playback-speed-dropdown {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  right: 0;
+  background-color: #282828;
+  border-radius: 4px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+  z-index: 1100;
+  width: 80px;
+  overflow: hidden;
+}
+
+.playback-speed-options {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.playback-speed-option {
+  background: none;
+  border: none;
+  width: 100%;
+  padding: 8px 12px;
+  color: #b3b3b3;
+  cursor: pointer;
+  font-size: 13px;
+  text-align: center;
+  transition: background-color 0.3s, color 0.3s;
+}
+.playback-speed-option:hover {
+  background-color: #3e3e3e;
+  color: #fff;
+}
+.playback-speed-option.active {
+  color: var(--spotify-primary-color);
+  font-weight: 500;
+  background-color: #333;
+}
+
+@media (max-width: 768px) {
+  .player-container {
+    flex-direction: column;
+  }
+  .track-info,
+  .player-controls,
+  .volume-container {
+    width: 100%;
+    margin: 10px 0;
+  }
+  .control-buttons {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .control-button {
+    margin: 0 5px;
+  }
+}/*# sourceMappingURL=MusicPlayer.module.css.map */

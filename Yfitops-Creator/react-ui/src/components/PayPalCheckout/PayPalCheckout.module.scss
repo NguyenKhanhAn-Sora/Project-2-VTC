@@ -1,0 +1,367 @@
+// PayPal Checkout Modal Styles
+.paypalOverlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.75);
+    backdrop-filter: blur(8px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10000;
+    padding: 20px;
+}
+
+.paypalModal {
+    background: linear-gradient(145deg, #1a1a2e 0%, #16213e 100%);
+    border-radius: 24px;
+    box-shadow: 0 32px 64px rgba(139, 69, 219, 0.3), 0 16px 32px rgba(0, 0, 0, 0.4),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    max-width: 480px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    position: relative;
+    border: 1px solid rgba(139, 69, 219, 0.2);
+
+    // Force all SVG elements to respect size constraints
+    svg {
+        max-width: 32px !important;
+        max-height: 32px !important;
+
+        &.small-icon {
+            max-width: 16px !important;
+            max-height: 16px !important;
+        }
+
+        &.large-icon {
+            max-width: 48px !important;
+            max-height: 48px !important;
+        }
+    }
+}
+
+.modalHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 32px 32px 0 32px;
+    margin-bottom: 24px;
+
+    h2 {
+        color: #ffffff;
+        font-size: 28px;
+        font-weight: 700;
+        margin: 0;
+        background: linear-gradient(135deg, #8b45db, #b968db);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+}
+
+.closeBtn {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 12px;
+    color: #ffffff;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    font-weight: 300;
+    cursor: pointer;
+    transition: all 0.3s ease;
+
+    svg {
+        width: 18px !important;
+        height: 18px !important;
+        max-width: 18px;
+        max-height: 18px;
+    }
+
+    &:hover {
+        background: rgba(255, 255, 255, 0.15);
+        border-color: rgba(255, 255, 255, 0.3);
+        transform: scale(1.05);
+    }
+
+    &:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+        transform: none;
+    }
+}
+
+.modalContent {
+    padding: 0 32px 32px 32px;
+}
+
+.planSummary {
+    text-align: center;
+    margin-bottom: 32px;
+    padding: 24px;
+    background: rgba(139, 69, 219, 0.1);
+    border-radius: 20px;
+    border: 1px solid rgba(139, 69, 219, 0.3);
+}
+
+.planIcon {
+    width: 64px;
+    height: 64px;
+    background: linear-gradient(135deg, #8b45db, #b968db);
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 16px auto;
+    box-shadow: 0 8px 24px rgba(139, 69, 219, 0.4);
+    flex-shrink: 0;
+
+    svg {
+        color: #ffffff;
+        width: 32px !important;
+        height: 32px !important;
+        max-width: 32px;
+        max-height: 32px;
+    }
+}
+
+.planSummary h3 {
+    color: #ffffff;
+    font-size: 24px;
+    font-weight: 600;
+    margin: 0 0 16px 0;
+}
+
+.price {
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: 4px;
+    margin-bottom: 24px;
+
+    .amount {
+        color: #8b45db;
+        font-size: 36px;
+        font-weight: 700;
+    }
+
+    .period {
+        color: rgba(255, 255, 255, 0.7);
+        font-size: 16px;
+        font-weight: 500;
+    }
+}
+
+.features {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    text-align: left;
+}
+
+.feature {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 14px;
+    font-weight: 500;
+
+    svg {
+        color: #8b45db;
+        flex-shrink: 0;
+        width: 16px !important;
+        height: 16px !important;
+        max-width: 16px;
+        max-height: 16px;
+    }
+}
+
+.errorMessage {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: rgba(239, 68, 68, 0.1);
+    border: 1px solid rgba(239, 68, 68, 0.3);
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 24px;
+    color: #fca5a5;
+    font-size: 14px;
+    font-weight: 500;
+
+    svg {
+        color: #ef4444;
+        flex-shrink: 0;
+    }
+}
+
+.paypalContainer {
+    position: relative;
+    margin-bottom: 24px;
+}
+
+.loadingOverlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(26, 26, 46, 0.9);
+    backdrop-filter: blur(4px);
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+    gap: 16px;
+
+    p {
+        color: #ffffff;
+        font-size: 16px;
+        font-weight: 500;
+        margin: 0;
+    }
+}
+
+.spinner {
+    width: 40px;
+    height: 40px;
+    border: 3px solid rgba(139, 69, 219, 0.3);
+    border-top: 3px solid #8b45db;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+.securityNote {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 13px;
+    font-weight: 500;
+
+    svg {
+        color: #8b45db;
+    }
+}
+
+// PayPal Button Customization
+:global(.paypal-buttons) {
+    margin: 0 !important;
+}
+
+:global(.paypal-button) {
+    border-radius: 12px !important;
+    overflow: hidden !important;
+}
+
+// Responsive Design
+@media (max-width: 640px) {
+    .paypalOverlay {
+        padding: 16px;
+    }
+
+    .paypalModal {
+        border-radius: 20px;
+        max-height: 95vh;
+    }
+
+    .modalHeader {
+        padding: 24px 24px 0 24px;
+        margin-bottom: 20px;
+
+        h2 {
+            font-size: 24px;
+        }
+    }
+
+    .modalContent {
+        padding: 0 24px 24px 24px;
+    }
+
+    .planSummary {
+        padding: 20px;
+        margin-bottom: 24px;
+    }
+
+    .planIcon {
+        width: 56px;
+        height: 56px;
+    }
+
+    .planSummary h3 {
+        font-size: 20px;
+    }
+
+    .price .amount {
+        font-size: 28px;
+    }
+
+    .features {
+        gap: 10px;
+    }
+
+    .feature {
+        font-size: 13px;
+    }
+}
+
+@media (max-width: 480px) {
+    .paypalModal {
+        border-radius: 16px;
+    }
+
+    .modalHeader {
+        padding: 20px 20px 0 20px;
+
+        h2 {
+            font-size: 20px;
+        }
+    }
+
+    .modalContent {
+        padding: 0 20px 20px 20px;
+    }
+
+    .planSummary {
+        padding: 16px;
+    }
+
+    .price .amount {
+        font-size: 24px;
+    }
+}
+
+.loadingPayPal {
+    width: 100%;
+    text-align: center;
+
+    div {
+        background-color: var(--spotify-primary-color);
+    }
+
+    p {
+        color: var(--spotify-primary-color);
+        font-size: 16px;
+        font-weight: 500;
+        margin-top: 16px;
+    }
+}

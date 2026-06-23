@@ -1,0 +1,665 @@
+@import '../../assets/fonts/stylesheet.css';
+
+.audiencePage {
+  padding: 30px;
+  width: 1500px;
+  font-family: 'Spotify Mix', 'Poppins', sans-serif;
+  
+  .headerContainer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    
+    .headerLeft {
+      .title {
+        font-size: 40px;
+        font-weight: bold;
+        margin: 0;
+        color: #FFFFFF;
+        font-family: 'Spotify Mix', sans-serif;
+        background: linear-gradient(135deg, #FFFFFF 0%, #E2E8F0 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+    }
+    
+    .headerRight {
+      .filterContainer {
+        .timeframeSelect {
+          padding: 10px 15px;
+          border: 1px solid rgba(139, 92, 246, 0.3);
+          border-radius: 8px;
+          font-size: 14px;
+          min-width: 150px;
+          background: linear-gradient(145deg, rgba(139, 92, 246, 0.1), rgba(99, 102, 241, 0.1));
+          color: #E2E8F0;
+          cursor: pointer;
+          font-family: 'Spotify Mix', sans-serif;
+          backdrop-filter: blur(20px);
+          transition: all 0.3s ease;
+          
+          &:hover {
+            border-color: #8B5CF6;
+            background: linear-gradient(145deg, rgba(139, 92, 246, 0.2), rgba(99, 102, 241, 0.2));
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(139, 92, 246, 0.3);
+          }
+          
+          &:focus {
+            outline: none;
+            border-color: #8B5CF6;
+            box-shadow: 0 0 0 2px rgba(139, 92, 246, 0.3);
+          }
+          
+          option {
+            background: #1a0b2e;
+            color: #E2E8F0;
+          }
+        }
+      }
+    }
+  }
+  
+  .streamsSummary {
+    margin-bottom: 30px;
+    
+    .streamsMetrics {
+      .streamsCount {
+        font-size: 40px;
+        font-weight: bold;
+        margin: 0 0 5px 0;
+        color: #FFFFFF;
+        font-family: 'Spotify Mix', sans-serif;
+        background: linear-gradient(135deg, #FFFFFF 0%, #E2E8F0 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+      
+      .changePercentage {
+        margin-bottom: 5px;
+        
+        .positiveChange {
+          color: #10B981;
+          font-weight: 600;
+          font-size: 16px;
+          font-family: 'Spotify Mix', sans-serif;
+        }
+        
+        .negativeChange {
+          color: #EF4444;
+          font-weight: 600;
+          font-size: 16px;
+          font-family: 'Spotify Mix', sans-serif;
+        }
+
+        .errorText {
+          color: #EF4444;
+          font-weight: 500;
+          font-size: 14px;
+          font-family: 'Spotify Mix', sans-serif;
+        }
+      }
+
+      .retryButton {
+        background: linear-gradient(145deg, rgba(139, 92, 246, 0.8), rgba(99, 102, 241, 0.8));
+        color: white;
+        border: none;
+        padding: 8px 16px;
+        border-radius: 6px;
+        font-size: 14px;
+        cursor: pointer;
+        margin-top: 10px;
+        transition: all 0.3s ease;
+        font-family: 'Spotify Mix', sans-serif;
+
+        &:hover {
+          background: linear-gradient(145deg, rgba(139, 92, 246, 1), rgba(99, 102, 241, 1));
+          transform: translateY(-1px);
+          box-shadow: 0 4px 12px rgba(139, 92, 246, 0.4);
+        }
+
+        &:active {
+          transform: translateY(0);
+        }
+      }
+      
+      .dateRange {
+        font-size: 14px;
+        color: #CBD5E1;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        font-family: 'Spotify Mix', sans-serif;
+      }
+    }
+  }
+  
+  .tabsContainer {
+    display: flex;
+    border-bottom: 1px solid rgba(139, 92, 246, 0.3);
+    margin-bottom: 30px;
+    
+    .tab {
+      background: none;
+      border: none;
+      padding: 15px 30px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #CBD5E1;
+      cursor: pointer;
+      letter-spacing: 1px;
+      transition: all 0.3s ease;
+      font-family: 'Spotify Mix', sans-serif;
+      position: relative;
+      
+      &:hover {
+        color: #A78BFA;
+        transform: translateY(-1px);
+        text-shadow: 0 0 8px rgba(167, 139, 250, 0.5);
+      }
+    }
+    
+    .activeTab {
+      color: #A78BFA;
+      border-bottom: 2px solid #8B5CF6;
+      background: linear-gradient(145deg, rgba(139, 92, 246, 0.1), rgba(99, 102, 241, 0.1));
+      
+      &::after {
+        content: '';
+        position: absolute;
+        bottom: -1px;
+        left: 0;
+        width: 100%;
+        height: 2px;
+        background: linear-gradient(135deg, #8B5CF6, #6366F1);
+      }
+    }
+  }
+  
+  .chartContainer {
+    background: linear-gradient(145deg, rgba(139, 92, 246, 0.1), rgba(99, 102, 241, 0.1));
+    border: 1px solid rgba(139, 92, 246, 0.3);
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 30px;
+    backdrop-filter: blur(20px);
+    box-shadow: 0 4px 20px rgba(139, 92, 246, 0.2);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    z-index: 1;
+    overflow: hidden;
+    
+    &::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(167, 139, 250, 0.1), transparent);
+      transition: left 0.6s ease;
+      z-index: -1;
+    }
+    
+    &:hover {
+      transform: translateY(-5px) scale(1.02);
+      box-shadow: 0 12px 40px rgba(139, 92, 246, 0.5);
+      border-color: rgba(167, 139, 250, 0.7);
+      background: linear-gradient(145deg, rgba(139, 92, 246, 0.2), rgba(99, 102, 241, 0.2));
+      
+      &::before {
+        left: 100%;
+      }
+    }
+    
+    &:active {
+      transform: translateY(-3px) scale(1.01);
+      transition: all 0.1s ease;
+    }
+  }
+
+  .chartLegend {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 15px;
+    position: relative;
+    z-index: 2;
+
+    .legendItem {
+      display: flex;
+      align-items: center;
+      margin-left: 20px;
+      font-size: 14px;
+      color: #E2E8F0;
+      font-family: 'Spotify Mix', sans-serif;
+      transition: all 0.3s ease;
+      padding: 5px 10px;
+      border-radius: 6px;
+      
+      &:hover {
+        color: #A78BFA;
+        background: rgba(139, 92, 246, 0.1);
+        transform: scale(1.05);
+      }
+
+      .legendDot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        margin-right: 8px;
+        transition: all 0.3s ease;
+      }
+      
+      &:hover .legendDot {
+        transform: scale(1.2);
+        box-shadow: 0 0 8px currentColor;
+      }
+    }
+  }
+  
+  .sectionContainer {
+    margin-bottom: 40px;
+    
+    .sectionTitle {
+      font-size: 24px;
+      font-weight: bold;
+      margin: 0 0 5px 0;
+      color: #FFFFFF;
+      font-family: 'Spotify Mix', sans-serif;
+    }
+    
+    .sectionSubtitle {
+      font-size: 12px;
+      color: #CBD5E1;
+      margin-bottom: 20px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      font-family: 'Spotify Mix', sans-serif;
+    }
+
+    .sourceChartContainer {
+      background: linear-gradient(145deg, rgba(139, 92, 246, 0.1), rgba(99, 102, 241, 0.1));
+      border: 1px solid rgba(139, 92, 246, 0.3);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 30px;
+      backdrop-filter: blur(20px);
+      box-shadow: 0 4px 20px rgba(139, 92, 246, 0.2);
+      position: relative;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      z-index: 1;
+      overflow: hidden;
+      
+      &::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(167, 139, 250, 0.15), transparent);
+        transition: left 0.7s ease;
+        z-index: -1;
+      }
+      
+      &:hover {
+        transform: translateY(-6px) scale(1.03);
+        box-shadow: 0 15px 45px rgba(139, 92, 246, 0.6);
+        border-color: rgba(167, 139, 250, 0.8);
+        background: linear-gradient(145deg, rgba(139, 92, 246, 0.25), rgba(99, 102, 241, 0.25));
+        
+        &::before {
+          left: 100%;
+        }
+        
+        .sourceBarLabels .sourceBarLabel {
+          transform: translateY(-2px);
+          
+          .sourceName {
+            color: #A78BFA;
+            text-shadow: 0 0 12px rgba(167, 139, 250, 0.7);
+            font-weight: 600;
+            
+            &::after {
+              width: 80%;
+            }
+          }
+        }
+      }
+      
+      &:active {
+        transform: translateY(-4px) scale(1.02);
+        transition: all 0.15s ease;
+      }
+    }
+
+    .sourceBarLabels {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      text-align: center;
+      position: absolute;
+      bottom: 15px;
+      left: 20px;
+      right: 20px;
+      height: 80px;
+      z-index: 2;
+
+      .sourceBarLabel {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-end;
+        width: calc(16.66% - 8px);
+        text-align: center;
+        position: relative;
+          transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        padding: 8px 4px;
+        border-radius: 8px;
+          cursor: pointer;
+        
+        &:hover {
+            background: linear-gradient(145deg, rgba(139, 92, 246, 0.3), rgba(99, 102, 241, 0.3));
+            transform: translateY(-8px) scale(1.1);
+          z-index: 3;
+            box-shadow: 0 8px 25px rgba(139, 92, 246, 0.4);
+            border: 1px solid rgba(167, 139, 250, 0.5);
+          }
+          
+          &:active {
+            transform: translateY(-6px) scale(1.05);
+            transition: all 0.1s ease;
+        }
+        
+        .sourceName {
+          font-size: 11px;
+          color: #E2E8F0;
+          text-align: center;
+          max-width: 100%;
+          line-height: 1.2;
+          font-family: 'Spotify Mix', sans-serif;
+          word-wrap: break-word;
+          hyphens: auto;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+          white-space: normal;
+          overflow: visible;
+            position: relative;
+            
+            &::after {
+              content: '';
+              position: absolute;
+              bottom: -2px;
+              left: 50%;
+              width: 0;
+              height: 2px;
+              background: linear-gradient(135deg, #A78BFA, #6366F1);
+              transform: translateX(-50%);
+              transition: width 0.3s ease;
+          }
+        }
+      }
+    }
+  }
+  
+  .doubleSection {
+    display: flex;
+    gap: 30px;
+    
+    @media (max-width: 768px) {
+      flex-direction: column;
+    }
+    
+    .section {
+      flex: 1;
+      
+      .sectionTitle {
+        font-size: 24px;
+        font-weight: bold;
+        margin: 0 0 5px 0;
+        color: #FFFFFF;
+        font-family: 'Spotify Mix', sans-serif;
+      }
+      
+      .sectionSubtitle {
+        font-size: 12px;
+        color: #CBD5E1;
+        margin-bottom: 20px;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        font-family: 'Spotify Mix', sans-serif;
+      }
+      
+      .pieChartContainer {
+        background: linear-gradient(145deg, rgba(139, 92, 246, 0.1), rgba(99, 102, 241, 0.1));
+        border: 1px solid rgba(139, 92, 246, 0.3);
+        border-radius: 16px;
+        padding: 20px;
+        margin-bottom: 30px;
+        backdrop-filter: blur(20px);
+        box-shadow: 0 4px 20px rgba(139, 92, 246, 0.2);
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        position: relative;
+        z-index: 1;
+        overflow: hidden;
+        cursor: pointer;
+        
+        &::before {
+          content: '';
+          position: absolute;
+          top: 0;
+          left: -100%;
+          width: 100%;
+          height: 100%;
+          background: linear-gradient(90deg, transparent, rgba(167, 139, 250, 0.15), transparent);
+          transition: left 0.7s ease;
+          z-index: -1;
+        }
+        
+        &::after {
+          content: '';
+          position: absolute;
+          top: 50%;
+          left: 50%;
+          width: 0;
+          height: 0;
+          background: radial-gradient(circle, rgba(167, 139, 250, 0.4), transparent 70%);
+          transform: translate(-50%, -50%);
+          transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+          border-radius: 50%;
+          z-index: -1;
+        }
+        
+        &:hover {
+          transform: translateY(-6px) scale(1.03);
+          box-shadow: 0 15px 40px rgba(139, 92, 246, 0.6);
+          border-color: rgba(167, 139, 250, 0.8);
+          background: linear-gradient(145deg, rgba(139, 92, 246, 0.25), rgba(99, 102, 241, 0.25));
+          
+          &::before {
+            left: 100%;
+          }
+          
+          &::after {
+            width: 200px;
+            height: 200px;
+          }
+          
+          // Hiệu ứng đặc biệt cho pie chart
+          .recharts-wrapper {
+            transform: scale(1.05);
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+          
+          .recharts-pie-sector {
+            filter: brightness(1.2) saturate(1.3);
+            transition: all 0.3s ease;
+            
+            &:hover {
+              filter: brightness(1.4) saturate(1.5) drop-shadow(0 0 10px currentColor);
+              transform: scale(1.1);
+            }
+          }
+          
+          .recharts-text {
+            font-weight: 600;
+            text-shadow: 0 0 8px rgba(255, 255, 255, 0.8);
+            transition: all 0.3s ease;
+          }
+        }
+        
+        &:active {
+          transform: translateY(-4px) scale(1.02);
+          transition: all 0.15s ease;
+        }
+        
+        // Hiệu ứng cho từng phần của pie chart
+        .recharts-pie-sector {
+          transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+          cursor: pointer;
+          
+          &:hover {
+            filter: brightness(1.3) saturate(1.4);
+            transform-origin: center;
+          }
+        }
+        
+        // Hiệu ứng cho labels
+        .recharts-text {
+          transition: all 0.3s ease;
+          cursor: pointer;
+          
+          &:hover {
+            font-weight: bold;
+            fill: #A78BFA !important;
+            text-shadow: 0 0 10px rgba(167, 139, 250, 0.8);
+          }
+        }
+        
+        // Hiệu ứng cho tooltip được định nghĩa trong JS để tránh conflict
+      }
+
+      .ageLabels {
+        display: flex;
+        justify-content: space-between;
+        align-items: stretch;
+        margin-top: 20px;
+        gap: 8px;
+        position: relative;
+        z-index: 2;
+        
+        .ageItem {
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          text-align: center;
+          width: calc(16.66% - 8px);
+          min-height: 60px;
+          position: relative;
+          transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+          padding: 10px 5px;
+          border-radius: 8px;
+          cursor: pointer;
+          overflow: hidden;
+          
+          &::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(167, 139, 250, 0.2), transparent);
+            transition: left 0.5s ease;
+            z-index: -1;
+          }
+          
+          &:hover {
+            background: linear-gradient(145deg, rgba(139, 92, 246, 0.25), rgba(99, 102, 241, 0.25));
+            transform: translateY(-6px) scale(1.08);
+            z-index: 3;
+            box-shadow: 0 8px 25px rgba(139, 92, 246, 0.4);
+            border: 1px solid rgba(167, 139, 250, 0.6);
+            
+            &::before {
+              left: 100%;
+            }
+            
+            .ageRange {
+              color: #A78BFA;
+              font-weight: 600;
+              transform: translateY(-2px);
+              
+              &::after {
+                width: 100%;
+              }
+            }
+            
+            .agePercentage {
+              color: #A78BFA;
+              text-shadow: 0 0 12px rgba(167, 139, 250, 0.8);
+              transform: scale(1.15);
+              
+              &::before {
+                width: 120%;
+                height: 120%;
+              }
+            }
+          }
+          
+          &:active {
+            transform: translateY(-4px) scale(1.05);
+            transition: all 0.15s ease;
+          }
+          
+          .ageRange {
+            font-size: 11px;
+            color: #CBD5E1;
+            margin-bottom: 5px;
+            font-family: 'Spotify Mix', sans-serif;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            font-weight: 500;
+            position: relative;
+            
+            &::after {
+              content: '';
+              position: absolute;
+              bottom: -1px;
+              left: 50%;
+              width: 0;
+              height: 1px;
+              background: #A78BFA;
+              transform: translateX(-50%);
+              transition: width 0.3s ease;
+            }
+          }
+          
+          .agePercentage {
+            font-size: 16px;
+            font-weight: bold;
+            color: #FFFFFF;
+            font-family: 'Spotify Mix', sans-serif;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            
+            &::before {
+              content: '';
+              position: absolute;
+              top: 50%;
+              left: 50%;
+              width: 0;
+              height: 0;
+              background: radial-gradient(circle, rgba(167, 139, 250, 0.3), transparent);
+              transform: translate(-50%, -50%);
+              transition: all 0.3s ease;
+              border-radius: 50%;
+              z-index: -1;
+            }
+          }
+        }
+      }
+    }
+  }
+} 

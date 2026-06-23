@@ -1,0 +1,765 @@
+/* ------------------ Podcast Page with Purple Theme ----------------- */
+
+.podcastpage--root {
+    margin-top: 80px;
+    padding: 0px 20px;
+    background: linear-gradient(180deg, #1a0b2e 0%, #16213e 50%, #0f3460 100%);
+    min-height: calc(100vh - 160px);
+    position: relative;
+}
+
+.podcastpage--root::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: radial-gradient(circle at 20% 50%, rgba(139, 69, 255, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(88, 47, 255, 0.08) 0%, transparent 50%),
+        radial-gradient(circle at 40% 80%, rgba(139, 69, 255, 0.06) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+.podcastpage--root .podcastpage--section {
+    position: relative;
+    z-index: 1;
+}
+
+.podcastpage--root .podcastpage-wrapper {
+    width: 100%;
+    height: auto;
+}
+
+.podcastpage--root .podcastpage-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+    position: relative;
+    z-index: 1;
+    gap: 20px;
+}
+
+.podcastpage--root .podcast-item {
+    background: rgba(139, 69, 255, 0.08);
+    border-radius: 12px;
+    transition: all 0.3s ease;
+    border: 1px solid rgba(139, 69, 255, 0.2);
+
+    &:hover {
+        background: rgba(139, 69, 255, 0.15);
+        border-color: rgba(139, 69, 255, 0.4);
+        transform: translateY(-2px);
+        box-shadow: 0 8px 25px rgba(139, 69, 255, 0.3);
+    }
+}
+
+.podcastpage--root .podcast-item-wrapper {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+    -webkit-box-align: center;
+}
+
+.podcastpage--root .podcast-item-container {
+    padding: 12px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+}
+
+.podcastpage--root .podcast-item-header {
+    -webkit-box-orient: horizontal;
+    height: 20px;
+    width: 100%;
+}
+
+.podcastpage--root .podcast-item-content {
+    position: relative;
+    width: 100%;
+    cursor: pointer;
+    border-radius: 8px;
+    overflow: hidden;
+    background: linear-gradient(135deg, rgba(139, 69, 255, 0.1) 0%, rgba(88, 47, 255, 0.15) 100%);
+    transition: all 0.3s ease;
+
+    &:hover {
+        border-color: rgba(139, 69, 255, 0.5);
+        box-shadow: 0 8px 30px rgba(139, 69, 255, 0.3);
+        transform: translateY(-3px);
+    }
+}
+
+.podcastpage--root .podcast-item-backdrop {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(
+        180deg,
+        rgba(139, 69, 255, 0.1) 0%,
+        rgba(88, 47, 255, 0.2) 50%,
+        rgba(26, 11, 46, 0.8) 100%
+    );
+    z-index: 1;
+}
+
+.podcastpage--root .podcast-item-content-wrapper {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    aspect-ratio: 0.769;
+    justify-content: space-between;
+    border-radius: 8px;
+    overflow: hidden;
+    padding: 25px;
+    position: relative;
+    z-index: 2;
+}
+
+.podcastpage--root .podcast-item-content-header {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.podcastpage--root .podcast-item-title {
+    width: 100%;
+}
+
+.podcastpage--root .podcast-item-title span {
+    font-weight: 700;
+    font-family: var(--font-family-primary);
+    font-size: 2.8rem;
+    color: var(--text-white);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    white-space: unset;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+
+// Podcast title link styling
+.podcastpage--root .podcast-title-link {
+    text-decoration: none;
+    color: inherit;
+    transition: all 0.2s ease;
+
+    &:hover {
+        text-decoration: underline;
+        color: var(--text-white);
+        text-underline-offset: 4px;
+        text-decoration-thickness: 2px;
+    }
+
+    span {
+        transition: color 0.2s ease;
+    }
+}
+
+.podcastpage--root .podcast-item-artist {
+    display: flex;
+    gap: 4px;
+    align-items: center;
+}
+
+.podcastpage--root .podcast-item-artist span {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 1.4rem;
+    font-family: var(--font-family-primary);
+}
+
+.podcastpage--root .podcast-item-artist span.podcast-artist-name {
+    color: var(--text-white);
+    font-weight: 600;
+}
+
+// Podcast artist link styling
+.podcastpage--root .podcast-artist-link {
+    text-decoration: none;
+    color: inherit;
+    transition: all 0.2s ease;
+
+    &:hover {
+        span.podcast-artist-name {
+            text-decoration: underline;
+            text-underline-offset: 2px;
+            text-decoration-thickness: 1px;
+        }
+    }
+
+    span {
+        transition: all 0.2s ease;
+    }
+}
+
+.podcastpage--root .podcast-item-content-main {
+    flex: 1 auto;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    z-index: 3;
+    margin: 24px 0px;
+    -webkit-box-flex: 1;
+    text-decoration: none;
+    -webkit-box-pack: center;
+    -webkit-box-align: center;
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+}
+
+.podcastpage--root .podcast-image {
+    border-radius: 6px;
+    overflow: hidden;
+    position: relative;
+    height: 95%;
+    max-height: 400px;
+    aspect-ratio: 1/1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1;
+    box-shadow: 0 8px 24px rgba(139, 69, 255, 0.4), 0 4px 12px rgba(0, 0, 0, 0.3);
+    transition: all 0.3s ease;
+    border: 2px solid rgba(139, 69, 255, 0.3);
+
+    &:hover {
+        transform: scale(1.02);
+        box-shadow: 0 12px 35px rgba(139, 69, 255, 0.6), 0 6px 18px rgba(0, 0, 0, 0.4);
+        border-color: rgba(139, 69, 255, 0.6);
+    }
+}
+
+.podcastpage--root .podcast-image-wrapper {
+    width: 100%;
+    padding-bottom: 100%;
+    position: relative;
+}
+
+.podcastpage--root .podcast-image img {
+    height: 100%;
+    width: 100%;
+    position: absolute;
+    display: block;
+    left: 0;
+    top: 0;
+    object-fit: cover;
+    object-position: center center;
+    overflow-clip-margin: content-box;
+    overflow: clip;
+    filter: drop-shadow(0 0 15px rgba(139, 69, 255, 0.4)) drop-shadow(0 0 8px rgba(255, 255, 255, 0.1));
+}
+
+.podcastpage--root .podcast-item-content-footer {
+    -webkit-box-orient: vertical;
+    height: 80px;
+    will-change: height;
+    transition: height 0.4s ease;
+    position: relative;
+    z-index: 2;
+    display: flex;
+    max-width: 100%;
+    width: 100%;
+    flex-direction: column;
+    justify-content: space-between;
+    flex-shrink: 0;
+    overflow: hidden;
+}
+
+.podcastpage--root .podcast-item-footer-text {
+    overflow: hidden;
+    margin-bottom: 8px;
+    /* height: 80px; */
+    flex-shrink: 0;
+    height: 80px;
+    position: relative;
+}
+
+.podcastpage--root .podcast-item-footer-text > span {
+    display: -webkit-box;
+    line-height: 1.6;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    -webkit-box-orient: vertical;
+    color: var(--text-white);
+}
+
+.podcastpage--root .podcast-item-footer-text > span span {
+    font-size: 1.4rem;
+    color: rgba(255, 255, 255, 0.8);
+    font-family: var(--font-family-primary);
+    display: inline;
+}
+
+.podcast-item-footer-text > span span.date-add,
+.podcastpage--root .podcast-item-footer-text > span span.duration {
+    display: inline-flex;
+    gap: 4px;
+    color: var(--text-white) !important;
+    margin-right: 4px;
+    width: fit-content;
+    font-weight: 600;
+}
+
+.podcast-item-footer-text > span span.date-add::after,
+.podcastpage--root .podcast-item-footer-text > span span.duration::after {
+    display: block;
+    content: '•';
+    font-family: var(--font-family-primary);
+    color: var(--text-white);
+    font-size: 1.4rem;
+}
+
+.podcastpage--root .podcast-item .desc {
+    text-overflow: ellipsis;
+    overflow: hidden;
+    position: relative;
+    /* background-color: #fff; */
+}
+
+.podcastpage--root .podcast-item-footer-control {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 15px;
+    height: 48px;
+    padding: 0 20px;
+    margin-bottom: 10px;
+    opacity: 0;
+    transition: all 0.4s ease;
+    visibility: hidden;
+    background: linear-gradient(90deg, transparent 0%, rgba(139, 69, 255, 0.1) 100%);
+    border-radius: 8px;
+}
+
+.podcastpage--root .podcast-item-footer-control button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    padding: unset;
+    border: 1px solid rgba(139, 69, 255, 0.3);
+    border-radius: 50%;
+    background: rgba(139, 69, 255, 0.1);
+    backdrop-filter: blur(10px);
+
+    &:hover {
+        transform: scale(1.1);
+        border-color: rgba(139, 69, 255, 0.6);
+        background: rgba(139, 69, 255, 0.2);
+        box-shadow: 0 4px 15px rgba(139, 69, 255, 0.4);
+    }
+}
+
+.podcastpage--root .podcast-item-footer-control button:hover {
+    transform: scale(1.1);
+}
+
+.podcastpage--root .podcast-item-footer-control button.btn-add-music-playlist:hover span svg {
+    fill: var(--text-white);
+}
+
+.podcastpage--root .podcast-item-footer-control button span {
+    width: 100%;
+    height: 100%;
+    align-items: center;
+    justify-content: center;
+    display: flex;
+}
+
+.podcast-item-footer-control button.btn-more-option,
+.podcastpage--root .podcast-item-footer-control button.btn-add-music-playlist {
+    width: 32px;
+    height: 32px;
+}
+
+.podcastpage--root .podcast-item-footer-control button.btn-play-music {
+    width: 40px;
+    height: 40px;
+    background: linear-gradient(135deg, #8b45ff 0%, #582fff 100%);
+    padding: 12px;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+
+    &:hover {
+        background: linear-gradient(135deg, #9d5aff 0%, #6b3fff 100%);
+        border-color: rgba(255, 255, 255, 0.4);
+        box-shadow: 0 6px 20px rgba(139, 69, 255, 0.6);
+    }
+}
+
+.podcastpage--root .podcast-item-footer-control button span svg {
+    width: 100%;
+    fill: rgba(255, 255, 255, 0.9);
+    transition: fill 0.3s ease;
+}
+
+.podcastpage--root .podcast-item-footer-control button.btn-play-music svg {
+    fill: #fff;
+}
+
+.podcastpage--root .podcast-item-footer-control button:hover span svg {
+    fill: #fff;
+}
+
+.podcastpage--root .podcast-item-content-wrapper:hover .podcast-item-content-footer {
+    height: calc(80px + 60px);
+}
+
+.podcastpage--root .podcast-item-content-wrapper:hover .podcast-item-footer-control {
+    opacity: 1;
+    visibility: visible;
+}
+
+// State-based hover for better control when context menu is open
+.podcastpage--root .podcast-item-content-wrapper.hover-active .podcast-item-content-footer {
+    height: calc(80px + 60px);
+}
+
+.podcastpage--root .podcast-item-content-wrapper.hover-active .podcast-item-footer-control {
+    opacity: 1;
+    visibility: visible;
+}
+
+// Force hover state when context menu is open
+.podcastpage--root .podcast-item-content-wrapper.force-hover .podcast-item-content-footer {
+    height: calc(80px + 60px) !important;
+}
+
+.podcastpage--root .podcast-item-content-wrapper.force-hover .podcast-item-footer-control {
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+.podcastpage--root .podcast-item-footer-control .btn-play-music.playing {
+    background: linear-gradient(135deg, #ff6b35 0%, #f7931e 100%);
+    border-color: rgba(255, 255, 255, 0.5);
+    box-shadow: 0 6px 20px rgba(255, 107, 53, 0.5);
+}
+
+.podcastpage--root .podcast-item-footer-control .btn-play-music .btn-will-play {
+    display: flex;
+}
+
+.podcastpage--root .podcast-item-footer-control .btn-play-music .btn-will-pause {
+    display: none;
+}
+
+.podcastpage--root .podcast-item-footer-control .btn-play-music.playing .btn-will-play {
+    display: none;
+}
+
+.podcastpage--root .podcast-item-footer-control .btn-play-music.playing .btn-will-pause {
+    display: flex;
+}
+
+/* Explicit Content Badge */
+.explicit-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    background: rgba(139, 69, 255, 0.9);
+    color: white;
+    font-size: 10px;
+    font-weight: 700;
+    border-radius: 3px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    border: 1px solid rgba(139, 69, 255, 0.5);
+    flex-shrink: 0;
+    transition: all 0.25s ease;
+    padding: 0 5px;
+    margin-right: 5px;
+
+    &:hover {
+        background: rgba(139, 69, 255, 1);
+        border-color: rgba(139, 69, 255, 0.8);
+        transform: scale(1.05);
+    }
+}
+
+/* ============ Favorite Button Animations ============ */
+
+/* Base favorite button styles */
+.podcastpage--root .podcast-item-footer-control button.btn-add-music-playlist {
+    width: 32px;
+    height: 32px;
+    position: relative;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+    &.favorited span svg {
+        fill: #a073ff;
+        stroke: none;
+        animation: heartBeatEnhanced 0.8s ease-out;
+    }
+
+    &:not(.favorited) span svg {
+        fill: none;
+        stroke: rgba(255, 255, 255, 0.7);
+        stroke-width: 1.5;
+        transition: all 0.3s ease;
+    }
+
+    &:hover:not(.favorited) span svg {
+        stroke: #fff;
+        transform: scale(1.15);
+        filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.4));
+    }
+
+    &.loading {
+        opacity: 0.7;
+        cursor: not-allowed;
+
+        span svg {
+            animation: heartPulseLoading 1.2s ease-in-out infinite;
+        }
+    }
+
+    /* Animation states */
+    &.adding span svg {
+        animation: heartAddEnhanced 1s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    }
+
+    &.removing span svg {
+        animation: heartRemoveEnhanced 0.7s ease-out;
+    }
+
+    &.success span svg {
+        animation: heartSuccessPulse 0.6s ease-out;
+    }
+
+    &.error span svg {
+        animation: heartErrorShake 0.5s ease-out;
+        stroke: #ff6b6b;
+        fill: #ff6b6b;
+    }
+}
+
+/* Enhanced heart beat animation */
+@keyframes heartBeatEnhanced {
+    0% {
+        transform: scale(1);
+        filter: drop-shadow(0 0 0px rgba(160, 115, 255, 0));
+    }
+    15% {
+        transform: scale(1.4);
+        filter: drop-shadow(0 0 12px rgba(160, 115, 255, 0.7));
+    }
+    30% {
+        transform: scale(1.1);
+        filter: drop-shadow(0 0 8px rgba(160, 115, 255, 0.5));
+    }
+    45% {
+        transform: scale(1.35);
+        filter: drop-shadow(0 0 15px rgba(160, 115, 255, 0.8));
+    }
+    60% {
+        transform: scale(1.05);
+        filter: drop-shadow(0 0 6px rgba(160, 115, 255, 0.4));
+    }
+    75% {
+        transform: scale(1.2);
+        filter: drop-shadow(0 0 10px rgba(160, 115, 255, 0.6));
+    }
+    100% {
+        transform: scale(1);
+        filter: drop-shadow(0 0 4px rgba(160, 115, 255, 0.3));
+    }
+}
+
+/* Heart add animation */
+@keyframes heartAddEnhanced {
+    0% {
+        transform: scale(1);
+        fill: none;
+        stroke: rgba(255, 255, 255, 0.7);
+    }
+    25% {
+        transform: scale(1.3);
+        fill: rgba(160, 115, 255, 0.3);
+        stroke: rgba(160, 115, 255, 0.8);
+    }
+    50% {
+        transform: scale(0.9);
+        fill: rgba(160, 115, 255, 0.7);
+        stroke: none;
+    }
+    75% {
+        transform: scale(1.2);
+        fill: #a073ff;
+        filter: drop-shadow(0 0 12px rgba(160, 115, 255, 0.8));
+    }
+    100% {
+        transform: scale(1);
+        fill: #a073ff;
+        stroke: none;
+        filter: drop-shadow(0 0 4px rgba(160, 115, 255, 0.4));
+    }
+}
+
+/* Heart remove animation */
+@keyframes heartRemoveEnhanced {
+    0% {
+        transform: scale(1);
+        fill: #a073ff;
+        filter: drop-shadow(0 0 4px rgba(160, 115, 255, 0.4));
+    }
+    25% {
+        transform: scale(1.2);
+        fill: rgba(160, 115, 255, 0.8);
+        filter: drop-shadow(0 0 8px rgba(160, 115, 255, 0.6));
+    }
+    50% {
+        transform: scale(0.8);
+        fill: rgba(160, 115, 255, 0.4);
+        stroke: rgba(255, 255, 255, 0.5);
+    }
+    75% {
+        transform: scale(1.1);
+        fill: none;
+        stroke: rgba(255, 255, 255, 0.7);
+        stroke-width: 1.5;
+    }
+    100% {
+        transform: scale(1);
+        fill: none;
+        stroke: rgba(255, 255, 255, 0.7);
+        stroke-width: 1.5;
+        filter: none;
+    }
+}
+
+/* Loading pulse animation */
+@keyframes heartPulseLoading {
+    0%,
+    100% {
+        transform: scale(1);
+        opacity: 0.7;
+    }
+    50% {
+        transform: scale(1.1);
+        opacity: 1;
+    }
+}
+
+/* Success pulse animation */
+@keyframes heartSuccessPulse {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.3);
+        filter: drop-shadow(0 0 15px rgba(160, 115, 255, 1));
+    }
+    100% {
+        transform: scale(1);
+        filter: drop-shadow(0 0 4px rgba(160, 115, 255, 0.4));
+    }
+}
+
+/* Error shake animation */
+@keyframes heartErrorShake {
+    0%,
+    100% {
+        transform: translateX(0);
+    }
+    25% {
+        transform: translateX(-3px);
+    }
+    75% {
+        transform: translateX(3px);
+    }
+}
+
+/* Header section with shuffle button */
+.podcastpage--root .podcastpage-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+    padding: 0 4px;
+}
+
+.podcastpage--root .page-title {
+    font-size: 2.4rem;
+    font-weight: 700;
+    color: var(--text-white);
+    margin: 0;
+    background: linear-gradient(45deg, #a073ff, #582fff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.podcastpage--root .shuffle-button {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
+    background: rgba(139, 69, 255, 0.15);
+    border: 1px solid rgba(139, 69, 255, 0.3);
+    border-radius: 20px;
+    color: var(--text-white);
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+
+    &:hover {
+        background: rgba(139, 69, 255, 0.25);
+        border-color: rgba(139, 69, 255, 0.5);
+        transform: translateY(-1px);
+        box-shadow: 0 4px 12px rgba(139, 69, 255, 0.3);
+    }
+
+    &:active {
+        transform: translateY(0);
+        box-shadow: 0 2px 8px rgba(139, 69, 255, 0.4);
+    }
+    &.shuffled {
+        background: rgba(139, 69, 255, 0.25);
+        border-color: rgba(139, 69, 255, 0.5);
+
+        .shuffle-icon svg {
+            animation: shuffleRotate 0.5s ease-in-out;
+        }
+
+        &:hover {
+            background: rgba(139, 69, 255, 0.35);
+        }
+    }
+
+    &.shuffling {
+        background: rgba(139, 69, 255, 0.2);
+        border-color: rgba(139, 69, 255, 0.4);
+        cursor: not-allowed;
+
+        &:hover {
+            transform: none;
+            box-shadow: none;
+            background: rgba(139, 69, 255, 0.2);
+        }
+    }
+
+    &:disabled {
+        opacity: 0.7;
+        cursor: not-allowed;
+    }
+}
+
+@media (max-width: 768px) {
+    .podcastpage--root {
+        margin-top: unset;
+        margin-bottom: 50px;
+    }
+}

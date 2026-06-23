@@ -1,0 +1,732 @@
+.control-bar {
+    width: 100%;
+    height: 80px;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    background: linear-gradient(
+        135deg,
+        rgba(18, 18, 18, 0.95) 0%,
+        rgba(139, 69, 255, 0.12) 25%,
+        rgba(88, 28, 135, 0.08) 50%,
+        rgba(139, 69, 255, 0.12) 75%,
+        rgba(18, 18, 18, 0.95) 100%
+    );
+    border-top: 1px solid rgba(139, 69, 255, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    padding: 8px;
+    backdrop-filter: blur(20px);
+    box-shadow: 0 -4px 30px rgba(139, 69, 255, 0.25), 0 0 60px rgba(139, 69, 255, 0.15),
+        inset 0 1px 0 rgba(139, 69, 255, 0.1);
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Animated background gradient */
+.control-bar::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(139, 69, 255, 0.1), transparent);
+    animation: shimmerBackground 4s infinite;
+    z-index: 0;
+}
+
+@keyframes shimmerBackground {
+    0% {
+        left: -100%;
+    }
+    100% {
+        left: 100%;
+    }
+}
+
+/* Ensure content is above the animated background */
+.control-bar-wrapper {
+    position: relative;
+    z-index: 1;
+}
+
+.control-bar-wrapper {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.music-info-wrapper--cbar {
+    width: 30%;
+    min-width: 180px;
+    display: flex;
+    gap: 15px;
+    align-items: center;
+    padding: 8px;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+.music-image-cbar {
+    width: 56px;
+    height: 56px;
+    overflow: hidden;
+    border-radius: 8px;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(139, 69, 255, 0.2) 100%);
+    position: relative;
+    transition: all 0.3s ease;
+    border: 1px solid rgba(139, 69, 255, 0.2);
+}
+
+.music-image-cbar:hover {
+    transform: scale(1.05);
+    border-color: rgba(139, 69, 255, 0.4);
+    box-shadow: 0 4px 16px rgba(139, 69, 255, 0.3);
+}
+
+.music-image-cbar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: all 0.3s ease;
+}
+
+.music-image-cbar:hover img {
+    transform: scale(1.1);
+}
+
+.music-info-cbar {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 80px;
+    max-width: calc(100% - 80px);
+    width: 100%;
+    overflow: hidden;
+    align-items: flex-start;
+}
+
+.music-info-cbar .music-name-cbar {
+    font-size: 1.4rem;
+    color: var(--text-white);
+    font-weight: 500;
+    font-family: var(--font-family-primary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    width: 100%;
+    max-width: 100%;
+    display: block;
+    transition: all 0.3s ease;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.music-info-cbar .music-name-cbar:hover {
+    color: rgba(139, 69, 255, 0.9);
+    cursor: pointer;
+}
+
+.music-artist-cbar {
+    font-size: 1.2rem;
+    color: var(--text-subdued);
+    font-family: var(--font-family-primary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    width: 100%;
+    max-width: 100%;
+    display: block;
+    transition: all 0.3s ease;
+}
+
+.music-artist-cbar:hover {
+    color: rgba(255, 255, 255, 0.8);
+    cursor: pointer;
+}
+
+.music-info-wrapper--cbar button {
+    width: 32px;
+    height: 32px;
+    padding: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 6px;
+    background: rgba(139, 69, 255, 0.1);
+    border: 1px solid rgba(139, 69, 255, 0.2);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+.music-info-wrapper--cbar button::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(139, 69, 255, 0.3) 0%, transparent 70%);
+    transform: translate(-50%, -50%) scale(0);
+    transition: transform 0.3s ease;
+    border-radius: 50%;
+}
+
+.music-info-wrapper--cbar button:hover {
+    background: rgba(139, 69, 255, 0.2);
+    border-color: rgba(139, 69, 255, 0.4);
+    transform: scale(1.1);
+    box-shadow: 0 4px 12px rgba(139, 69, 255, 0.3);
+}
+
+.music-info-wrapper--cbar button:hover::before {
+    transform: translate(-50%, -50%) scale(1);
+}
+
+.music-info-wrapper--cbar button span {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    z-index: 1;
+}
+
+.music-info-wrapper--cbar button span svg {
+    width: 100%;
+    fill: var(--text-subdued);
+    transition: all 0.3s ease;
+}
+
+.music-info-wrapper--cbar button:hover svg {
+    fill: var(--text-white);
+    transform: scale(1.1);
+}
+
+.control-wrapper--cbar {
+    width: 40%;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    align-items: center;
+    justify-content: center;
+}
+
+.control-cbar {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    justify-content: center;
+}
+
+.control-cbar .control-cbar-leftside,
+.control-cbar-rightside {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    flex: 1;
+}
+
+.control-cbar-rightside {
+    justify-content: flex-start;
+}
+
+.control-cbar .control-cbar-leftside button,
+.control-cbar-rightside button:not(.btn-playback-rate) {
+    width: 32px;
+    height: 32px;
+    padding: 8px;
+    border-radius: 6px;
+    background: rgba(139, 69, 255, 0.05);
+    border: 1px solid rgba(139, 69, 255, 0.1);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+.control-cbar .control-cbar-leftside button::before,
+.control-cbar-rightside button:not(.btn-playback-rate)::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(139, 69, 255, 0.2) 0%, transparent 70%);
+    transform: translate(-50%, -50%) scale(0);
+    transition: transform 0.3s ease;
+    border-radius: 50%;
+}
+
+.control-cbar .control-cbar-leftside button:hover,
+.control-cbar-rightside button:not(.btn-playback-rate):hover {
+    background: rgba(139, 69, 255, 0.1);
+    border-color: rgba(139, 69, 255, 0.3);
+    transform: scale(1.1);
+    box-shadow: 0 4px 12px rgba(139, 69, 255, 0.2);
+}
+
+.control-cbar .control-cbar-leftside button:hover::before,
+.control-cbar-rightside button:not(.btn-playback-rate):hover::before {
+    transform: translate(-50%, -50%) scale(1);
+}
+
+.control-cbar .control-cbar-leftside button span,
+.control-cbar-rightside button span {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    z-index: 1;
+}
+
+.control-cbar .control-cbar-leftside button span svg,
+.control-cbar-rightside button span svg {
+    width: 100%;
+    fill: var(--text-subdued);
+    transition: all 0.3s ease;
+    filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.2));
+}
+
+.control-cbar .control-cbar-leftside button:hover svg,
+.control-cbar-rightside button:hover svg {
+    fill: var(--text-white);
+    transform: scale(1.1);
+}
+
+.control-cbar-center {
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.control-cbar-center button {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, var(--text-white) 0%, rgba(255, 255, 255, 0.95) 100%);
+    border-radius: 999px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2), 0 0 20px rgba(255, 255, 255, 0.1);
+}
+
+.control-cbar-center button::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 300%;
+    height: 300%;
+    background: radial-gradient(circle, rgba(139, 69, 255, 0.1) 0%, transparent 70%);
+    transform: translate(-50%, -50%) scale(0);
+    transition: transform 0.3s ease;
+    z-index: 0;
+}
+
+.control-cbar-center button:hover {
+    transform: scale(1.1);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3), 0 0 30px rgba(139, 69, 255, 0.2);
+}
+
+.control-cbar-center button:hover::before {
+    transform: translate(-50%, -50%) scale(1);
+}
+
+.control-cbar-center button:active {
+    transform: scale(0.95);
+}
+
+.control-cbar-center button .btn-will-play {
+    display: flex;
+}
+
+.control-cbar-center button .btn-will-pause {
+    display: none;
+}
+
+.control-cbar-center button.playing .btn-will-play {
+    display: none;
+}
+
+.control-cbar-center button.playing .btn-will-pause {
+    display: flex;
+}
+
+.control-cbar-center button span {
+    width: fit-content;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.control-cbar-center button span svg {
+    fill: #000;
+    width: 16px;
+    height: 16px;
+}
+
+.music-duration-wrapper-cbar {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+}
+
+.music-duration-wrapper-cbar > span {
+    color: var(--text-subdued);
+    font-size: 1.2rem;
+    font-family: var(--font-family-primary);
+}
+
+.process-bar-wrapper {
+    width: 100%;
+    position: relative;
+    height: 4px;
+    border-radius: 999px;
+    overflow: hidden;
+    background: linear-gradient(
+        90deg,
+        rgba(77, 77, 77, 0.8) 0%,
+        rgba(139, 69, 255, 0.1) 50%,
+        rgba(77, 77, 77, 0.8) 100%
+    );
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.process-bar-wrapper:hover {
+    height: 6px;
+    background: linear-gradient(
+        90deg,
+        rgba(77, 77, 77, 0.9) 0%,
+        rgba(139, 69, 255, 0.2) 50%,
+        rgba(77, 77, 77, 0.9) 100%
+    );
+}
+
+.process-bar {
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 100%;
+    width: 50%;
+    background: linear-gradient(
+        90deg,
+        var(--spotify-primary-color) 0%,
+        rgba(168, 85, 247, 0.9) 50%,
+        var(--spotify-primary-color) 100%
+    );
+    border-radius: 999px;
+    transition: all 0.2s ease;
+    box-shadow: 0 0 10px rgba(139, 69, 255, 0.4);
+}
+
+.action--cbar {
+    width: 30%;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+}
+
+.action--cbar button {
+    width: 32px;
+    height: 32px;
+    padding: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    border-radius: 6px;
+    background: rgba(139, 69, 255, 0.05);
+    border: 1px solid rgba(139, 69, 255, 0.1);
+}
+
+.action--cbar button:nth-child(2),
+.action--cbar button:last-child {
+    padding: unset;
+}
+
+.action--cbar button span {
+    width: 16px;
+    height: 16px;
+    position: relative;
+    z-index: 1;
+}
+
+.action--cbar button span svg {
+    fill: var(--text-subdued);
+    width: 100%;
+    transition: all 0.3s ease;
+    filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.2));
+}
+
+.action--cbar button::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(139, 69, 255, 0.2) 0%, transparent 70%);
+    transform: translate(-50%, -50%) scale(0);
+    transition: transform 0.3s ease;
+    border-radius: 50%;
+    z-index: 0;
+}
+
+.action--cbar button:hover {
+    transform: scale(1.1) translateY(-1px);
+    background: rgba(139, 69, 255, 0.1);
+    border-color: rgba(139, 69, 255, 0.3);
+    box-shadow: 0 4px 12px rgba(139, 69, 255, 0.2), 0 0 20px rgba(139, 69, 255, 0.1);
+}
+
+.action--cbar button:hover::before {
+    transform: translate(-50%, -50%) scale(1);
+}
+
+.action--cbar button:hover svg {
+    fill: var(--text-white);
+    transform: scale(1.1);
+}
+
+.volumn-wrapper {
+    display: flex;
+    align-items: center;
+    justify-self: center;
+    flex: 0 0 125px;
+    margin-right: 8px;
+    gap: 8px;
+}
+
+.volumn-wrapper input {
+    width: 100%;
+    height: 4px;
+    background: linear-gradient(90deg, rgba(139, 69, 255, 0.3) 0%, rgba(77, 77, 77, 0.8) 100%);
+    border-radius: 5px;
+    outline: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border: none;
+    appearance: none;
+    -webkit-appearance: none;
+}
+
+.volumn-wrapper input:hover {
+    height: 6px;
+    background: linear-gradient(90deg, rgba(139, 69, 255, 0.5) 0%, rgba(77, 77, 77, 0.9) 100%);
+}
+
+.volumn-wrapper input::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #fff 0%, rgba(255, 255, 255, 0.9) 100%);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3), 0 0 16px rgba(139, 69, 255, 0.2);
+}
+
+.volumn-wrapper input::-webkit-slider-thumb:hover {
+    transform: scale(1.2);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4), 0 0 20px rgba(139, 69, 255, 0.4);
+}
+
+.volumn-wrapper button .volumn-icon {
+    display: flex;
+}
+
+.volumn-wrapper button .mute-icon {
+    display: none;
+}
+
+.volumn-wrapper button.btn-volumn-mute .volumn-icon {
+    display: none;
+}
+
+.volumn-wrapper button.btn-volumn-mute .mute-icon {
+    display: flex;
+}
+
+.action--cbar button.active svg {
+    fill: var(--spotify-button-color);
+}
+
+.action--cbar button.active:hover svg {
+    fill: var(--spotify-button-color);
+}
+
+.action--cbar > button::after {
+    position: absolute;
+    top: 100%;
+    display: none;
+    content: '';
+    width: 4px;
+    height: 4px;
+    background-color: var(--spotify-button-color);
+    border-radius: 999px;
+}
+
+.action--cbar > button.active::after {
+    display: block;
+}
+
+/* Enhanced Playback Rate Button Styles */
+.playback-rate-container {
+    position: relative;
+    margin-right: 10px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+}
+
+.btn-playback-rate {
+    background: linear-gradient(135deg, rgba(139, 69, 255, 0.1) 0%, rgba(139, 69, 255, 0.05) 100%);
+    border: 1px solid rgba(139, 69, 255, 0.3);
+    color: #fff;
+    padding: 4px 8px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 12px;
+    height: 28px;
+    min-width: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(139, 69, 255, 0.1);
+}
+
+.btn-playback-rate::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(139, 69, 255, 0.3) 0%, transparent 70%);
+    transform: translate(-50%, -50%) scale(0);
+    transition: transform 0.3s ease;
+    border-radius: 50%;
+}
+
+.btn-playback-rate:hover {
+    background: linear-gradient(135deg, rgba(139, 69, 255, 0.2) 0%, rgba(139, 69, 255, 0.1) 100%);
+    border-color: rgba(139, 69, 255, 0.5);
+    transform: scale(1.05) translateY(-1px);
+    box-shadow: 0 4px 16px rgba(139, 69, 255, 0.3);
+}
+
+.btn-playback-rate:hover::before {
+    transform: translate(-50%, -50%) scale(1);
+}
+
+.btn-playback-rate span {
+    font-family: var(--font-family-primary);
+    font-weight: 600;
+    color: #fff;
+    position: relative;
+    z-index: 1;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.playback-rate-dropdown {
+    position: absolute;
+    bottom: calc(100% + 8px);
+    right: 0;
+    background: linear-gradient(135deg, rgba(40, 40, 40, 0.95) 0%, rgba(139, 69, 255, 0.1) 100%);
+    border: 1px solid rgba(139, 69, 255, 0.3);
+    border-radius: 8px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.6), 0 0 20px rgba(139, 69, 255, 0.2);
+    z-index: 1100;
+    width: 80px;
+    display: none;
+    overflow: hidden;
+    backdrop-filter: blur(20px);
+}
+
+.playback-rate-dropdown.show {
+    display: block;
+    animation: dropdownSlideIn 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes dropdownSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(8px) scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.playback-rate-options {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+
+.playback-rate-option {
+    background: none;
+    border: none;
+    width: 100%;
+    padding: 10px 12px;
+    color: #b3b3b3;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 500;
+    text-align: center;
+    transition: all 0.2s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.playback-rate-option::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(139, 69, 255, 0.2) 0%, transparent 70%);
+    transform: translate(-50%, -50%) scale(0);
+    transition: transform 0.2s ease;
+    border-radius: 50%;
+}
+
+.playback-rate-option:hover {
+    background: rgba(139, 69, 255, 0.1);
+    color: #fff;
+    transform: scale(1.05);
+}
+
+.playback-rate-option:hover::before {
+    transform: translate(-50%, -50%) scale(1);
+}
+
+.playback-rate-option.active {
+    color: var(--spotify-button-color);
+    font-weight: 700;
+    background: rgba(139, 69, 255, 0.15);
+    box-shadow: inset 0 0 10px rgba(139, 69, 255, 0.2);
+}

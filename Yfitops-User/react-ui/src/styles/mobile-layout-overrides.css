@@ -1,0 +1,157 @@
+/* Global Mobile Layout Overrides */
+/* This ensures Home page sections look like Music page - 2 items visible + scroll */
+
+/* Mobile-specific layout adjustments */
+@media screen and (max-width: 768px) {
+    /* Force mobile layout for all track sections to match Music page behavior */
+    .mobile-layout .mobile-main {
+        /* Home page sections - show 2 items like Music page */
+        .home--root .section-container .section-item-list--item,
+        .home--root .home-section-item .section-item-list > div {
+            flex: 0 0 calc(50% - 6px) !important; /* 2 items visible in viewport */
+            max-width: calc(50% - 6px) !important;
+            margin: 3px !important;
+            min-width: calc(50% - 6px) !important; /* Prevent shrinking */
+        }
+
+        /* Music page sections - maintain current behavior */
+        .music-page--root .section-container .section-item-list--item {
+            flex: 0 0 calc(50% - 6px) !important;
+            max-width: calc(50% - 6px) !important;
+            margin: 3px !important;
+        }
+
+        /* ScrollableTrackSection items */
+        .track-item {
+            flex: 0 0 calc(50% - 6px) !important;
+            max-width: calc(50% - 6px) !important;
+            margin: 3px !important;
+        }
+
+        /* Enable horizontal scrolling for Home sections */
+        .home--root .section-item-list,
+        .home--root .home-section-item .section-item-list {
+            overflow-x: auto !important;
+            scroll-behavior: smooth !important;
+            -webkit-overflow-scrolling: touch !important;
+            flex-wrap: nowrap !important;
+
+            /* Hide scrollbar */
+            scrollbar-width: none !important;
+            -ms-overflow-style: none !important;
+
+            &::-webkit-scrollbar {
+                display: none !important;
+            }
+        }
+
+        /* Ensure proper container padding */
+        .home-section-wrapper,
+        .sections-container {
+            padding: 16px 8px !important;
+        }
+
+        /* Adjust section headers */
+        .section-item-header,
+        .section-header {
+            padding: 0 8px 12px !important;
+
+            .section-item-title span,
+            .section-title {
+                font-size: 1.6rem !important;
+                font-weight: 600 !important;
+            }
+
+            button span {
+                font-size: 1.2rem !important;
+            }
+        }
+
+        /* Optimize item content for mobile */
+        .item-wrapper-info {
+            padding: 6px 2px !important;
+
+            .item-wrapper-name {
+                font-size: 1.1rem !important;
+                line-height: 1.2 !important;
+                margin-bottom: 2px !important;
+            }
+
+            .item-wrapper-artist {
+                font-size: 1rem !important;
+                line-height: 1.1 !important;
+                opacity: 0.8;
+            }
+        }
+
+        /* Better touch targets */
+        .section-item-list--item,
+        .track-item {
+            min-height: 44px;
+            border-radius: 8px;
+            transition: all 0.2s ease;
+
+            &:active {
+                transform: scale(0.98);
+                background: rgba(139, 69, 255, 0.1);
+            }
+        }
+
+        /* Optimize image display */
+        .item-wrapper-image {
+            border-radius: 8px;
+            overflow: hidden;
+
+            img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+            }
+        }
+
+        /* Hide unnecessary elements on mobile */
+        .scroll-button {
+            width: 24px !important;
+            height: 24px !important;
+
+            @media (max-width: 480px) {
+                display: none !important;
+            }
+        }
+
+        /* Reduce gradient overlays on mobile */
+        .gradient-overlay-left,
+        .gradient-overlay-right {
+            width: 20px !important; /* Smaller gradients */
+
+            @media (max-width: 480px) {
+                display: none !important;
+            }
+        }
+    }
+}
+
+/* Ensure proper scrolling behavior */
+@media (max-width: 768px) {
+    .section-item-list,
+    .scrollable-list {
+        scroll-behavior: smooth;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none; /* Firefox */
+        -ms-overflow-style: none; /* IE/Edge */
+
+        &::-webkit-scrollbar {
+            display: none; /* Chrome/Safari */
+        }
+    }
+
+    /* Better section spacing */
+    .home-section-item,
+    .section-container {
+        margin-bottom: 20px !important;
+
+        &:last-child {
+            margin-bottom: 40px !important; /* Extra space for mobile nav */
+        }
+    }
+}
