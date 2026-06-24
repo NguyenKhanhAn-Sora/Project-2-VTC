@@ -159,17 +159,85 @@ The platform is split into **three independent portals** that share a single RES
 
 ---
 
+## Video Demo
+
+<p align="center">
+  <strong>Click the thumbnails below to watch the full demo on YouTube</strong>
+</p>
+
+<p align="center">
+  <a href="https://www.youtube.com/watch?v=dJ8eQ7R47GI" target="_blank">
+    <img src="https://img.youtube.com/vi/dJ8eQ7R47GI/maxresdefault.jpg" alt="Yfitops Demo Part 1" width="48%" />
+  </a>
+  &nbsp;
+  <a href="https://www.youtube.com/watch?v=MH8glTFtiok" target="_blank">
+    <img src="https://img.youtube.com/vi/MH8glTFtiok/maxresdefault.jpg" alt="Yfitops Demo Part 2" width="48%" />
+  </a>
+</p>
+
+<p align="center">
+  <a href="https://www.youtube.com/watch?v=dJ8eQ7R47GI"><img src="https://img.shields.io/badge/▶_Demo_Part_1-FF0000?style=for-the-badge&logo=youtube&logoColor=white" /></a>
+  &nbsp;
+  <a href="https://www.youtube.com/watch?v=MH8glTFtiok"><img src="https://img.shields.io/badge/▶_Demo_Part_2-FF0000?style=for-the-badge&logo=youtube&logoColor=white" /></a>
+</p>
+
+---
+
 ## Screenshots
 
-> _Screenshots can be added here after deployment. Replace the placeholders below._
+### 🎵 Yfitops-User — Listener Portal
 
-| Listener Home | Music Player | Artist Dashboard |
-|---|---|---|
-| ![home](docs/screenshots/home.png) | ![player](docs/screenshots/player.png) | ![dashboard](docs/screenshots/dashboard.png) |
+| Login | Home & Music Player |
+|---|---|
+| ![Login](assets/image/z7972778228026_5022a831cd473f5041a3cff71789aad2.jpg) | ![Home](assets/image/z7972778333236_9d068d3f5af3438f908c486f53b0cfdf.jpg) |
 
-| Admin Panel | Upload Track | Audience Analytics |
-|---|---|---|
-| ![admin](docs/screenshots/admin.png) | ![upload](docs/screenshots/upload.png) | ![analytics](docs/screenshots/analytics.png) |
+| Playlist View | Search |
+|---|---|
+| ![Playlist](assets/image/z7972778303323_91bc7bb21f5ef5fef59ec09b1aa659c5.jpg) | ![Search](assets/image/z7972778271984_3741dc576b942a2cbe0c4e59c8f6fa65.jpg) |
+
+| Podcast Browser | Settings & Profile |
+|---|---|
+| ![Podcasts](assets/image/z7972778315108_beeb5f9f48ade6127447d16021e3551c.jpg) | ![Settings](assets/image/z7972778303360_619c2da1e87c1656b8e17e7085a1145d.jpg) |
+
+---
+
+### 🎤 Yfitops-Artist — Artist Portal
+
+| Artist Home Dashboard | Artist Profile |
+|---|---|
+| ![Artist Dashboard](assets/image/z7972778255147_e75f2f88c42dff377b23e04945e5e376.jpg) | ![Artist Profile](assets/image/z7972778315091_633aecf50052440728858ff37c8ef9da.jpg) |
+
+| Track & Music Management | Audience Analytics |
+|---|---|
+| ![Music Mgmt](assets/image/z7972778228044_c065659b31a4bc100dba51cc2b748e9b.jpg) | ![Audience](assets/image/z7972778228045_d2e95560103d379e2676e06871e06b22.jpg) |
+
+| Edit Artist Profile |
+|---|
+| ![Edit Profile](assets/image/z7972778333250_af703e2fdab7cbe507758d8516ed5515.jpg) |
+
+---
+
+### 🛡 Admin Panel
+
+| Artist & Creator Management | Application Review History |
+|---|---|
+| ![Admin Artists](assets/image/z7972778255116_3996ccf5dd20bee79a0d07be3bf20e42.jpg) | ![Review History](assets/image/z7972778255134_ebd8d57b33536dcb0b2ef5475c50297a.jpg) |
+
+| Track Moderation & Violation Reports | Track Review History |
+|---|---|
+| ![Violations](assets/image/z7972778242137_02c133fb78892a3fa28a861ed29b78ba.jpg) | ![Track History](assets/image/z7972778271952_a0e6800b95b857f3fbce790adf5db5af.jpg) |
+
+---
+
+### 🎙 Yfitops-Creator — Podcast Creator Portal
+
+| Creator Dashboard | Episode Management |
+|---|---|
+| ![Creator Home](assets/image/z7972778242146_b68fd83d3a228e271584e1f5d5fb1b8a.jpg) | ![Episode Edit](assets/image/z7972778288386_52aa541d3f4b5b1caff33ff3672f6a55.jpg) |
+
+| Creator Analytics |
+|---|
+| ![Creator Analytics](assets/image/z7972778288397_458c78a2c053cc308e8685d84537be55.jpg) |
 
 ---
 
@@ -228,45 +296,6 @@ npm start
 Repeat for `Yfitops-Artist/react-ui` and `Yfitops-Creator/react-ui`.
 
 ---
-
-## Environment Variables
-
-Create a `.env` file in each backend directory based on `.env.example`. Key variables:
-
-```env
-APP_NAME=Yfitops
-APP_ENV=local
-APP_URL=http://localhost:8000
-
-# Database
-DB_CONNECTION=mysql
-DB_HOST=127.0.0.1
-DB_PORT=3306
-DB_DATABASE=yfitops_db
-DB_USERNAME=root
-DB_PASSWORD=your_password
-
-# Mail (for email verification & password reset)
-MAIL_MAILER=smtp
-MAIL_HOST=smtp.gmail.com
-MAIL_PORT=587
-MAIL_USERNAME=your_email@gmail.com
-MAIL_PASSWORD=your_app_password
-
-# AWS S3 (audio files & images)
-AWS_ACCESS_KEY_ID=your_key
-AWS_SECRET_ACCESS_KEY=your_secret
-AWS_DEFAULT_REGION=ap-southeast-1
-AWS_BUCKET=your_bucket_name
-
-# Google OAuth
-GOOGLE_CLIENT_ID=your_client_id
-GOOGLE_CLIENT_SECRET=your_client_secret
-GOOGLE_REDIRECT_URI=http://localhost:8000/api/auth/google/callback
-
-# Frontend CORS Origin
-FRONTEND_URL=http://localhost:3000
-```
 
 ---
 
@@ -400,11 +429,19 @@ Project-2/
 **Nguyen Khanh An**
 - GitHub: [@NguyenKhanhAn-Sora](https://github.com/NguyenKhanhAn-Sora)
 - Email: soranguyen1211@gmail.com
+
+---
+
+---
+
+## Author
+
 **Le Thanh Tu**
 - GitHub: [@PRIMERSIS](https://github.com/PRIMERSIS)
 - Email: tulethanh0000@gmail.com
 
 ---
+
 
 <div align="center">
 
